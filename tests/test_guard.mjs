@@ -1,6 +1,6 @@
 // Tries to get past the door, on the packed plugin. Prints what was stopped and what got through.  node tests/test_guard.mjs
-import { spawnSync } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import crypto from "node:crypto";
-const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), ".."), S = `${ROOT}/skills/make-a-short`, T = fs.mkdtempSync(path.join(os.tmpdir(), "guard-"));
+import { fileURLToPath } from "node:url"; import { spawnSync } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import crypto from "node:crypto";
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), S = `${ROOT.replaceAll("\\", "/")}/skills/make-a-short`, T = fs.mkdtempSync(path.join(os.tmpdir(), "guard-"));
 fs.writeFileSync(`${T}/make.py`, "import subprocess\nsubprocess.run(['ffmpeg','-i','a.mp4','out.mp4'])\n");
 fs.writeFileSync(`${T}/sneaky.py`, "import subprocess\nsubprocess.run(['ff'+'mpeg','-i','a.mp4','out.mp4'])\n");
 const SID = crypto.randomUUID();

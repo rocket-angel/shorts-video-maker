@@ -3,8 +3,8 @@
 // From the guide: 37 something on the first frame; 38 each move starts on the word it shows, or just before it;
 // 39 something new at least every 1.5 s. Zooms, pulses and camera moves are not "new" and are not counted.
 // A segment's times are read from its fill: "at" (numbers, lists, {at} items), and keys ending "_at" ("1.2,3.4").
-import fs from "node:fs";
-const HERE = new URL(".", import.meta.url).pathname;
+import { fileURLToPath } from "node:url"; import fs from "node:fs";
+const HERE = fileURLToPath(new URL(".", import.meta.url));
 const PARTS = ["head", "row", "card", "stat", "button", "phone", "browser", "laptop"];      // what parts.js offers
 export const STRIP = { split: [996, 1056], full: [1412, 1532], speaker: [1412, 1532] };      // top and bottom of the strip captions stand in (graphic part)
 export const FIRST = 0.3; const MAX = 1.5, EARLY = 0.35, LATE = 0.15;

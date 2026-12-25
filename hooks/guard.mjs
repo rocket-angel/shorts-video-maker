@@ -49,8 +49,8 @@ function command(cmd, cwd) {
     const line = a.join(" ");
     if (!MAKERS.test(line)) continue;
     // one of the plugin's own scripts named in this part (node .../scripts/clips.mjs) is trusted
-    if (path.basename(a[0] || "") === "node" && a[1] && inside(full(a[1]))) continue;
-    if (path.basename(a[0] || "") !== "ffmpeg") refuse("Video is being made outside the renderer.");
+    if (path.basename(a[0] || "").replace(/\.exe$/i, "") === "node" && a[1] && inside(full(a[1]))) continue;
+    if (path.basename(a[0] || "").replace(/\.exe$/i, "") !== "ffmpeg") refuse("Video is being made outside the renderer.");
     if (/[$`]/.test(line)) refuse("An ffmpeg output that is a variable cannot be checked.");
     const writes = a.filter((w, i) => i && VIDEO.test(w) && a[i - 1] !== "-i"), last = a.at(-1);
     if (writes.length || !((last === "-" && a.includes("null")) || PICTURE_OR_SOUND.test(last))) refuse("This ffmpeg command writes a video.");

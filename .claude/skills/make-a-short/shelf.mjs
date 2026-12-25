@@ -1,8 +1,8 @@
 // The library on one set of sheets, to look through BEFORE planning a Short: every graphic with its name and what it is for.
 //   node shelf.mjs <folder to write the sheets into>
 // It shows the whole library every time: a word match cannot tell which graphic fits a phrase, looking can.
-import { createRequire } from "node:module"; import fs from "node:fs"; import os from "node:os"; import path from "node:path";
-const here = path.dirname(new URL(import.meta.url).pathname), out = process.argv[2];
+import { fileURLToPath } from "node:url"; import { createRequire } from "node:module"; import fs from "node:fs"; import os from "node:os"; import path from "node:path";
+const here = path.dirname(fileURLToPath(import.meta.url)), out = process.argv[2];
 if (!out) { console.error("usage: node shelf.mjs <folder>"); process.exit(2); }
 const setup = JSON.parse(fs.readFileSync(path.join(process.env.SHORTS_MAKER_HOME || path.join(os.homedir(), ".shorts-maker"), "setup.json"), "utf8"));
 const items = JSON.parse(fs.readFileSync(path.join(here, "catalog.json"), "utf8")), named = new Set(items.map((i) => i.name));
