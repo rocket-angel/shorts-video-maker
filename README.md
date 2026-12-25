@@ -12,6 +12,8 @@ A Claude Code plugin that turns a recording of you talking into a vertical Short
 
 You can give it your brand colors. It uses them only when you give them or say yes.
 
+**[Getting started](docs/GETTING-STARTED.md)** · **[All the graphics](docs/GRAPHICS.md)** · [Changes](CHANGELOG.md) · [Report a problem](../../issues/new/choose)
+
 ## What you need
 
 - [Claude Code](https://claude.com/claude-code)
