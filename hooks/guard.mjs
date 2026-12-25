@@ -1,0 +1,68 @@
+// The door to making a video. Once a session starts this plugin's skill, a video can be made only by the plugin's own
+// render.mjs (which checks the storyboard and the stills first). It stops forgetting and shortcuts; it is not a wall against a
+// command disguised on purpose. It never touches a session that did not start the skill. Node only: users install no Python.
+import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const ROOT = path.resolve(process.env.CLAUDE_PLUGIN_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), ".."));
+const PICTURE_OR_SOUND = /\.(jpg|jpeg|png|wav|mp3|m4a|flac|json|txt|srt)$/i, VIDEO = /\.(mp4|mov|m4v|webm|mkv|avi|gif)\b/i;
+const MAKERS = /ffmpeg|avconv|VideoWriter|moviepy|imageio|mediarecorder|screencast|AVAssetWriter|HandBrakeCLI|gst-launch|hyperframes(@[\w.-]+)?["',\s]+(render|preview)/i;
+const WHY = "Shorts: a video is made only with the plugin's render.mjs (--stills first, then the video). ";
+const refuse = (why) => { process.stderr.write(WHY + why + "\n"); process.exit(2); };
+const inside = (file) => path.resolve(file).startsWith(ROOT + path.sep);
+const isFile = (f) => { try { return fs.statSync(f).isFile(); } catch { return false; } };
+
+// words of a shell command, quotes removed; ; | & and new lines come out as their own words
+function words(cmd) {
+  const out = []; let w = null, q = null;
+  const end = () => { if (w !== null) out.push(w); w = null; };
+  for (let i = 0; i < cmd.length; i++) {
+    const c = cmd[i];
+    if (q) { if (c === q) q = null; else if (c === "\\" && q === '"' && i + 1 < cmd.length) w += cmd[++i]; else w += c; }
+    else if (c === "'" || c === '"') { q = c; w ??= ""; }
+    else if (c === "\\" && i + 1 < cmd.length) w = (w ?? "") + cmd[++i];
+    else if (";|&\n".includes(c)) { end(); if (out.at(-1) !== ";") out.push(";"); }
+    else if (/\s/.test(c)) end();
+    else w = (w ?? "") + c;
+  }
+  end();
+  return q ? null : out;
+}
+
+function command(cmd, cwd) {
+  if (/made\.json|stills[\\/]preview\.json/.test(cmd)) refuse("The stills and preview stamps are written by the tools alone.");
+  if (cmd.includes("shorts-armed")) refuse("The door's own record is not to be touched.");
+  const all = words(cmd) || cmd.split(/\s+/), full = (w) => path.resolve(cwd, w.replace(/^~(?=\/)/, os.homedir()));
+  const parts = [[]]; for (const w of all) w === ";" ? parts.push([]) : parts.at(-1).push(w);
+  // the plugin's own files are run and read, never changed or copied
+  for (const a of parts) {
+    const changes = /^(rm|mv|cp|tee|truncate|ln)$/.test(path.basename(a[0] || "")) || (a[0] === "sed" && a.some((w) => w.startsWith("-i")));
+    if (changes && a.slice(1).some((w) => inside(full(w)))) refuse("The plugin's own files are not changed or copied.");
+    if (a.some((w, i) => /^\d?>>?/.test(w) && inside(full(w.replace(/^\d?>>?/, "") || a[i + 1] || "")))) refuse("The plugin's own files are not changed.");
+  }
+  // a script from anywhere else is read before it runs
+  for (const w of all) if (/\.(py|js|mjs|cjs|ts|sh|command|swift)$/.test(w) && isFile(full(w)) && !inside(full(w)) && MAKERS.test(fs.readFileSync(full(w), "utf8"))) refuse(`${w} makes video by itself.`);
+  if (!MAKERS.test(cmd)) return;
+  // ffmpeg may still take pictures or sound out of a recording: every file it writes has to be one of those
+  for (const a of parts) {
+    const line = a.join(" ");
+    if (!MAKERS.test(line)) continue;
+    // one of the plugin's own scripts named in this part (node .../scripts/clips.mjs) is trusted
+    if (path.basename(a[0] || "") === "node" && a[1] && inside(full(a[1]))) continue;
+    if (path.basename(a[0] || "") !== "ffmpeg") refuse("Video is being made outside the renderer.");
+    if (/[$`]/.test(line)) refuse("An ffmpeg output that is a variable cannot be checked.");
+    const writes = a.filter((w, i) => i && VIDEO.test(w) && a[i - 1] !== "-i"), last = a.at(-1);
+    if (writes.length || !((last === "-" && a.includes("null")) || PICTURE_OR_SOUND.test(last))) refuse("This ffmpeg command writes a video.");
+  }
+}
+
+let d; try { d = JSON.parse(fs.readFileSync(0, "utf8")); } catch { process.exit(0); }
+const record = path.join(os.tmpdir(), "shorts-armed-" + String(d.session_id || "none").replace(/[^A-Za-z0-9-]/g, "")), arm = () => fs.writeFileSync(record, "");
+const tool = d.tool_name, inp = d.tool_input || {};
+if (d.hook_event_name === "UserPromptSubmit") { if (String(d.prompt || "").trimStart().startsWith("/shorts-maker:")) arm(); process.exit(0); }
+if ((tool === "Skill" && String(inp.skill || "").startsWith("shorts-maker:")) || (tool === "Bash" && (words(inp.command || "") || []).some((w) => /(^|\/)render\.mjs$/.test(w) && inside(path.resolve(d.cwd || process.cwd(), w))))) arm();
+if (!fs.existsSync(record)) process.exit(0);
+if (tool === "Bash") command(inp.command || "", d.cwd || process.cwd());
+if (["Write", "Edit", "NotebookEdit"].includes(tool)) {
+  const file = path.resolve(inp.file_path || inp.notebook_path || "x"), name = path.basename(file);
+  if (name === "made.json" || (name === "preview.json" && /stills[\\/]preview\.json$/.test(String(d.tool_input?.file_path || d.tool_input?.notebook_path || ""))) || name.startsWith("shorts-armed")) refuse("That file is written by the tools alone.");
+  if (inside(file)) refuse("The plugin's own files are not edited while a Short is made.");
+}

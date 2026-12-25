@@ -1,0 +1,152 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Terminal: a command is typed and the lines come back</title>
+<!-- LIBRARY PAGE, one file, nothing else needed. Dark.
+     THE GRAPHIC: a terminal window appears, a command types itself, lines arrive one at a time, and with "glow" a light
+     runs round the window once and leaves its edge lit.
+     NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as "fill":
+       { "title": "window bar", "name": "Claude Code", "sub": "small line", "glow": true,
+         "lines": [{ "type": "command", "text": "..." }, { "type": "done", "text": "..." },
+                   { "type": "setting", "key": "...", "value": "..." }, { "type": "plain", "text": "..." }],
+         "at": { "appear": 0, "lines": [0.1, 0.6, 1.2], "glow": 0.5 } }     (seconds: one moment for each line)
+     A CHECK OF THE LINES: give a line "flag": "what is wrong" (and "fixed": "the line rewritten"), "at.scan": [from, to], "at.fix": [from, to]
+     (optional), and "count": { "problem", "problems", "clear" } for a count above the window. Red and green always mean no and yes.
+     "name" may be left out: no header and no figure. To make the window tall: "height": 960 (lines past it scroll up),
+     "progress": { "label": "...", "color": "#optional" } for a bar along the bottom (its moments: at.progress [from, to]), "size": the text size. "ground" and "accent" colors are optional.
+     Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty window.
+     Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. 
+     COLORS: every color of this graphic's own can be changed: "colors": { "ground": "#...", "accent": "#...", "ok": "#..." }. -->
+<style>html,body{margin:0}#stage{position:relative;width:1080px;height:1056px;overflow:hidden;background:#0C0F12}#g{position:absolute;left:40px;top:528px}#ring{position:absolute;border-radius:22px;padding:5px;box-sizing:border-box;opacity:0;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}</style>
+</head><body><div id="stage"><div id="g"></div><div id="ring"></div></div>
+<script type="text/x-graphic" id="graphic">
+const PICS = {"buttons.png":"data:image/png;base64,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"};
+// OBJECT: a dark terminal window that lines are typed into (made for showing Claude Code, works for any terminal).
+//   const term = Terminal(el, { pictures })       el is shown 1000 wide
+//   term.set({ title, name, sub, lines })         lines: { type: "command" | "done" | "setting" | "plain", text } ; a setting is { key, value }
+//   term.show([1, 1, 0.5, 0])                     how much of each line is there (0 to 1); a command types itself
+// REAL: the three window buttons, photographed from a Terminal window on a Mac.
+// DRAWN: the dark title bar and body (from memory: the Mac was in light mode), and the small Claude Code figure, built from the
+// block characters the program prints (shown only when the header has a name). Every word is laid in. No captions.
+function Terminal(root, o = {}) {
+  const C = { accent: "#D97757", ...o }, BUTTONS = (o.pictures && o.pictures["buttons.png"]) || "real/buttons.png";
+  root.style.cssText += ";position:absolute;width:1000px";
+  const E = (css, into) => { const d = document.createElement("div"); d.style.cssText = css; into.appendChild(d); return d; };
+  const mono = 'ui-monospace,"SF Mono",Menlo,Consolas,monospace', sans = "-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif";
+  const win = E("position:absolute;left:0;width:1000px;background:#1C1C1E;border:2px solid #3A3A3D;box-sizing:border-box;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.45);color:#EDEDED;overflow:hidden", root);
+  const figure = () => {                        // " \u2590\u259B\u2588\u2588\u2588\u259C\u258C " / "\u259D\u259C\u2588\u2588\u2588\u2588\u2588\u259B\u2598" / "  \u2598\u2598 \u259D\u259D  ", one square for each quarter of a character
+    const bits = { " ": "0000", "\u2588": "1111", "\u2590": "0101", "\u258C": "1010", "\u259B": "1110", "\u259C": "1101", "\u2598": "1000", "\u259D": "0100" };
+    const art = [" \u2590\u259B\u2588\u2588\u2588\u259C\u258C ", "\u259D\u259C\u2588\u2588\u2588\u2588\u2588\u259B\u2598", "  \u2598\u2598 \u259D\u259D  "];
+    let r = "";
+    art.forEach((row, y) => [...row].forEach((ch, x) => [...bits[ch]].forEach((b, q) => { if (b === "1") r += `<rect x="${x * 2 + (q % 2)}" y="${y * 2 + (q > 1 ? 1 : 0)}" width="1.04" height="1.04"/>`; })));
+    return `<svg viewBox="0 0 18 6" width="126" height="84" preserveAspectRatio="none" fill="#d97757">${r}</svg>`; };
+  let parts = [], view = null, roll = null, meter = null;
+  const api = { parts: { win },
+    set(f) {
+      win.innerHTML = ""; parts = [];
+      const bar = E("position:relative;height:64px;background:#2C2C2E;border-bottom:1px solid #000", win);
+      const b = document.createElement("img"); b.src = BUTTONS; b.style.cssText = "position:absolute;left:22px;top:18px;width:110px;height:28px"; bar.appendChild(b);
+      E(`position:absolute;left:160px;right:160px;text-align:center;line-height:64px;font:600 27px/64px ${sans};color:#A9A9AD;white-space:nowrap;overflow:hidden`, bar).textContent = f.title || "";
+      const body = E("padding:30px 40px 36px", win);
+      if (f.name) { const head = E("display:flex;gap:30px;align-items:center;padding-bottom:26px;margin-bottom:22px;border-bottom:2px solid #333336", body);
+        E("line-height:0", head).innerHTML = figure(); const words = E(`font-family:${sans}`, head);
+        E("font-size:44px;font-weight:700;line-height:56px", words).textContent = f.name;
+        if (f.sub) E("font-size:32px;color:#9A9A9E;line-height:42px", words).textContent = f.sub; }
+      const widest = Math.max(0, ...(f.lines || []).filter((l) => l.type === "setting").map((l) => l.key.length));
+      view = E("position:relative;overflow:hidden", body); roll = E("position:relative", view);
+      parts = (f.lines || []).map((l) => {
+        const row = E(`font:400 ${f.size || 34}px/${(f.size || 34) + 28}px ${mono};white-space:pre-wrap;min-height:${(f.size || 34) + 28}px`, roll);
+        const span = (t, color) => { const s = document.createElement("span"); s.textContent = t; if (color) s.style.color = color; row.appendChild(s); return s; };
+        if (l.type === "command") { span("> ", "#8E8E93"); const s = span(""), caret = span("\u258B", "#EDEDED"); return { row, l, s, caret }; }
+        if (l.type === "done") { span("\u25CF ", "#8E8E93"); span(l.text, "#9A9A9E"); }
+        else if (l.type === "setting") { span("  " + l.key.padEnd(widest) + "  \u2192  ", C.accent); span(l.value, C.accent); }
+        else span(l.text || "");
+        return { row, l }; });
+      meter = null;
+      if (f.progress) { const foot = E(`padding:0 40px 34px;font:400 30px/44px ${mono};color:#9A9A9E`, win), top = E("display:flex;justify-content:space-between;gap:30px", foot);
+        E("white-space:nowrap;overflow:hidden", top).textContent = f.progress.label || ""; const pct = E(`color:${C.accent}`, top);
+        const track = E("margin-top:14px;height:18px;border-radius:9px;background:#333336;overflow:hidden", foot), fill = E(`height:18px;width:0;background:${f.progress.color || "#6FE08A"}`, track); meter = { pct, fill }; }
+      if (f.height) view.style.height = Math.max(62, f.height - (win.offsetHeight - view.offsetHeight)) + "px";      // the window stays this tall; lines past it push the older ones up
+      api.parts.rows = parts.map((p) => p.row);
+      win.style.top = -win.offsetHeight / 2 + "px";                  // centered on the element; the height is that of all its lines
+      return api; },
+    show(shares, progress = 0) {
+      let low = 0; parts.forEach((p, i) => { if ((shares[i] || 0) > 0) low = Math.max(low, p.row.offsetTop + p.row.offsetHeight); });
+      if (view) roll.style.transform = `translateY(${-Math.max(0, low - view.clientHeight)}px)`;
+      if (meter) { const k = Math.max(0, Math.min(1, progress)); meter.fill.style.width = 100 * k + "%"; meter.pct.textContent = Math.round(100 * k) + "%"; }
+      parts.forEach((p, i) => { const k = Math.max(0, Math.min(1, shares[i] || 0));
+        if (p.l.type === "command") { const t = p.l.text.slice(0, Math.round(p.l.text.length * k)); p.s.textContent = t; p.row.style.opacity = k > 0 ? 1 : 0; p.caret.style.display = k < 1 ? "inline" : "none"; }
+        else p.row.style.opacity = k; });
+      return api; } };
+  return api;
+}
+
+const Q = new URLSearchParams(location.search), FILL = window.FILL || JSON.parse(Q.get("fill") || "null");
+const stage = document.getElementById("stage"), g = document.getElementById("g"), ring = document.getElementById("ring");
+const clamp = (x) => Math.max(0, Math.min(1, x)), span = (t, a, b) => clamp((t - a) / (b - a)), out = (x) => 1 - Math.pow(1 - x, 3);
+const F = FILL || {}; if (F.ground) stage.style.background = F.ground;
+const term = Terminal(g, { pictures: PICS, ...(F.accent ? { accent: F.accent } : {}) }).set(F), accent = F.accent || "#D97757";
+if (FILL) {
+  const A = FILL.at, lines = FILL.lines || [], end = Math.max(A.appear, ...(A.lines || []), A.scan ? A.scan[1] : 0, A.fix ? A.fix[1] : 0) + 1.2;
+  const win = term.parts.win;
+  Object.assign(ring.style, { left: "40px", top: 528 - win.offsetHeight / 2 + "px", width: "1000px", height: win.offsetHeight + "px" });
+  function seek(t) {
+    checkSeek(t);
+    g.style.opacity = out(span(t, A.appear, A.appear + 0.25));
+    term.show(lines.map((l, i) => { const from = A.lines[i], next = A.lines[i + 1] ?? from + 0.8;
+      return l.type === "command" ? span(t, from, Math.max(from + 0.2, next - 0.1)) : out(span(t, from, from + 0.18)); }), FILL.progress ? (span(t, A.progress?.[0] ?? A.appear + 0.3, A.progress?.[1] ?? end)) : 0);
+    if (FILL.glow) { const from = A.glow ?? A.appear + 0.4, k = span(t, from, from + 0.6), lit = span(t, from + 0.55, from + 0.75);
+      ring.style.opacity = k > 0 ? 1 : 0;
+      ring.style.background = `conic-gradient(from ${k * 360}deg, transparent 0 ${300 * (1 - lit)}deg, ${accent} ${360 - 2 * lit}deg 360deg)`;
+      if (lit >= 1) ring.style.background = accent + "CC"; }
+  }
+  // a check of the lines: a red scan runs down; a line with "flag" turns red and wears that label; then it is rewritten as "fixed", green
+  const scan = A.scan, bad = lines.map((l, i) => ({ l, row: term.parts.rows[i] })).filter((x) => x.l.flag);
+  let checkSeek = () => {};
+  if (scan && bad.length) {
+    const NO = "#e5484d", YES = "#23a55a", make = (css, into) => { const d = document.createElement("div"); d.style.cssText = css; into.appendChild(d); return d; };
+    const box = win.getBoundingClientRect(), base = stage.getBoundingClientRect(), left = box.left - base.left, top = box.top - base.top;
+    const beam = make(`position:absolute;left:${left}px;width:${box.width}px;height:70px;margin-top:-35px;opacity:0;pointer-events:none;background:linear-gradient(rgba(229,72,77,0),rgba(229,72,77,.55),rgba(229,72,77,0));border-bottom:0`, stage);
+    const count = F.count ? make(`position:absolute;left:0;width:1080px;top:${Math.max(8, top - 100)}px;text-align:center;font:900 62px/84px -apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;opacity:0;white-space:nowrap`, stage) : null;
+    bad.forEach((x) => { x.y = x.row.getBoundingClientRect().top - base.top + x.row.offsetHeight / 2; x.text = x.row.lastElementChild || x.row; x.was = x.l.text; x.row.style.position = "relative"; x.row.style.borderRadius = "10px";
+      x.tag = make(`position:absolute;right:-12px;top:50%;transform:translateY(-50%);padding:0 18px;border-radius:999px;font:800 24px/42px -apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;color:#fff;background:${NO};white-space:nowrap;opacity:0`, x.row); x.tag.textContent = x.l.flag;
+      x.at = scan[0] + (scan[1] - scan[0]) * clamp((x.y - top) / box.height); });
+    const fixes = A.fix ? bad.map((_, i) => A.fix[0] + (A.fix[1] - A.fix[0]) * i / Math.max(1, bad.length - 1)) : [];
+    checkSeek = (t) => {
+      const k = span(t, scan[0], scan[1]); beam.style.top = top + k * box.height + "px"; beam.style.opacity = k > 0 && k < 1 ? 1 : 0;
+      let found = 0, mended = 0;
+      bad.forEach((x, i) => { const seen = t >= x.at, ok = A.fix && t >= fixes[i] && x.l.fixed !== undefined, color = !seen ? "" : ok ? YES : NO, k2 = span(t, ok ? fixes[i] : x.at, (ok ? fixes[i] : x.at) + 0.35), pop = k2 > 0 && k2 < 1 ? Math.sin(Math.PI * k2) : 0;
+        if (seen) found++; if (seen && ok) mended++;
+        const text = ok ? x.l.fixed : x.was; if (x.text.textContent !== text) x.text.textContent = text;
+        x.row.style.background = color ? color + "33" : ""; x.row.style.boxShadow = color ? `0 0 0 3px ${color}, 0 0 ${10 + 30 * pop}px ${color}` : "none";
+        x.tag.style.opacity = seen && !ok ? out(span(t, x.at, x.at + 0.2)) : 0; });
+      if (count) { const left2 = found - mended, done = A.fix && mended === bad.length; count.style.opacity = found ? 1 : 0; count.style.color = done ? YES : NO; count.textContent = done ? F.count.clear || "" : left2 + " " + (left2 === 1 ? F.count.problem || "" : F.count.problems || ""); }
+    };
+  }
+  let driven = false;                       // once a tool asks for moments, the loop stops
+  window.__hf = { seek: (t) => { driven = true; seek(t); } };
+  window.__player = { getDuration: () => end + 1.2, renderSeek: window.__hf.seek };
+  const asked = Q.get("t");
+  if (asked !== null) seek(parseFloat(asked));
+  else { const t0 = performance.now(), from = A.appear - 0.3, len = end + 1.5 - from; (function tick(now) { if (driven) return; seek(from + ((now - t0) / 1000) % len); requestAnimationFrame(tick); })(t0); }
+}
+</script>
+<script>/* color layer: "colors" in the fill replaces the graphic's own colors by name; see make_colors_swappable.py */
+(() => {
+  const TABLE = {"ground": ["#0C0F12"], "accent": ["#D97757"]};
+  const code = document.getElementById("graphic"), F = window.FILL || JSON.parse(new URLSearchParams(location.search).get("fill") || "null") || {}, want = F.colors || {};
+  const rgb = (c) => c[0] === "#" ? [1, 3, 5].map((i) => parseInt(c.length < 7 ? c[(i + 1) / 2] + c[(i + 1) / 2] : c.slice(i, i + 2), 16)) : c.match(/\d+/g).slice(0, 3).map(Number);
+  const hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m; if (!d) return [0, 0, l];
+    return [((M === r ? (g - b) / d + 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) % 6) * 60, d / (1 - Math.abs(2 * l - 1)), l]; };
+  const back = ([h, s, l]) => [0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
+  const swaps = {};
+  for (const [name, list] of Object.entries(TABLE)) { if (name === "series" || !want[name]) continue; const to = hsl(rgb(want[name]));
+    for (const c of list) { const own = hsl(rgb(c)), base = hsl(rgb(list.find((x) => (hsl(rgb(x))[2] < 0.5) === (own[2] < 0.5))));
+      const out = back([to[0], to[1], Math.max(0, Math.min(1, to[2] + own[2] - base[2]))]);
+      swaps[c] = c[0] === "#" ? "#" + out.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase() : "rgba(" + out.join(","); } }
+  if (want.series && want.series.length && TABLE.series) TABLE.series.forEach((c, i) => { swaps[c] = want.series[i % want.series.length]; });
+  const keys = Object.keys(swaps), find = keys.length ? new RegExp(keys.map((k) => k.replace(/[()]/g, "\\$&")).join("|"), "g") : null;
+  const paint = (t) => find ? t.replace(find, (m) => swaps[m]) : t;
+  if (find) { document.querySelectorAll("style").forEach((s) => { s.textContent = paint(s.textContent); });
+    document.querySelectorAll("body [style], body [fill], body [stroke]").forEach((e) => { for (const a of ["style", "fill", "stroke"]) if (e.hasAttribute(a)) e.setAttribute(a, paint(e.getAttribute(a))); }); }
+  const run = document.createElement("script"); run.textContent = paint(code.textContent); code.after(run);
+})();
+</script>
+</body></html>

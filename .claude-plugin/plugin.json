@@ -1,0 +1,10 @@
+{
+  "name": "shorts-maker",
+  "description": "Makes vertical Shorts. While it is in use, a video can only be made by its own renderer, which checks the storyboard and stills first.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Monika Mileva, The Expert Impact"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": "https://github.com/rocket-angel/shorts-video-maker"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "shorts-video-maker",
+  "owner": { "name": "Monika Mileva, The Expert Impact" },
+  "plugins": [ { "name": "shorts-maker", "source": "./", "description": "Makes vertical Shorts with animated graphics from a talking recording." } ]
+}

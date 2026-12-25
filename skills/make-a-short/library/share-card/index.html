@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Share card: your result, ready to post</title>
+<!-- LIBRARY PAGE, one file, nothing else needed. Our own graphic: every color and word can be changed.
+     THE GRAPHIC: a result card builds piece by piece, its numbers counting up; then color dots are tapped and each new color
+     sweeps over the card from the dot.
+     NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as "fill":
+       { "kicker": "...", "title": "...", "labelHead": "...", "label": "...", "tags": "...",
+         "lists": [{ "head": "...", "items": ["..."] }],            (up to two, three items each)
+         "stats": [{ "value": "1,200", "name": "..." }],            (up to four; the number in a value counts up)
+         "footer": "...", "buttons": ["..."], "themes": ["#color", ...],
+         "at": { "appear": 0, "build": 1.4, "picks": [{ "theme": 1, "at": 2.4 }] } }     ("build": when the card is complete)
+     Every part may be left out. Colors, optional: "ground". Given as window.FILL before the script, or as ?fill=<that JSON>.
+     With no fill: the plain background. 
+     COLORS: every color of this graphic's own can be changed: "colors": { "ground": "#..." }. -->
+<style>html,body{margin:0}#stage{position:relative;width:1080px;height:1056px;overflow:hidden;background:#0C0F12;font-family:-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;color:#fff}
+.card{position:absolute;left:150px;top:24px;width:780px;height:836px;box-sizing:border-box;border-radius:44px;padding:34px 44px 24px;display:flex;flex-direction:column;overflow:hidden}
+#holder{position:absolute;inset:0}.p{position:relative}.kicker{font-size:28px;font-weight:600;letter-spacing:2px;text-transform:uppercase;opacity:.82}
+.title{font-size:66px;font-weight:800;line-height:74px;margin-top:6px}.box{background:rgba(255,255,255,.95);color:#16151a;border-radius:26px;padding:18px 28px;margin-top:16px}
+.lh{font-size:25px;font-weight:600;opacity:.6}.lv{font-size:56px;font-weight:800;line-height:66px}.tg{font-size:26px;font-weight:600;opacity:.75}
+.lists{display:flex;gap:30px;margin-top:16px}.lists>div{flex:1;min-width:0}.li{font-size:32px;line-height:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.st{background:rgba(0,0,0,.2);border-radius:22px;padding:8px 26px}.sv{font-size:54px;font-weight:800;line-height:62px;font-variant-numeric:tabular-nums}.sn{font-size:25px;opacity:.82}
+.foot{margin-top:auto;font-size:26px;opacity:.75}
+.dot{position:absolute;top:884px;width:60px;height:60px;border-radius:50%;box-sizing:border-box;border:3px solid rgba(255,255,255,.3)}
+.btn{position:absolute;top:972px;height:62px;line-height:62px;border-radius:31px;text-align:center;font-size:28px;font-weight:700;border:2px solid rgba(255,255,255,.45);box-sizing:content-box;white-space:nowrap;overflow:hidden}
+#tap{position:absolute;width:60px;height:60px;border-radius:50%;border:4px solid #fff;margin:-30px 0 0 -30px;opacity:0}</style>
+</head><body><div id="stage"><div id="holder"></div></div>
+<script type="text/x-graphic" id="graphic">
+const Q = new URLSearchParams(location.search), FILL = window.FILL || JSON.parse(Q.get("fill") || "null");
+const clamp = (x) => Math.max(0, Math.min(1, x)), span = (t, a, b) => clamp((t - a) / (b - a)), out = (x) => 1 - Math.pow(1 - x, 3), inout = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+if (FILL) {
+  const F = FILL, stage = document.getElementById("stage"), holder = document.getElementById("holder");
+  if (F.ground) stage.style.background = F.ground;
+  const themes = F.themes || ["#B85C3E", "#2B55C4", "#1F7A57", "#7A2F66"];
+  const E = (cls, into, text) => { const d = document.createElement("div"); d.className = cls; if (text !== undefined) d.textContent = text; into.appendChild(d); return d; };
+  const count = (v, k) => String(v).replace(/[0-9][0-9,]*(\.[0-9]+)?/, (m) => { const dec = (m.split(".")[1] || "").length, n = parseFloat(m.replace(/,/g, "")) * k;
+    return m.includes(",") ? n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : n.toFixed(dec); });
+  // one card for each color, stacked; a new color is revealed by a circle growing from its dot
+  const cards = themes.map((color) => {
+    const c = E("card", holder); c.style.background = color; const parts = [], nums = [];
+    const add = (e) => { e.classList.add("p"); parts.push(e); return e; };
+    if (F.kicker) add(E("kicker", c, F.kicker));
+    if (F.title) add(E("title", c, F.title));
+    if (F.label) { const b = add(E("box", c)); if (F.labelHead) E("lh", b, F.labelHead); E("lv", b, F.label); if (F.tags) E("tg", b, F.tags); }
+    if (F.lists) { const row = add(E("lists", c)); F.lists.slice(0, 2).forEach((l) => { const col = E("", row); E("lh", col, l.head); (l.items || []).slice(0, 3).forEach((x, i) => E("li", col, i + 1 + ". " + x)); }); }
+    if (F.stats) { const g = E("stats", c); F.stats.slice(0, 4).forEach((s) => { const b = add(E("st", g)), v = E("sv", b, s.value); E("sn", b, s.name); nums.push([v, s.value]); }); }
+    if (F.footer) add(E("foot", c, F.footer));
+    return { c, parts, nums };
+  });
+  const dotX = themes.map((_, i) => 540 - (themes.length * 96 - 36) / 2 + i * 96);
+  const dots = themes.map((color, i) => { const d = E("dot", stage); d.style.left = dotX[i] + "px"; d.style.background = color; return d; });
+  const names = (F.buttons || []).slice(0, 3), BW = 230;
+  const buttons = names.map((n, i) => { const b = E("btn", stage, n); b.style.width = BW + "px"; b.style.left = 540 - (names.length * (BW + 24) - 24) / 2 + i * (BW + 24) + "px"; if (!i) { b.style.background = "#fff"; b.style.color = "#111"; } return b; });
+  const tap = E("", stage); tap.id = "tap";
+  const A = F.at, picks = A.picks || [], end = Math.max(A.build, ...picks.map((p) => p.at + 0.5)) + 0.4;
+  function seek(t) {
+    const rise = out(span(t, A.appear, A.appear + 0.35)); holder.style.opacity = rise; holder.style.transform = `translateY(${(1 - rise) * 60}px)`;
+    let shown = 0; const done = picks.filter((p) => t >= p.at);
+    cards.forEach((card, i) => {
+      card.parts.forEach((e, j) => { const from = A.appear + 0.1 + (A.build - A.appear - 0.4) * j / Math.max(1, card.parts.length - 1), k = out(span(t, from, from + 0.3)); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 24}px)`; });
+      card.nums.forEach(([el, v]) => { el.textContent = count(v, out(span(t, A.appear + 0.3, A.build))); });
+      card.c.style.zIndex = 0; card.c.style.visibility = i === 0 && !done.length ? "visible" : "hidden";
+    });
+    let last = 0, z = 0;
+    for (const p of [{ theme: 0, at: -9 }, ...done]) { const card = cards[p.theme], k = inout(span(t, p.at, p.at + 0.45)); card.c.style.visibility = "visible"; card.c.style.zIndex = ++z;
+      card.c.style.clipPath = `circle(${k * 1400}px at ${dotX[p.theme] + 30 - 150}px 890px)`; last = p.theme; }
+    dots.forEach((d, i) => { const on = i === last && t >= A.build - 0.3; d.style.opacity = out(span(t, A.build - 0.4, A.build)); d.style.borderColor = on ? "#fff" : "rgba(255,255,255,.3)"; d.style.borderWidth = on ? "6px" : "3px"; d.style.transform = `scale(${on ? 1.1 : 1})`; });
+    buttons.forEach((b, i) => { b.style.opacity = out(span(t, A.build - 0.2 + i * 0.08, A.build + 0.15 + i * 0.08)); });
+    let ring = 0; for (const p of picks) { const k = span(t, p.at - 0.15, p.at + 0.3); if (k > 0 && k < 1) { ring = 1 - k; Object.assign(tap.style, { left: dotX[p.theme] + 30 + "px", top: "914px", transform: `scale(${0.8 + k})` }); } }
+    tap.style.opacity = ring;
+  }
+  let driven = false;                       // once a tool asks for moments, the loop stops
+  window.__hf = { seek: (t) => { driven = true; seek(t); } };
+  window.__player = { getDuration: () => end + 1.2, renderSeek: window.__hf.seek };
+  const asked = Q.get("t");
+  if (asked !== null) seek(parseFloat(asked));
+  else { const t0 = performance.now(), from = A.appear - 0.3, len = end + 1.8 - from; (function tick(now) { if (driven) return; seek(from + ((now - t0) / 1000) % len); requestAnimationFrame(tick); })(t0); }
+}
+</script>
+<script>/* color layer: "colors" in the fill replaces the graphic's own colors by name; see make_colors_swappable.py */
+(() => {
+  const TABLE = {"ground": ["#0C0F12"], "series": ["#B85C3E", "#2B55C4", "#1F7A57", "#7A2F66"]};
+  const code = document.getElementById("graphic"), F = window.FILL || JSON.parse(new URLSearchParams(location.search).get("fill") || "null") || {}, want = F.colors || {};
+  const rgb = (c) => c[0] === "#" ? [1, 3, 5].map((i) => parseInt(c.length < 7 ? c[(i + 1) / 2] + c[(i + 1) / 2] : c.slice(i, i + 2), 16)) : c.match(/\d+/g).slice(0, 3).map(Number);
+  const hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m; if (!d) return [0, 0, l];
+    return [((M === r ? (g - b) / d + 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) % 6) * 60, d / (1 - Math.abs(2 * l - 1)), l]; };
+  const back = ([h, s, l]) => [0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
+  const swaps = {};
+  for (const [name, list] of Object.entries(TABLE)) { if (name === "series" || !want[name]) continue; const to = hsl(rgb(want[name]));
+    for (const c of list) { const own = hsl(rgb(c)), base = hsl(rgb(list.find((x) => (hsl(rgb(x))[2] < 0.5) === (own[2] < 0.5))));
+      const out = back([to[0], to[1], Math.max(0, Math.min(1, to[2] + own[2] - base[2]))]);
+      swaps[c] = c[0] === "#" ? "#" + out.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase() : "rgba(" + out.join(","); } }
+  if (want.series && want.series.length && TABLE.series) TABLE.series.forEach((c, i) => { swaps[c] = want.series[i % want.series.length]; });
+  const keys = Object.keys(swaps), find = keys.length ? new RegExp(keys.map((k) => k.replace(/[()]/g, "\\$&")).join("|"), "g") : null;
+  const paint = (t) => find ? t.replace(find, (m) => swaps[m]) : t;
+  if (find) { document.querySelectorAll("style").forEach((s) => { s.textContent = paint(s.textContent); });
+    document.querySelectorAll("body [style], body [fill], body [stroke]").forEach((e) => { for (const a of ["style", "fill", "stroke"]) if (e.hasAttribute(a)) e.setAttribute(a, paint(e.getAttribute(a))); }); }
+  const run = document.createElement("script"); run.textContent = paint(code.textContent); code.after(run);
+})();
+</script>
+</body></html>
