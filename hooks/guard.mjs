@@ -68,7 +68,7 @@ const tool = d.tool_name, inp = d.tool_input || {};
 // every tool that runs a command: Bash, PowerShell (Windows) and Monitor (commands watched in the background)
 const shell = ["Bash", "PowerShell", "Monitor"].includes(tool), ps = tool === "PowerShell";
 if (d.hook_event_name === "UserPromptSubmit") { if ((PROJECT ? /^\/(shorts-maker:)?make-a-short\b/ : /^\/shorts-maker:/).test(String(d.prompt || "").trimStart())) arm(); process.exit(0); }
-if ((tool === "Skill" && (PROJECT ? /^(shorts-maker:)?make-a-short$/ : /^shorts-maker:/).test(String(inp.skill || ""))) || (shell && (words(inp.command || "", ps) || []).some((w) => /(^|\/)render\.mjs$/.test(w) && inside(path.resolve(d.cwd || process.cwd(), w))))) arm();
+if ((tool === "Skill" && (PROJECT ? /^(shorts-maker:)?make-a-short$/ : /^shorts-maker:/).test(String(inp.skill || ""))) || (shell && (words(inp.command || "", ps) || []).some((w) => /(^|[\\/])render\.mjs$/.test(w) && inside(path.resolve(d.cwd || process.cwd(), w))))) arm();
 if (!fs.existsSync(record)) process.exit(0);
 if (shell) command(inp.command || "", d.cwd || process.cwd(), ps);
 if (["Write", "Edit", "NotebookEdit"].includes(tool)) {
