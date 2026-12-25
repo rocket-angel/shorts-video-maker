@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Claude reaches out and finds them</title>
+<!-- LIBRARY PAGE, one file, nothing else needed. Dark, in Claude's own orange.
+     THE GRAPHIC: the Claude mark in the middle; thin curved lines reach out one after another, each ending in a point of
+     light that rings once; the mark pulses as each is found.
+     NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as "fill":
+       { "places": 9  (or ["name", "name", ...], up to 12), "title": "optional",
+         "at": { "appear": 0, "places": [0.6, 0.9, ...] } }        (seconds: one moment each)
+     or "at": { "appear": 0, "from": 0.6, "to": 2.8 } for a run that quickens.
+     "logo": another mark, "accent" and "ground": other colors. Given as window.FILL before the script, or as ?fill=<that JSON>.
+     With no fill: the mark alone. REAL: the Claude mark (the studio's logo file). 
+     COLORS: every color of this graphic's own can be changed: "colors": { "ground": "#...", "card": "#...", "ink": "#...", "accent": "#..." }. -->
+<style>html,body{margin:0}#stage{width:1080px;height:1056px;overflow:hidden;background:#0F0D0C}svg{display:block;font-family:-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif}</style>
+</head><body><div id="stage"><svg id="s" width="1080" height="1056" viewBox="0 0 1080 1056"></svg></div>
+<script type="text/x-graphic" id="graphic">
+const Q = new URLSearchParams(location.search), FILL = window.FILL || JSON.parse(Q.get("fill") || "null"), F = FILL || {};
+const LOGO = "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRDk3NzU3IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q2xhdWRlPC90aXRsZT48cGF0aCBkPSJtNC43MTQ0IDE1Ljk1NTUgNC43MTc0LTIuNjQ3MS4wNzktLjIzMDctLjA3OS0uMTI3NWgtLjIzMDdsLS43ODkzLS4wNDg2LTIuNjk1Ni0uMDcyOS0yLjMzNzUtLjA5NzEtMi4yNjQ2LS4xMjE0LS41NzA3LS4xMjE1LS41MzQzLS43MDQyLjA1NDYtLjM1MjIuNDc5Ny0uMzIxOC42ODYuMDYwOCAxLjUxNzkuMTAzMiAyLjI3NjcuMTU3OCAxLjY1MTQuMDk3MiAyLjQ0NjguMjU1aC4zODg2bC4wNTQ2LS4xNTc5LS4xMzM2LS4wOTcxLS4xMDMyLS4wOTcyTDYuOTczIDkuODM1NmwtMi41NS0xLjY4NzktMS4zMzU2LS45NzE0LS43MjI1LS40OTE4LS4zNjQzLS40NjE0LS4xNTc4LTEuMDA3OC42NTU3LS43MjI1Ljg4MDMuMDYwNy4yMjQ2LjA2MDcuODkyNS42ODYgMS45MDY0IDEuNDc1NCAyLjQ4OTMgMS44MzM2LjM2NDMuMzAzNS4xNDU3LS4xMDMyLjAxODItLjA3MjgtLjE2NC0uMjczMy0xLjM1MzktMi40NDY3LTEuNDQ1LTIuNDg5My0uNjQzNS0xLjAzMi0uMTctLjYxOTRjLS4wNjA3LS4yNTUtLjEwMzItLjQ2NzQtLjEwMzItLjcyODVMNi4yODcuMTMzNSA2LjY5OTcgMGwuOTk1Ny4xMzM2LjQxOS4zNjQyLjYxOTIgMS40MTQ3IDEuMDAxOCAyLjIyODIgMS41NTQzIDMuMDI5Ni40NTUzLjg5ODUuMjQyOS44MzE4LjA5MS4yNTVoLjE1Nzl2LS4xNDU3bC4xMjc1LTEuNzA2LjIzNjgtMi4wOTQ3LjIzMDctMi42OTU3LjA3ODktLjc1ODkuMzc2NC0uOTEwNy43NDY4LS40OTE4LjU4MjguMjc5My40Nzk3LjY4Ni0uMDY2OC40NDMzLS4yODUzIDEuODUxNy0uNTU4NiAyLjkwMjEtLjM2NDMgMS45NDI5aC4yMTI1bC4yNDI5LS4yNDI5Ljk4MzUtMS4zMDUzIDEuNjUxNC0yLjA2NDMuNzI4Ni0uODE5Ni44NS0uOTA0Ni41NDY0LS40MzExaDEuMDMyMWwuNzU5IDEuMTI5My0uMzQgMS4xNjU3LTEuMDYyNSAxLjM0NzgtLjg4MDQgMS4xNDE0LTEuMjYyOCAxLjctLjc4OTMgMS4zNi4wNzI5LjEwOTMuMTg4Mi0uMDE4MyAyLjg1MzUtLjYwNyAxLjU0MjEtLjI3OTQgMS44Mzk2LS4zMTU3LjgzMTguMzg4Ni4wOTEuMzk0Ni0uMzI3OC44MDc1LTEuOTY3LjQ4NTctMi4zMDcyLjQ2MTQtMy40MzY0LjgxMzYtLjA0MjUuMDMwNC4wNDg2LjA2MDcgMS41NDgyLjE0NTcuNjYxOC4wMzY0aDEuNjIxbDMuMDE3NS4yMjQ3Ljc4OTIuNTIyLjQ3MzYuNjM3Ni0uMDc5LjQ4NTctMS4yMTQyLjYxOTMtMS42MzkzLS4zODg2LTMuODI1LS45MTA3LTEuMzExMy0uMzI3OWgtLjE4MjJ2LjEwOTNsMS4wOTI5IDEuMDY4NiAyLjAwMzUgMS44MDkyIDIuNTA3NSAyLjMzMTQuMTI3NS41NzY4LS4zMjE4LjQ1NTQtLjM0LS4wNDg2LTIuMjAzOS0xLjY1NzUtLjg1LS43NDY4LTEuOTI0Ni0xLjYyMWgtLjEyNzV2LjE3bC40NDMyLjY0OTYgMi4zNDM2IDMuNTIxNC4xMjE0IDEuMDgwNy0uMTcuMzUyMS0uNjA3MS4yMTI1LS42Njc5LS4xMjE0LTEuMzcyMS0xLjkyNDZMMTQuMzggMTcuOTU5bC0xLjE0MTQtMS45NDI4LS4xMzk3LjA3OS0uNjc0IDcuMjU1Mi0uMzE1Ni4zNzAzLS43Mjg2LjI3OTMtLjYwNzEtLjQ2MTQtLjMyMTgtLjc0NjguMzIxOC0xLjQ3NTMuMzg4Ni0xLjkyNDYuMzE1Ny0xLjUzLjI4NTMtMS45MDA0LjE3LS42MzE0LS4wMTIxLS4wNDI1LS4xMzk3LjAxODItMS40MzI4IDEuOTY3Mi0yLjE3OTYgMi45NDQ2LTEuNzI0MyAxLjg0NTYtLjQxMjguMTY0LS43MTY0LS4zNzA0LjA2NjctLjY2MTguNDAwOC0uNTg4OSAyLjM4Ni0zLjAzNTcgMS40Mzg5LTEuODgyLjkyOS0xLjA4NjgtLjAwNjItLjE1NzloLS4wNTQ2bC02LjMzODUgNC4xMTY0LTEuMTI5My4xNDU3LS40ODU3LS40NTU0LjA2MDgtLjc0NjcuMjMwNy0uMjQyOSAxLjkwNjQtMS4zMTE0WiIvPjwvc3ZnPg==", ACCENT = F.accent || "#D97757";
+const clamp = (x) => Math.max(0, Math.min(1, x)), span = (t, a, b) => clamp((t - a) / (b - a)), out = (x) => 1 - Math.pow(1 - x, 3), inout = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+if (F.ground) document.getElementById("stage").style.background = F.ground;
+const s = document.getElementById("s"), NS = "http://www.w3.org/2000/svg";
+const el = (tag, a, into = s) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); into.appendChild(e); return e; };
+const defs = el("defs", {});
+const stops = (g, list) => list.forEach(([o, a]) => el("stop", { offset: o, "stop-color": ACCENT, "stop-opacity": a }, g));
+stops(el("radialGradient", { id: "warm" }, defs), [[0, .28], [.45, .08], [1, 0]]);
+stops(el("radialGradient", { id: "halo" }, defs), [[0, .9], [.35, .28], [1, 0]]);
+const names = Array.isArray(F.places) ? F.places : Array.from({ length: F.places || 0 }, () => ""), n = Math.min(12, names.length);
+const CX = 540, CY = F.title ? 566 : 528;
+const pat = el("pattern", { id: "dots", width: 44, height: 44, patternUnits: "userSpaceOnUse", x: CX - 22, y: CY - 22 }, defs); el("circle", { cx: 22, cy: 22, r: 2.2, fill: "#fff", opacity: .13 }, pat);
+const fade = el("radialGradient", { id: "fade", cx: CX, cy: CY, r: 560, gradientUnits: "userSpaceOnUse" }, defs); [[0, 1], [.6, .6], [1, 0]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, fade));
+el("rect", { width: 1080, height: 1056, fill: "url(#fade)" }, el("mask", { id: "m" }, defs));
+el("rect", { width: 1080, height: 1056, fill: "url(#dots)", mask: "url(#m)" });
+el("circle", { cx: CX, cy: CY, r: 500, fill: "url(#warm)" });
+for (const r of [205, 330, 455]) el("circle", { cx: CX, cy: CY, r, fill: "none", stroke: "#fff", "stroke-opacity": .06, "stroke-width": 2 });
+if (F.title) el("text", { x: CX, y: 104, "text-anchor": "middle", "font-size": 52, "font-weight": 700, "letter-spacing": 1, fill: "#F4EFEA" }).textContent = F.title;
+// places evenly round the mark, near and far in turn; they are found in an order that jumps across the circle
+const spots = Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + (i + 0.5) * 2 * Math.PI / n + (i % 3 - 1) * 0.07, r = n > 4 && i % 2 ? 300 : 418; return { a, x: CX + r * Math.cos(a), y: CY + r * Math.sin(a) * 0.98 }; });
+const gcd = (a, b) => b ? gcd(b, a % b) : a; let stride = Math.max(1, Math.round(n * 0.38)); while (n > 2 && gcd(stride, n) > 1) stride++;
+const order = spots.map((_, i) => spots[(i * stride) % n]);
+const places = order.map((p, i) => {
+  const sx = CX + 100 * Math.cos(p.a), sy = CY + 100 * Math.sin(p.a), mx = (sx + p.x) / 2 - (p.y - sy) * 0.16, my = (sy + p.y) / 2 + (p.x - sx) * 0.16;
+  const grad = el("linearGradient", { id: "g" + i, gradientUnits: "userSpaceOnUse", x1: sx, y1: sy, x2: p.x, y2: p.y }, defs); stops(grad, [[0, .15], [1, .95]]);
+  const line = el("path", { d: `M${sx} ${sy}Q${mx} ${my} ${p.x} ${p.y}`, fill: "none", stroke: `url(#g${i})`, "stroke-width": 3.5, "stroke-linecap": "round" });
+  const comet = el("circle", { r: 18, fill: "url(#halo)", opacity: 0 });
+  const ripple = el("circle", { cx: p.x, cy: p.y, r: 0, fill: "none", stroke: ACCENT, "stroke-width": 3, opacity: 0 });
+  const node = el("g", {}); el("circle", { cx: p.x, cy: p.y, r: 36, fill: "url(#halo)", opacity: .7 }, node); el("circle", { cx: p.x, cy: p.y, r: 11, fill: "#FFF6EF" }, node); el("circle", { cx: p.x, cy: p.y, r: 19, fill: "none", stroke: ACCENT, "stroke-width": 3 }, node);
+  const below = p.y > CY - 40, label = el("text", { x: clamp((p.x - 120) / 840) * 840 + 120, y: p.y + (below ? 62 : -40), "text-anchor": "middle", "font-size": 32, "font-weight": 500, fill: "#E9E2DC" }, node); label.textContent = names[spots.indexOf(p)] || "";
+  return { ...p, line, comet, ripple, node };
+});
+const pulse = el("circle", { cx: CX, cy: CY, r: 100, fill: "none", stroke: ACCENT, "stroke-width": 3, opacity: 0 });
+const centre = el("g", {});
+el("circle", { cx: CX, cy: CY, r: 170, fill: "url(#halo)", opacity: .5 }, centre);
+el("circle", { cx: CX, cy: CY, r: 98, fill: "#1B1614", stroke: ACCENT, "stroke-opacity": .55, "stroke-width": 2.5 }, centre);
+const mark = el("image", { href: F.logo || LOGO, x: CX - 58, y: CY - 58, width: 116, height: 116 }, centre);
+if (FILL && FILL.at) {
+  const A = FILL.at, moments = A.places || order.map((_, i) => A.from + (A.to - A.from) * Math.sqrt(1 - Math.pow(1 - i / Math.max(1, n - 1), 2)) );
+  const end = Math.max(A.appear, ...moments) + 0.8;
+  function seek(t) {
+    const rise = out(span(t, A.appear, A.appear + 0.45)); centre.style.opacity = rise; centre.setAttribute("transform", `translate(${CX} ${CY}) scale(${0.7 + 0.3 * rise}) translate(${-CX} ${-CY})`);
+    mark.setAttribute("transform", `rotate(${(t - A.appear) * 9} ${CX} ${CY})`);
+    let beat = 0, wave = 1;
+    places.forEach((p, i) => {
+      const k = inout(span(t, moments[i], moments[i] + 0.4)), len = p.line.getTotalLength(); p.line.style.strokeDasharray = len; p.line.style.strokeDashoffset = len * (1 - k); p.line.style.opacity = k > 0 ? 1 : 0;
+      const at = p.line.getPointAtLength(len * k); p.comet.setAttribute("cx", at.x); p.comet.setAttribute("cy", at.y); p.comet.setAttribute("opacity", k > 0 && k < 1 ? 1 : 0);
+      const land = out(span(t, moments[i] + 0.36, moments[i] + 0.6)); p.node.style.opacity = land;
+      const r = span(t, moments[i] + 0.38, moments[i] + 0.95); p.ripple.setAttribute("r", 19 + 52 * out(r)); p.ripple.setAttribute("opacity", r > 0 && r < 1 ? 0.8 * (1 - r) : 0);
+      const b = span(t, moments[i], moments[i] + 0.55); if (b > 0 && b < 1) { beat = Math.max(beat, Math.sin(Math.PI * b)); wave = b; }
+    });
+    pulse.setAttribute("r", 98 + 90 * out(wave)); pulse.setAttribute("opacity", wave < 1 ? 0.55 * (1 - wave) : 0);
+  }
+  let driven = false;                       // once a tool asks for moments, the loop stops
+  window.__hf = { seek: (t) => { driven = true; seek(t); } };
+  window.__player = { getDuration: () => end + 1.2, renderSeek: window.__hf.seek };
+  const asked = Q.get("t");
+  if (asked !== null) seek(parseFloat(asked));
+  else { const t0 = performance.now(), from = A.appear - 0.3, len = end + 1.8 - from; (function tick(now) { if (driven) return; seek(from + ((now - t0) / 1000) % len); requestAnimationFrame(tick); })(t0); }
+}
+</script>
+<script>/* color layer: "colors" in the fill replaces the graphic's own colors by name; see make_colors_swappable.py */
+(() => {
+  const TABLE = {"ground": ["#0F0D0C"], "card": ["#1B1614"], "ink": ["#F4EFEA", "#E9E2DC"], "accent": ["#D97757"]};
+  const code = document.getElementById("graphic"), F = window.FILL || JSON.parse(new URLSearchParams(location.search).get("fill") || "null") || {}, want = F.colors || {};
+  const rgb = (c) => c[0] === "#" ? [1, 3, 5].map((i) => parseInt(c.length < 7 ? c[(i + 1) / 2] + c[(i + 1) / 2] : c.slice(i, i + 2), 16)) : c.match(/\d+/g).slice(0, 3).map(Number);
+  const hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m; if (!d) return [0, 0, l];
+    return [((M === r ? (g - b) / d + 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) % 6) * 60, d / (1 - Math.abs(2 * l - 1)), l]; };
+  const back = ([h, s, l]) => [0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
+  const swaps = {};
+  for (const [name, list] of Object.entries(TABLE)) { if (name === "series" || !want[name]) continue; const to = hsl(rgb(want[name]));
+    for (const c of list) { const own = hsl(rgb(c)), base = hsl(rgb(list.find((x) => (hsl(rgb(x))[2] < 0.5) === (own[2] < 0.5))));
+      const out = back([to[0], to[1], Math.max(0, Math.min(1, to[2] + own[2] - base[2]))]);
+      swaps[c] = c[0] === "#" ? "#" + out.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase() : "rgba(" + out.join(","); } }
+  if (want.series && want.series.length && TABLE.series) TABLE.series.forEach((c, i) => { swaps[c] = want.series[i % want.series.length]; });
+  const keys = Object.keys(swaps), find = keys.length ? new RegExp(keys.map((k) => k.replace(/[()]/g, "\\$&")).join("|"), "g") : null;
+  const paint = (t) => find ? t.replace(find, (m) => swaps[m]) : t;
+  if (find) { document.querySelectorAll("style").forEach((s) => { s.textContent = paint(s.textContent); });
+    document.querySelectorAll("body [style], body [fill], body [stroke]").forEach((e) => { for (const a of ["style", "fill", "stroke"]) if (e.hasAttribute(a)) e.setAttribute(a, paint(e.getAttribute(a))); }); }
+  const run = document.createElement("script"); run.textContent = paint(code.textContent); code.after(run);
+})();
+</script>
+</body></html>

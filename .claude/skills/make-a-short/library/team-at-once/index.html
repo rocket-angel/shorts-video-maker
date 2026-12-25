@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8"><title>One lead, several helpers working at once</title>
+<!-- LIBRARY PAGE, one file, nothing else needed. Our own graphic: every color and word can be changed.
+     THE GRAPHIC: a lead at the top, helpers under it. A dot carries the work down to each, their bars fill at the same time,
+     each gets a check when done, a dot carries the result back, and the lead's edge lights when all are back.
+     NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as "fill":
+       { "lead": { "name": "...", "sub": "...", "figure": true },          ("figure": the small Claude Code character)
+         "workers": [{ "name": "...", "task": "..." }],                    (two to six)
+         "at": { "appear": 0, "send": 0.6, "done": [1.6, 2.0, 1.8, 2.2] } }   (seconds; one "done" moment for each helper)
+     Colors, all optional: "ground", "card", "ink", "soft", "line", "accent", "ok". Without them: the dark set.
+     Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background.
+     Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. 
+     COLORS: every color of this graphic's own can be changed: "colors": { "ground": "#...", "card": "#...", "ink": "#...", "soft": "#...", "line": "#...", "accent": "#...", "ok": "#..." }. -->
+<style>html,body{margin:0}#stage{width:1080px;height:1056px;overflow:hidden;background:#0C0F12}svg{display:block;font-family:-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif}</style>
+</head><body><div id="stage"><svg id="s" width="1080" height="1056" viewBox="0 0 1080 1056"></svg></div>
+<script type="text/x-graphic" id="graphic">
+const Q = new URLSearchParams(location.search), FILL = window.FILL || JSON.parse(Q.get("fill") || "null");
+const clamp = (x) => Math.max(0, Math.min(1, x)), span = (t, a, b) => clamp((t - a) / (b - a)), out = (x) => 1 - Math.pow(1 - x, 3), inout = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+if (FILL) {
+  const C = { ground: "#0C0F12", card: "#171B21", ink: "#F2F2F0", soft: "#9A9EA6", line: "#2E343D", accent: "#D97757", ok: "#3DBB6B" };
+  for (const k in C) if (FILL[k]) C[k] = FILL[k];
+  document.getElementById("stage").style.background = C.ground;
+  const s = document.getElementById("s"), NS = "http://www.w3.org/2000/svg";
+  const el = (tag, a, into = s) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); into.appendChild(e); return e; };
+  const figure = () => {                        // " \u2590\u259B\u2588\u2588\u2588\u259C\u258C " / "\u259D\u259C\u2588\u2588\u2588\u2588\u2588\u259B\u2598" / "  \u2598\u2598 \u259D\u259D  ", one square for each quarter of a character
+    const bits = { " ": "0000", "\u2588": "1111", "\u2590": "0101", "\u258C": "1010", "\u259B": "1110", "\u259C": "1101", "\u2598": "1000", "\u259D": "0100" };
+    const art = [" \u2590\u259B\u2588\u2588\u2588\u259C\u258C ", "\u259D\u259C\u2588\u2588\u2588\u2588\u2588\u259B\u2598", "  \u2598\u2598 \u259D\u259D  "];
+    let r = "";
+    art.forEach((row, y) => [...row].forEach((ch, x) => [...bits[ch]].forEach((b, q) => { if (b === "1") r += `<rect x="${x * 2 + (q % 2)}" y="${y * 2 + (q > 1 ? 1 : 0)}" width="1.04" height="1.04"/>`; })));
+    return `<svg viewBox="0 0 18 6" width="150" height="100" preserveAspectRatio="none" fill="#d97757">${r}</svg>`; };
+  const words = (into, x, y, text, size, weight, color, max) => { const t = el("text", { x, y, "text-anchor": "middle", "font-size": size, "font-weight": weight, fill: color }, into); t.textContent = text || "";
+    if (t.getComputedTextLength() > max) { t.setAttribute("textLength", max); t.setAttribute("lengthAdjust", "spacingAndGlyphs"); } return t; };
+  const L = FILL.lead || {}, ws = FILL.workers || [], n = ws.length, rows = Math.ceil(n / 2);
+  const LH = (L.figure ? 126 : 20) + 90 + (L.sub ? 66 : 0), H = 176, GY = 30, DROP = 130, total = LH + DROP + rows * H + (rows - 1) * GY, top = (1056 - total) / 2;
+  const wires = el("g", {}), lead = el("g", {});
+  const lw = 460, lx = 540 - lw / 2;
+  const edge = el("rect", { x: lx, y: top, width: lw, height: LH, rx: 34, fill: C.card, stroke: C.line, "stroke-width": 4 }, lead);
+  let y = top + 20;
+  if (L.figure) { const h = document.createElement("div"); h.innerHTML = figure(); const v = h.firstChild; v.setAttribute("x", 465); v.setAttribute("y", y + 8); lead.appendChild(v); y += 120; }
+  words(lead, 540, y + 62, L.name, 58, 700, C.ink, lw - 50); if (L.sub) words(lead, 540, y + 108, L.sub, 34, 400, C.soft, lw - 50);
+  const helpers = ws.map((w, i) => {
+    const W = 440, alone = i === n - 1 && n % 2 === 1, x = alone ? 540 - W / 2 : i % 2 ? 600 : 40, wy = top + LH + DROP + Math.floor(i / 2) * (H + GY), cx = x + W / 2;
+    // the wire runs from under the lead to the helper; helpers below the first row are reached down the middle gap
+    const d = i < 2 || alone ? `M540 ${top + LH}C540 ${top + LH + 80} ${cx} ${wy - 90} ${cx} ${wy}` : `M540 ${top + LH}V${wy + H / 2 - 30}Q540 ${wy + H / 2} ${i % 2 ? 600 : 480} ${wy + H / 2}`;
+    const wire = el("path", { d, fill: "none", stroke: C.line, "stroke-width": 5, "stroke-dasharray": "12 12" }, wires);
+    const g = el("g", {});
+    const box = el("rect", { x, y: wy, width: W, height: H, rx: 28, fill: C.card, stroke: C.line, "stroke-width": 4 }, g);
+    words(g, cx - 24, wy + 58, w.name, 40, 700, C.ink, W - 130); words(g, cx - 24, wy + 104, w.task, 30, 400, C.soft, W - 130);
+    el("rect", { x: x + 30, y: wy + 128, width: W - 60, height: 18, rx: 9, fill: C.line }, g);
+    const bar = el("rect", { x: x + 30, y: wy + 128, width: 0, height: 18, rx: 9, fill: C.accent }, g);
+    const tick = el("g", {}, g); el("circle", { cx: x + W - 54, cy: wy + 56, r: 28, fill: C.ok }, tick);
+    el("path", { d: `M${x + W - 68} ${wy + 57}l10 11l19 -22`, fill: "none", stroke: "#fff", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, tick);
+    return { g, box, bar, tick, wire, W };
+  });
+  const dots = helpers.map(() => el("circle", { r: 15, fill: C.accent, opacity: 0 }));
+  const A = FILL.at, done = A.done || [], start = A.send + 0.45, last = Math.max(start, ...done), end = last + 0.8;
+  function seek(t) {
+    const rise = out(span(t, A.appear, A.appear + 0.3)); lead.style.opacity = rise; wires.style.opacity = rise;
+    helpers.forEach((h, i) => {
+      const k = out(span(t, A.appear + 0.1 + i * 0.07, A.appear + 0.4 + i * 0.07)); h.g.style.opacity = k; h.g.setAttribute("transform", `translate(0 ${(1 - k) * 30})`);
+      const f = inout(span(t, start, done[i])); h.bar.setAttribute("width", (h.W - 60) * f); h.bar.setAttribute("fill", f >= 1 ? C.ok : C.accent);
+      const c = out(span(t, done[i], done[i] + 0.2)); h.tick.style.opacity = c; h.box.setAttribute("stroke", c > 0 ? C.ok : C.line);
+      const down = span(t, A.send, start), back = span(t, done[i] + 0.1, done[i] + 0.55), moving = down > 0 && down < 1 ? down : back > 0 && back < 1 ? 1 - back : null;
+      if (moving === null) dots[i].setAttribute("opacity", 0);
+      else { const p = h.wire.getPointAtLength(h.wire.getTotalLength() * inout(moving)); dots[i].setAttribute("cx", p.x); dots[i].setAttribute("cy", p.y); dots[i].setAttribute("opacity", 1); dots[i].setAttribute("fill", back > 0 ? C.ok : C.accent); }
+    });
+    const all = out(span(t, last + 0.55, last + 0.75)); edge.setAttribute("stroke", all > 0 ? C.accent : C.line); edge.setAttribute("stroke-width", 4 + 4 * all);
+    lead.style.filter = all > 0 ? `drop-shadow(0 0 ${30 * all}px ${C.accent})` : "none";
+  }
+  let driven = false;                       // once a tool asks for moments, the loop stops
+  window.__hf = { seek: (t) => { driven = true; seek(t); } };
+  window.__player = { getDuration: () => end + 1.2, renderSeek: window.__hf.seek };
+  const asked = Q.get("t");
+  if (asked !== null) seek(parseFloat(asked));
+  else { const t0 = performance.now(), from = A.appear - 0.3, len = end + 1.5 - from; (function tick(now) { if (driven) return; seek(from + ((now - t0) / 1000) % len); requestAnimationFrame(tick); })(t0); }
+}
+</script>
+<script>/* color layer: "colors" in the fill replaces the graphic's own colors by name; see make_colors_swappable.py */
+(() => {
+  const TABLE = {"ground": ["#0C0F12"], "card": ["#171B21"], "ink": ["#F2F2F0"], "soft": ["#9A9EA6"], "line": ["#2E343D"], "accent": ["#D97757"]};
+  const code = document.getElementById("graphic"), F = window.FILL || JSON.parse(new URLSearchParams(location.search).get("fill") || "null") || {}, want = F.colors || {};
+  const rgb = (c) => c[0] === "#" ? [1, 3, 5].map((i) => parseInt(c.length < 7 ? c[(i + 1) / 2] + c[(i + 1) / 2] : c.slice(i, i + 2), 16)) : c.match(/\d+/g).slice(0, 3).map(Number);
+  const hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m; if (!d) return [0, 0, l];
+    return [((M === r ? (g - b) / d + 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) % 6) * 60, d / (1 - Math.abs(2 * l - 1)), l]; };
+  const back = ([h, s, l]) => [0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
+  const swaps = {};
+  for (const [name, list] of Object.entries(TABLE)) { if (name === "series" || !want[name]) continue; const to = hsl(rgb(want[name]));
+    for (const c of list) { const own = hsl(rgb(c)), base = hsl(rgb(list.find((x) => (hsl(rgb(x))[2] < 0.5) === (own[2] < 0.5))));
+      const out = back([to[0], to[1], Math.max(0, Math.min(1, to[2] + own[2] - base[2]))]);
+      swaps[c] = c[0] === "#" ? "#" + out.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase() : "rgba(" + out.join(","); } }
+  if (want.series && want.series.length && TABLE.series) TABLE.series.forEach((c, i) => { swaps[c] = want.series[i % want.series.length]; });
+  const keys = Object.keys(swaps), find = keys.length ? new RegExp(keys.map((k) => k.replace(/[()]/g, "\\$&")).join("|"), "g") : null;
+  const paint = (t) => find ? t.replace(find, (m) => swaps[m]) : t;
+  if (find) { document.querySelectorAll("style").forEach((s) => { s.textContent = paint(s.textContent); });
+    document.querySelectorAll("body [style], body [fill], body [stroke]").forEach((e) => { for (const a of ["style", "fill", "stroke"]) if (e.hasAttribute(a)) e.setAttribute(a, paint(e.getAttribute(a))); }); }
+  const run = document.createElement("script"); run.textContent = paint(code.textContent); code.after(run);
+})();
+</script>
+</body></html>

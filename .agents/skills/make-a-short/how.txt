@@ -1,0 +1,51 @@
+THE PLAN: P/plan.json. P is the folder prepare.mjs made; it holds cut.mp4 and cut_words.json.
+{
+  "video": "cut.mp4", "words": "cut_words.json",
+  "speaker_crop": "w:h:x:y",        the part of cut.mp4 shown under a split screen, in its pixels, 5 wide to 4 high
+                                    (node scripts/stills.mjs P shows where the face is)
+  "layouts": ["split", "full"],     only what the user asked to leave in; without it: split, full and speaker
+                                    ("speaker" has no graphic and no scene; a wide recording is never shown alone)
+  "film": "scene.html",             your drawings; only needed when a phrase uses parts or new
+  "segments": [                     one for each phrase, each starting where the one before ends
+    { "from": 0, "to": 1.6, "layout": "split",
+      "beats": [[0.0, "we", "a row arrives"], ...],     every spoken word: its second in cut.mp4, the word, what happens
+      and ONE of:
+      "library": "<name>", "fill": { ... }              a whole library graphic. catalog.json "settings" says what each
+                                                        takes; the times in "fill" count from the start of the phrase
+      "parts": ["card", "row"], "scene": "inbox"        a drawing from parts
+      "new": "what is drawn", "scene": "till"           a new drawing (may stand beside parts) }
+  ]
+}
+
+LIBRARY TIMINGS: set the ones the catalog settings list, "at", keys ending "_at", or "cues" / "cue", each change on a word.
+
+PACE: catalog.json "pace" holds the times each library graphic plays well at. Keep that spacing or closer, and put each step on its word.
+
+A NEW DRAWING: scene.html is one page with one function. The renderer calls it, then asks for moments.
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#F6F1E7"><div id="s"></div><script>
+window.build = async (scene, height, beats) => {      // height 1056 (split) or 1920 (full), 1080 wide
+  await Parts.icons(["mail"]);                        // names: library/logos-and-icons/icons
+  const s = document.getElementById("s"); s.style.padding = "40px";
+  const rows = beats.map((b) => { const d = document.createElement("div"); s.appendChild(d);
+    Parts.row({ icon: "mail", title: "Maya Ortiz", note: "Can we talk?", into: d }); d.style.visibility = "hidden"; return d; });
+  window.__hf = { seek(t) { rows.forEach((r, i) => { r.style.visibility = t >= beats[i] ? "visible" : "hidden"; }); } };   // t and beats: seconds from the phrase's start
+};
+</script>
+
+PARTS (already on the page; "into" is the element it goes in):
+  Parts.head({ icon, title, badge?, color?, into })
+  Parts.row({ icon, title, note, amount?, color?, into })
+  Parts.card({ icon, title, badge?, rows: [<what row takes>], color?, into })
+  Parts.stat({ icon, label, value, color?, into })
+  Parts.button({ icon, label, color?, into })
+  Parts.phone({ content: [elements], into })      Parts.laptop({ content: [elements], into })
+  Parts.browser({ address, content: [elements], into })
+  Parts.C holds the colors: use them (C.ground for the page, C.card, C.ink, C.orange is the main one), so a brand kit reaches them.
+
+BRAND KIT: node brand.mjs save "#main" "#second" ... (kept on the user's computer), or brand.json beside the plan.
+FULL SIZE, only when the user asks: node render.mjs <plan.json> <final.mp4> --full, after a preview of the same plan.
+
+The captions' strip stays empty: y 996 to 1056 in a split screen, y 1412 to 1532 in a full screen.
+
+EXAMPLES (line 29): after the storyboard is written, open the pictures in S/examples/good and S/examples/bad yourself,
+for how much detail is expected. They are not part of what the user reviews.

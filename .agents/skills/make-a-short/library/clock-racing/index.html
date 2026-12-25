@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Clock racing</title>
+<!-- LIBRARY PAGE, one file, nothing else needed. Our own graphic.
+     Light or dark.
+     THE GRAPHIC: a clock whose hands race while the number under it runs ahead (or back) and stops; choices may stand below, and one lights up.
+     NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as "fill":
+       { "look": "light" (when left out) or "dark",
+         "stops": [2026, 2031, 2036],            numbers: the number under the clock runs from one to the next. Or times of day, "9:00", "17:30": the hands go exactly there
+         "before": "", "after": "",              optional: words round a number, as in "after": " years"
+         "choices": ["1 year", "5 years", "10 years"], "pick": 2,      optional: up to three, and which one lights up (0 is the first)
+         "at": { "appear": 0, "run": [0.4, 1.6], "run2": [2.6, 3.2], "choices": [1.8, 2.0, 2.2], "pick": 3.2 } }
+                                   (seconds: a start and an end for each run: "run", then "run2", "run3"; one moment for each choice)
+     Going back in time, the hands turn backwards.
+     After eyes-closing, "look": "dark" carries on from the closed eyes.
+     Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background.
+     Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. 
+     COLORS: every color of this graphic's own can be changed: "colors": { "ground": "#...", "card": "#...", "ink": "#...", "line": "#...", "second": "#...", "accent": "#..." }. -->
+<style>html,body{margin:0}#stage{position:relative;width:1080px;height:1056px;overflow:hidden;background:#F6F1E7}#stage.dark{background:#17151F}text{font-family:-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif}</style>
+</head><body><div id="stage"></div>
+<script type="text/x-graphic" id="graphic">
+const Q = new URLSearchParams(location.search), FILL = window.FILL || JSON.parse(Q.get("fill") || "null");
+const clamp = (x) => Math.max(0, Math.min(1, x)), span = (t, a, b) => clamp((t - a) / (b - a)), out = (x) => 1 - Math.pow(1 - x, 3), inout = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rgb = (c) => [1, 3, 5].map((i) => parseInt((c.length < 7 ? c.replace(/[0-9a-f]/gi, "$&$&") : c).slice(i, i + 2), 16)), blend = (a, b, k) => "#" + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * k).toString(16).padStart(2, "0")).join(""), bright = (c) => { const v = rgb(c); return v[0] * .299 + v[1] * .587 + v[2] * .114; };
+const stage = document.getElementById("stage"), $ = (id) => document.getElementById(id);
+if (FILL) {
+  const dark = FILL.look === "dark"; stage.className = dark ? "dark" : "light";
+  const FACE = dark ? "#2F2B3D" : "#FFFFFF", INK = dark ? "#F6F1E8" : "#1F1E1D", RIM = dark ? "#FFCF7A" : "#E2DCCB", NUMBER = dark ? "#FFCF7B" : "#1F1E1C", CHIP = dark ? "#2F2B3C" : "#FFFFFE", EDGE = dark ? "#6E6785" : "#CFC9BB", ACCENT = "#D97757";
+  const A = FILL.at, list = (FILL.choices || []).slice(0, 3), cx = 540, cy = list.length ? 376 : 430, R = list.length ? 312 : 356, k = R / 345;
+  const S = (FILL.stops || [0, 1]).map((s) => { const m = /^(\d{1,2}):(\d\d)$/.exec(s); return m ? { min: +m[1] * 60 + +m[2] } : { num: +s }; }), runs = [A.run, A.run2, A.run3].filter(Boolean);
+  if (runs.length !== S.length - 1) throw new Error("clock-racing: " + S.length + " stops need " + (S.length - 1) + " runs, not " + runs.length);
+  let ticks = "", names = "", stars = ""; for (let i = 0; i < 60; i++) ticks += '<path d="M540 ' + (690 - (i % 5 ? 308 : 296)) + 'V368" stroke-width="' + (i % 5 ? 4 : 9) + '" transform="rotate(' + i * 6 + ' 540 690)"/>';
+  for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6; names += '<text x="' + (540 + Math.sin(a) * 252) + '" y="' + (690 - Math.cos(a) * 252 + 18) + '" font-size="50" font-weight="700" text-anchor="middle" fill="' + INK + '">' + i + "</text>"; }
+  if (dark) for (let i = 0; i < 80; i++) { const a = i * 2.4, r = R + 40 + (i * 97) % 380; stars += '<circle cx="' + (cx + Math.cos(a) * r) + '" cy="' + (cy + Math.sin(a) * r) + '" r="' + (2 + i % 4) + '" fill="#FFE9A8"/>'; }
+  const wide = list.length ? Math.min(300, (960 - 20 * (list.length - 1)) / list.length) : 0, left = 540 - (wide * list.length + 20 * (list.length - 1)) / 2, chipSize = Math.min(44, ...list.map((c) => (wide - 40) / (c.length * .56)));
+  stage.innerHTML = '<svg width="1080" height="1056" viewBox="0 0 1080 1056" style="display:block"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#3C3014" flood-opacity=".18"/></filter></defs><g id="stars">' + stars + '</g><g id="all"><g transform="translate(' + cx + " " + cy + ") scale(" + k + ') translate(-540 -690)"><circle cx="540" cy="690" r="345" fill="' + FACE + '" stroke="' + RIM + '" stroke-width="10" filter="url(#sh)"/><g stroke="' + INK + '" stroke-linecap="round">' + ticks + "</g>" + names
+    + '<g stroke="' + INK + '" stroke-linecap="round"><path id="hour" d="M540 690V545" stroke-width="18"/><path id="minute" d="M540 690V450" stroke-width="11"/></g><circle cx="540" cy="690" r="18" fill="' + ACCENT + '"/></g><text id="number" x="540" y="' + (cy + R + 152) + '" text-anchor="middle" font-size="150" font-weight="900" letter-spacing="-4" fill="' + NUMBER + '"></text>'
+    + list.map((c, i) => '<g class="chip"><rect class="off" x="' + (left + i * (wide + 20)) + '" y="' + 878 + '" width="' + wide + '" height="104" rx="52" fill="' + CHIP + '" stroke="' + EDGE + '" stroke-width="3"/><rect class="on" x="' + (left + i * (wide + 20)) + '" y="878" width="' + wide + '" height="104" rx="52" fill="' + ACCENT + '"/><text x="' + (left + i * (wide + 20) + wide / 2) + '" y="' + (930 + chipSize * .35) + '" text-anchor="middle" font-size="' + chipSize + '" font-weight="800" fill="' + INK + '">' + esc(c) + "</text></g>").join("") + "</g></svg>";
+  const chips = [...stage.querySelectorAll(".chip")], show = A.choices || [], number = $("number"), end = Math.max(...runs.map((r) => r[1]), ...show, A.pick || 0) + 0.35;
+  const clockOf = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
+  // how far the hands have gone, in minutes: to the exact time for times of day; for numbers, whole turns, always landing on ten past ten
+  const start = S[0].min === undefined ? 610 : S[0].min, legs = runs.map((r, i) => { const a = S[i], b = S[i + 1]; return b.min === undefined ? Math.sign(b.num - a.num) * 720 * Math.max(1, Math.round((r[1] - r[0]) / .6)) : b.min - a.min; });
+  function seek(t) {
+    const rise = out(span(t, A.appear - 0.3, A.appear)); $("all").style.opacity = rise; $("all").setAttribute("transform", "translate(0 " + (1 - rise) * 50 + ")");
+    let min = start, value = S[0].num; runs.forEach((r, i) => { const q = inout(span(t, r[0], r[1])); min += legs[i] * q; if (value !== undefined) value += (S[i + 1].num - S[i].num) * q; });
+    $("hour").setAttribute("transform", "rotate(" + min / 2 + " 540 690)"); $("minute").setAttribute("transform", "rotate(" + min * 6 + " 540 690)"); $("stars").setAttribute("transform", "rotate(" + (min - start) / 60 + " " + cx + " " + cy + ")"); $("stars").style.opacity = rise;
+    number.textContent = value === undefined ? clockOf(min) : (FILL.before || "") + Math.round(value) + (FILL.after || "");
+    chips.forEach((g, i) => { const q = out(span(t, show[i] === undefined ? A.appear : show[i], (show[i] === undefined ? A.appear : show[i]) + 0.25)), on = i === FILL.pick && A.pick !== undefined && t >= A.pick; g.style.opacity = q; g.setAttribute("transform", "translate(0 " + (1 - q) * 40 + ")"); g.querySelector(".on").style.display = on ? "" : "none"; g.querySelector("text").setAttribute("fill", on ? (bright(ACCENT) > 165 ? "#1F1E1B" : "#fff") : INK); });
+  }
+  const longest = [...S.map((s) => s.min === undefined ? (FILL.before || "") + s.num + (FILL.after || "") : clockOf(s.min))].sort((a, b) => b.length - a.length)[0]; number.textContent = longest; const w = number.getBBox().width; if (w > 960) number.setAttribute("font-size", 150 * 960 / w);
+  let driven = false;                       // once a tool asks for moments, the loop stops
+  window.__hf = { seek: (t) => { driven = true; seek(t); } };
+  window.__player = { getDuration: () => end + 1.2, renderSeek: window.__hf.seek };
+  const asked = Q.get("t");
+  if (asked !== null) seek(parseFloat(asked));
+  else { const t0 = performance.now(), start = A.appear - 0.3, len = end + 1.5 - start; (function tick(now) { if (driven) return; seek(start + ((now - t0) / 1000) % len); requestAnimationFrame(tick); })(t0); }
+}
+</script>
+<script>/* color layer: "colors" in the fill replaces the graphic's own colors by name; see make_colors_swappable.py */
+(() => {
+  const TABLE = {"ground": ["#F6F1E7", "#17151F"], "card": ["#FFFFFF", "#2F2B3D", "#FFFFFE", "#2F2B3C"], "ink": ["#1F1E1D", "#F6F1E8", "#1F1E1C"], "line": ["#E2DCCB", "#CFC9BB", "#6E6785"], "second": ["#FFCF7A", "#FFCF7B", "#FFE9A8"], "accent": ["#D97757"]};
+  const code = document.getElementById("graphic"), F = window.FILL || JSON.parse(new URLSearchParams(location.search).get("fill") || "null") || {}, want = F.colors || {};
+  const rgb = (c) => c[0] === "#" ? [1, 3, 5].map((i) => parseInt(c.length < 7 ? c[(i + 1) / 2] + c[(i + 1) / 2] : c.slice(i, i + 2), 16)) : c.match(/\d+/g).slice(0, 3).map(Number);
+  const hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m; if (!d) return [0, 0, l];
+    return [((M === r ? (g - b) / d + 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) % 6) * 60, d / (1 - Math.abs(2 * l - 1)), l]; };
+  const back = ([h, s, l]) => [0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
+  const swaps = {};
+  for (const [name, list] of Object.entries(TABLE)) { if (name === "series" || !want[name]) continue; const to = hsl(rgb(want[name]));
+    for (const c of list) { const own = hsl(rgb(c)), base = hsl(rgb(list.find((x) => (hsl(rgb(x))[2] < 0.5) === (own[2] < 0.5))));
+      const out = back([to[0], to[1], Math.max(0, Math.min(1, to[2] + own[2] - base[2]))]);
+      swaps[c] = c[0] === "#" ? "#" + out.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase() : "rgba(" + out.join(","); } }
+  if (want.series && want.series.length && TABLE.series) TABLE.series.forEach((c, i) => { swaps[c] = want.series[i % want.series.length]; });
+  const keys = Object.keys(swaps), find = keys.length ? new RegExp(keys.map((k) => k.replace(/[()]/g, "\\$&")).join("|"), "g") : null;
+  const paint = (t) => find ? t.replace(find, (m) => swaps[m]) : t;
+  if (find) { document.querySelectorAll("style").forEach((s) => { s.textContent = paint(s.textContent); });
+    document.querySelectorAll("body [style], body [fill], body [stroke]").forEach((e) => { for (const a of ["style", "fill", "stroke"]) if (e.hasAttribute(a)) e.setAttribute(a, paint(e.getAttribute(a))); }); }
+  const run = document.createElement("script"); run.textContent = paint(code.textContent); code.after(run);
+})();
+</script>
+</body></html>

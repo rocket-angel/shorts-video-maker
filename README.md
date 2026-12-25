@@ -48,16 +48,17 @@ Or try it once without installing: download `shorts-maker.zip` from [Releases](.
 claude --plugin-dir ~/Downloads/shorts-maker.zip
 ```
 
-## Codex
+## Without installing
 
-The same skill is set up for Codex, but **it has not been tested there**. Get the files and start Codex in that folder:
+Download the files and open that folder:
 
 ```
 git clone https://github.com/rocket-angel/shorts-video-maker.git
 cd shorts-video-maker
 ```
 
-Then type `$make-a-short`. The lock described below works only in Claude Code.
+- **Claude Code:** start `claude` there and type `/make-a-short`. The lock is set up here too. This way has not yet been tried in a real session.
+- **Codex:** start `codex` there and type `$make-a-short`. **This has not been tested**, and the lock does not work in Codex.
 
 ## Use in Claude Code
 

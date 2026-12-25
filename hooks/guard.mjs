@@ -7,7 +7,10 @@ const PICTURE_OR_SOUND = /\.(jpg|jpeg|png|wav|mp3|m4a|flac|json|txt|srt)$/i, VID
 const MAKERS = /ffmpeg|avconv|VideoWriter|moviepy|imageio|mediarecorder|screencast|AVAssetWriter|HandBrakeCLI|gst-launch|hyperframes(@[\w.-]+)?["',\s]+(render|preview)/i;
 const WHY = "Shorts: a video is made only with the plugin's render.mjs (--stills first, then the video). ";
 const refuse = (why) => { process.stderr.write(WHY + why + "\n"); process.exit(2); };
-const inside = (file) => path.resolve(file).startsWith(ROOT + path.sep);
+// Installed as a plugin, the whole folder is the plugin's. Opened as a project folder (.claude/settings.json runs this hook),
+// only the tool folders are: the user's Shorts may sit in the same folder.
+const PROJECT = !process.env.CLAUDE_PLUGIN_ROOT, OWN = PROJECT ? ["skills", ".claude", ".agents", "hooks"].map((f) => path.join(ROOT, f)) : [ROOT];
+const inside = (file) => OWN.some((o) => path.resolve(file).startsWith(o + path.sep));
 const isFile = (f) => { try { return fs.statSync(f).isFile(); } catch { return false; } };
 
 // words of a shell command, quotes removed; ; | & and new lines come out as their own words
@@ -57,8 +60,8 @@ function command(cmd, cwd) {
 let d; try { d = JSON.parse(fs.readFileSync(0, "utf8")); } catch { process.exit(0); }
 const record = path.join(os.tmpdir(), "shorts-armed-" + String(d.session_id || "none").replace(/[^A-Za-z0-9-]/g, "")), arm = () => fs.writeFileSync(record, "");
 const tool = d.tool_name, inp = d.tool_input || {};
-if (d.hook_event_name === "UserPromptSubmit") { if (String(d.prompt || "").trimStart().startsWith("/shorts-maker:")) arm(); process.exit(0); }
-if ((tool === "Skill" && String(inp.skill || "").startsWith("shorts-maker:")) || (tool === "Bash" && (words(inp.command || "") || []).some((w) => /(^|\/)render\.mjs$/.test(w) && inside(path.resolve(d.cwd || process.cwd(), w))))) arm();
+if (d.hook_event_name === "UserPromptSubmit") { if ((PROJECT ? /^\/(shorts-maker:)?make-a-short\b/ : /^\/shorts-maker:/).test(String(d.prompt || "").trimStart())) arm(); process.exit(0); }
+if ((tool === "Skill" && (PROJECT ? /^(shorts-maker:)?make-a-short$/ : /^shorts-maker:/).test(String(inp.skill || ""))) || (tool === "Bash" && (words(inp.command || "") || []).some((w) => /(^|\/)render\.mjs$/.test(w) && inside(path.resolve(d.cwd || process.cwd(), w))))) arm();
 if (!fs.existsSync(record)) process.exit(0);
 if (tool === "Bash") command(inp.command || "", d.cwd || process.cwd());
 if (["Write", "Edit", "NotebookEdit"].includes(tool)) {
