@@ -2,8 +2,6 @@
 
 A Claude Code plugin that turns a recording of you talking into a vertical Short with animated graphics and captions.
 
-![The graphics in the library](docs/library.jpg)
-
 ## What it does
 
 1. Writes down what you said and shows you what it plans to cut. It waits for your yes.
@@ -20,8 +18,18 @@ You can give it your brand colors. It uses them only when you give them or say y
 - Node.js 22 or newer
 - FFmpeg
 
-The first time, the plugin downloads what else it needs: a browser to draw the graphics, a small browser library, and a speech
-model of about 640 MB.
+## What it downloads by itself
+
+You install Node.js and FFmpeg. The plugin downloads the rest the first time, without asking you again:
+
+| What | What it is for |
+|---|---|
+| [HyperFrames](https://github.com/heygen-com/hyperframes) 0.10.18, by HeyGen | Fetches the drawing browser and runs the speech model |
+| A headless Chrome browser, fetched by HyperFrames | Draws every graphic |
+| [puppeteer-core](https://github.com/puppeteer/puppeteer) 24 | Lets the plugin drive that browser |
+| Parakeet TDT 0.6B v3, a speech model by NVIDIA, about 640 MB, fetched with your first recording | Turns your speech into text on your computer |
+
+If Parakeet cannot be installed, the plugin uses the Whisper speech model instead.
 
 ## Install
 
@@ -38,7 +46,18 @@ Or try it once without installing: download `shorts-maker.zip` from [Releases](.
 claude --plugin-dir ~/Downloads/shorts-maker.zip
 ```
 
-## Use
+## Codex
+
+The same skill is set up for Codex, but **it has not been tested there**. Get the files and start Codex in that folder:
+
+```
+git clone https://github.com/rocket-angel/shorts-video-maker.git
+cd shorts-video-maker
+```
+
+Then type `$make-a-short`. The lock described below works only in Claude Code.
+
+## Use in Claude Code
 
 Make a new folder, start Claude Code in it and type:
 
@@ -81,6 +100,6 @@ Then delete the `.shorts-maker` folder in your home folder.
 
 Free to use and change for noncommercial purposes, under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Selling it or
 using it for a business needs permission from The Expert Impact. Screens, logos and tools made by others keep their own terms:
-see [THIRD-PARTY.md](THIRD-PARTY.md).
+see [THIRD-PARTY.md](THIRD-PARTY.md) and the [licenses](licenses) folder.
 
 Made by Monika Mileva, The Expert Impact.
