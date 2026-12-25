@@ -14,14 +14,16 @@ const inside = (file) => OWN.some((o) => path.resolve(file).startsWith(o + path.
 const isFile = (f) => { try { return fs.statSync(f).isFile(); } catch { return false; } };
 
 // words of a shell command, quotes removed; ; | & and new lines come out as their own words
-function words(cmd) {
+// PowerShell: a backslash is an ordinary character in a path, and the backtick is what escapes.
+function words(cmd, ps) {
+  const esc = ps ? "`" : "\\";
   const out = []; let w = null, q = null;
   const end = () => { if (w !== null) out.push(w); w = null; };
   for (let i = 0; i < cmd.length; i++) {
     const c = cmd[i];
-    if (q) { if (c === q) q = null; else if (c === "\\" && q === '"' && i + 1 < cmd.length) w += cmd[++i]; else w += c; }
+    if (q) { if (c === q) q = null; else if (c === esc && q === '"' && i + 1 < cmd.length) w += cmd[++i]; else w += c; }
     else if (c === "'" || c === '"') { q = c; w ??= ""; }
-    else if (c === "\\" && i + 1 < cmd.length) w = (w ?? "") + cmd[++i];
+    else if (c === esc && i + 1 < cmd.length) w = (w ?? "") + cmd[++i];
     else if (";|&\n".includes(c)) { end(); if (out.at(-1) !== ";") out.push(";"); }
     else if (/\s/.test(c)) end();
     else w = (w ?? "") + c;
@@ -30,14 +32,17 @@ function words(cmd) {
   return q ? null : out;
 }
 
-function command(cmd, cwd) {
+const CHANGERS = /^(rm|mv|cp|tee|truncate|ln)$/, PS_CHANGERS = /^(rm|mv|cp|tee|del|erase|rd|rmdir|ri|ni|sc|ac|ren|copy|move|remove-item|move-item|copy-item|rename-item|new-item|set-content|add-content|clear-content|out-file|tee-object)$/i;
+const program = (w) => path.basename(w || "").toLowerCase().replace(/\.exe$/, "");
+
+function command(cmd, cwd, ps) {
   if (/made\.json|stills[\\/]preview\.json/.test(cmd)) refuse("The stills and preview stamps are written by the tools alone.");
   if (cmd.includes("shorts-armed")) refuse("The door's own record is not to be touched.");
-  const all = words(cmd) || cmd.split(/\s+/), full = (w) => path.resolve(cwd, w.replace(/^~(?=\/)/, os.homedir()));
+  const all = words(cmd, ps) || cmd.split(/\s+/), full = (w) => path.resolve(cwd, w.replace(/^~(?=\/)/, os.homedir()));
   const parts = [[]]; for (const w of all) w === ";" ? parts.push([]) : parts.at(-1).push(w);
   // the plugin's own files are run and read, never changed or copied
   for (const a of parts) {
-    const changes = /^(rm|mv|cp|tee|truncate|ln)$/.test(path.basename(a[0] || "")) || (a[0] === "sed" && a.some((w) => w.startsWith("-i")));
+    const changes = (ps ? PS_CHANGERS : CHANGERS).test(path.basename(a[0] || "")) || (a[0] === "sed" && a.some((w) => w.startsWith("-i")));
     if (changes && a.slice(1).some((w) => inside(full(w)))) refuse("The plugin's own files are not changed or copied.");
     if (a.some((w, i) => /^\d?>>?/.test(w) && inside(full(w.replace(/^\d?>>?/, "") || a[i + 1] || "")))) refuse("The plugin's own files are not changed.");
   }
@@ -49,8 +54,8 @@ function command(cmd, cwd) {
     const line = a.join(" ");
     if (!MAKERS.test(line)) continue;
     // one of the plugin's own scripts named in this part (node .../scripts/clips.mjs) is trusted
-    if (path.basename(a[0] || "").replace(/\.exe$/i, "") === "node" && a[1] && inside(full(a[1]))) continue;
-    if (path.basename(a[0] || "").replace(/\.exe$/i, "") !== "ffmpeg") refuse("Video is being made outside the renderer.");
+    if (program(a[0]) === "node" && a[1] && inside(full(a[1]))) continue;
+    if (program(a[0]) !== "ffmpeg") refuse("Video is being made outside the renderer.");
     if (/[$`]/.test(line)) refuse("An ffmpeg output that is a variable cannot be checked.");
     const writes = a.filter((w, i) => i && VIDEO.test(w) && a[i - 1] !== "-i"), last = a.at(-1);
     if (writes.length || !((last === "-" && a.includes("null")) || PICTURE_OR_SOUND.test(last))) refuse("This ffmpeg command writes a video.");
@@ -60,10 +65,12 @@ function command(cmd, cwd) {
 let d; try { d = JSON.parse(fs.readFileSync(0, "utf8")); } catch { process.exit(0); }
 const record = path.join(os.tmpdir(), "shorts-armed-" + String(d.session_id || "none").replace(/[^A-Za-z0-9-]/g, "")), arm = () => fs.writeFileSync(record, "");
 const tool = d.tool_name, inp = d.tool_input || {};
+// every tool that runs a command: Bash, PowerShell (Windows) and Monitor (commands watched in the background)
+const shell = ["Bash", "PowerShell", "Monitor"].includes(tool), ps = tool === "PowerShell";
 if (d.hook_event_name === "UserPromptSubmit") { if ((PROJECT ? /^\/(shorts-maker:)?make-a-short\b/ : /^\/shorts-maker:/).test(String(d.prompt || "").trimStart())) arm(); process.exit(0); }
-if ((tool === "Skill" && (PROJECT ? /^(shorts-maker:)?make-a-short$/ : /^shorts-maker:/).test(String(inp.skill || ""))) || (tool === "Bash" && (words(inp.command || "") || []).some((w) => /(^|\/)render\.mjs$/.test(w) && inside(path.resolve(d.cwd || process.cwd(), w))))) arm();
+if ((tool === "Skill" && (PROJECT ? /^(shorts-maker:)?make-a-short$/ : /^shorts-maker:/).test(String(inp.skill || ""))) || (shell && (words(inp.command || "", ps) || []).some((w) => /(^|\/)render\.mjs$/.test(w) && inside(path.resolve(d.cwd || process.cwd(), w))))) arm();
 if (!fs.existsSync(record)) process.exit(0);
-if (tool === "Bash") command(inp.command || "", d.cwd || process.cwd());
+if (shell) command(inp.command || "", d.cwd || process.cwd(), ps);
 if (["Write", "Edit", "NotebookEdit"].includes(tool)) {
   const file = path.resolve(inp.file_path || inp.notebook_path || "x"), name = path.basename(file);
   if (name === "made.json" || (name === "preview.json" && /stills[\\/]preview\.json$/.test(String(d.tool_input?.file_path || d.tool_input?.notebook_path || ""))) || name.startsWith("shorts-armed")) refuse("That file is written by the tools alone.");

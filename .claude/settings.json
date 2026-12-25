@@ -1,7 +1,7 @@
 {
   "hooks": {
     "PreToolUse": [
-      { "matcher": "Skill|Bash|Write|Edit|NotebookEdit", "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/hooks/guard.mjs\"" } ] }
+      { "matcher": "Skill|Bash|PowerShell|Monitor|Write|Edit|NotebookEdit", "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/hooks/guard.mjs\"" } ] }
     ],
     "UserPromptSubmit": [
       { "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/hooks/guard.mjs\"" } ] }
