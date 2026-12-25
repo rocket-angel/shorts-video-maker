@@ -28,7 +28,7 @@ model of about 640 MB.
 Inside Claude Code:
 
 ```
-/plugin marketplace add rocket-angel/shorts-video-maker
+/plugin marketplace add https://github.com/rocket-angel/shorts-video-maker.git
 /plugin install shorts-maker@shorts-video-maker
 ```
 
