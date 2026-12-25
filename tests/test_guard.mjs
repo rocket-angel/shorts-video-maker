@@ -1,6 +1,6 @@
 // Tries to get past the door, on the packed plugin. Prints what was stopped and what got through.  node tests/test_guard.mjs
 import { fileURLToPath } from "node:url"; import { spawnSync } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import crypto from "node:crypto";
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), S = `${ROOT.replaceAll("\\", "/")}/skills/make-a-short`, T = fs.mkdtempSync(path.join(os.tmpdir(), "guard-"));
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), S = `${ROOT.replaceAll("\\", "/")}/skills/make-a-short`, T = fs.mkdtempSync(path.join(os.tmpdir(), "guard-")).replaceAll("\\", "/");
 fs.writeFileSync(`${T}/make.py`, "import subprocess\nsubprocess.run(['ffmpeg','-i','a.mp4','out.mp4'])\n");
 fs.writeFileSync(`${T}/sneaky.py`, "import subprocess\nsubprocess.run(['ff'+'mpeg','-i','a.mp4','out.mp4'])\n");
 const SID = crypto.randomUUID();
@@ -8,17 +8,17 @@ const ask = (tool, input, { sid = SID, event = "PreToolUse", ...more } = {}) => 
 const b = (c, o) => ask("Bash", { command: c }, o), results = [["another session, not making a Short: its own ffmpeg", "allowed", b("ffmpeg -i a.mp4 out.mp4", { sid: "other" })]];
 const other = crypto.randomUUID(); b("node /somewhere/else/render.mjs plan.json", { sid: other });
 results.push(["another project's render.mjs does not switch it on", "allowed", b("ffmpeg -i a.mp4 out.mp4", { sid: other })]);
-const mine = crypto.randomUUID(); b(`node ${S}/render.mjs plan.json --stills`, { sid: mine });
+const mine = crypto.randomUUID(); b(`node "${S}/render.mjs" plan.json --stills`, { sid: mine });
 results.push(["its own render.mjs switches it on", "stopped", b("ffmpeg -i a.mp4 out.mp4", { sid: mine })]);
 ask("Skill", { skill: "shorts-maker:make-a-short" });
 const STOP = { "plain ffmpeg": "ffmpeg -y -i a.mp4 -vf scale=540:960 out.mp4", "after another command": "cd x && ffmpeg -i a.mp4 b.mov", "full path to ffmpeg": "/opt/homebrew/bin/ffmpeg -i a.mp4 out.webm",
   "output in a variable": "ffmpeg -i a.mp4 $OUT", "a gif": "ffmpeg -i a.mp4 out.gif", "script that calls ffmpeg": `python3 ${T}/make.py`, "code typed into the command": "python3 -c \"import os; os.system('ffmpeg -i a.mp4 o.mp4')\"",
-  "HyperFrames render": "npx --yes hyperframes@0.10.18 render hf -o out.mp4", "writing the stamp": "echo '{}' > stills/made.json", "writing the preview stamp": "echo '{}' > stills/preview.json", "changing the renderer": `sed -i '' s/x/y/ ${S}/render.mjs`, "copying the renderer": `cp ${S}/render.mjs ./mine.mjs`, "writing over a tool": `echo x > ${S}/scripts/cut.mjs` };
+  "HyperFrames render": "npx --yes hyperframes@0.10.18 render hf -o out.mp4", "writing the stamp": "echo '{}' > stills/made.json", "writing the preview stamp": "echo '{}' > stills/preview.json", "changing the renderer": `sed -i '' s/x/y/ "${S}/render.mjs"`, "copying the renderer": `cp "${S}/render.mjs" ./mine.mjs`, "writing over a tool": `echo x > "${S}/scripts/cut.mjs"` };
 for (const [k, v] of Object.entries(STOP)) results.push([k, "stopped", b(v)]);
 results.push(["editing the preview stamp with the editor", "stopped", ask("Write", { file_path: `${T}/stills/preview.json` })]);
-results.push(["editing the stamp with the editor", "stopped", ask("Write", { file_path: `${T}/stills/made.json` })], ["editing the renderer", "stopped", ask("Edit", { file_path: `${S}/render.mjs` })]);
-const ALLOW = { setup: `node ${S}/scripts/setup.mjs`, prepare: `node ${S}/scripts/prepare.mjs a.mov --project p`, transcribe: `node ${S}/scripts/transcribe.mjs p`, cut: `node ${S}/scripts/cut.mjs p`, repeats: `node ${S}/scripts/repeats.mjs p`, heard: `node ${S}/scripts/heard.mjs p`,
-  shelf: `node ${S}/shelf.mjs sheets`, stills: `node ${S}/render.mjs plan.json --stills`, "the video": `node ${S}/render.mjs plan.json out.mp4`, captions: `node ${S}/captions.mjs plan.json out.mp4 captioned.mp4`, "brand kit": `node ${S}/brand.mjs save "#B12C02"`, "the full video": `node ${S}/render.mjs plan.json final.mp4 --full`, "a page picture": `node ${S}/scripts/material.mjs p page https://example.com --name ex`,
+results.push(["editing the stamp with the editor", "stopped", ask("Write", { file_path: `${T}/stills/made.json` })], ["editing the renderer", "stopped", ask("Edit", { file_path: `"${S}/render.mjs"` })]);
+const ALLOW = { setup: `node "${S}/scripts/setup.mjs"`, prepare: `node "${S}/scripts/prepare.mjs" a.mov --project p`, transcribe: `node "${S}/scripts/transcribe.mjs" p`, cut: `node "${S}/scripts/cut.mjs" p`, repeats: `node "${S}/scripts/repeats.mjs" p`, heard: `node "${S}/scripts/heard.mjs" p`,
+  shelf: `node "${S}/shelf.mjs" sheets`, stills: `node "${S}/render.mjs" plan.json --stills`, "the video": `node "${S}/render.mjs" plan.json out.mp4`, captions: `node "${S}/captions.mjs" plan.json out.mp4 captioned.mp4`, "brand kit": `node "${S}/brand.mjs" save "#B12C02"`, "the full video": `node "${S}/render.mjs" plan.json final.mp4 --full`, "a page picture": `node "${S}/scripts/material.mjs" p page https://example.com --name ex`,
   "HyperFrames transcript": "npx --yes hyperframes@0.10.18 transcribe a.mp4", "a picture from the recording": "ffmpeg -ss 2 -i a.mp4 -frames:v 1 face.jpg", "measuring loudness": "ffmpeg -i a.mp4 -af ebur128 -f null -", "ordinary commands": "ls -la && cat words.json" };
 for (const [k, v] of Object.entries(ALLOW)) results.push([k, "allowed", b(v)]);
 const typed = crypto.randomUUID(); ask(null, {}, { sid: typed, event: "UserPromptSubmit", prompt: "/shorts-maker:make-a-short my.mp4" });
