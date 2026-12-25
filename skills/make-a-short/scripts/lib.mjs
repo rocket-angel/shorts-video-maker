@@ -15,7 +15,7 @@ export const winQuote = (a) => (/[\s&()^;,]/.test(String(a)) ? `"${String(a).rep
 
 export function run(cmd, args, { quiet = false, allowFail = false } = {}) {
   // on Windows npx only starts through the shell, which splits a path at its spaces ("C:\\Users\\Jane Doe"): quote those
-  const viaShell = process.platform === "win32" && cmd === "npx";
+  const viaShell = process.platform === "win32" && /^(npm|npx)(\.cmd)?$/.test(cmd);
   const r = spawnSync(cmd, viaShell ? args.map(winQuote) : args, { encoding: "utf8", maxBuffer: 1 << 28, shell: viaShell });
   if (r.error) {
     if (allowFail) return { ok: false, out: "", err: String(r.error) };

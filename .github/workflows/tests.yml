@@ -19,6 +19,9 @@ jobs:
         run: choco install ffmpeg -y
       - if: runner.os == 'macOS'
         run: brew install ffmpeg
-      - run: node tests/test_guard.mjs
+      # the real first-time setup: it downloads the drawing browser and the library that drives it
+      - run: node skills/make-a-short/scripts/setup.mjs
+      - if: success() || failure()
+        run: node tests/test_guard.mjs
       - if: success() || failure()
         run: node tests/test_still.mjs
