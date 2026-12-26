@@ -11,7 +11,7 @@ Read instructions.md first. What the user asks for in this video comes before th
 S is this skill's folder. P is one new folder for each Short.
 
 0. Setup, once: node S/scripts/setup.mjs
-   The user installs Node.js and FFmpeg. If something is missing, walk them through the fix it prints.
+   The user installs Node.js. Setup downloads FFmpeg if the computer has none. If something is missing, walk them through the fix it prints.
    Use brand colors only when the user gives them or says yes. If you find a brand kit or brand skill, ask first.
    If the user gave brand colors: node S/brand.mjs save "#main" "#second" (the first is the main one).
 1. node S/scripts/prepare.mjs <recording> --project P

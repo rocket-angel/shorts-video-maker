@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.1 (2026-12-26)
+
+- The skill's instructions now say that setup downloads FFmpeg.
+
 ## 0.2.0 (2026-12-26)
 
 - Install by uploading the zip in the Claude desktop app.
