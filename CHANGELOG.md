@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.2 (2026-12-26)
+
+- Tidied the library files and the catalog.
+
 ## 0.2.1 (2026-12-26)
 
 - The skill's instructions now say that setup downloads FFmpeg.

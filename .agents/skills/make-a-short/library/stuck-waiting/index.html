@@ -43,8 +43,6 @@ const PICS = {"empty.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABcAAAA
 //
 // WHAT BELONGS TO WHOM
 // - The app's look is the app's. It never changes with the user's brand.
-// - Nothing comes from a reference video's maker: no words, titles, colors, borders or backgrounds of theirs.
-//   The ground it stands on is set by the graphic that uses it, from the USER'S own colors.
 // - Every word shown is the user's own or is made up for them. No captions: they are another layer.
 function ChatBox(root, o = {}) {
   const W = o.width || 1000, K = W / 1312, look = o.look === "dark" ? "dark" : "light", base = (o.base || "real/") + look + "/";

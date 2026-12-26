@@ -1,974 +1,924 @@
 [
- {
-  "name": "claude-chat-box",
-  "group": "Claude and AI",
-  "shows": "The real Claude message box: a request is typed, sent, and answered",
-  "when": "asking Claude for something",
-  "like": "ai-chat",
-  "page": "library/claude-chat-box/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. The real pictures of the box are inside it. Light look.",
-  "example": "watch/claude-chat-box.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "pointer": 0.65,
-    "click": 1.04,
-    "type": 1.43,
-    "send": 2.21,
-    "done": 3.25
-   }
+  {
+    "name": "claude-chat-box",
+    "group": "Claude and AI",
+    "shows": "The real Claude message box: a request is typed, sent, and answered",
+    "when": "asking Claude for something",
+    "like": "ai-chat",
+    "page": "library/claude-chat-box/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. The real pictures of the box are inside it. Light look.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "pointer": 0.65,
+        "click": 1.04,
+        "type": 1.43,
+        "send": 2.21,
+        "done": 3.25
+      }
+    }
+  },
+  {
+    "name": "ai-chat",
+    "group": "Claude and AI",
+    "shows": "A Claude chat window with a question and a short answer",
+    "when": "a question and its answer",
+    "like": "claude-chat-box",
+    "page": "library/ai-chat/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"tool\": \"claude\" \"prompt\": \"\" \"type_at\": 0.3 \"type_end\": 1.9 \"send_at\": 2.2 \"reply\": \"\" \"lines\": \"\" \"line_at\": \"3.3,3.8,4.3,4.8,5.2\" \"name\": \"\" \"greeting\": \"\" \"placeholder\": \"\" \"model\": \"\" \"level\": \"\" \"environment\": \"\" \"approval\": \"\" \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. A tool's own window keeps its colors; only the ground changes. With no fill it shows the ground alone.",
+    "pace": {
+      "type_at": 0.3,
+      "type_end": 1.9,
+      "send_at": 2.2,
+      "line_at": "3.3,3.8,4.3,4.8,5.2"
+    }
+  },
+  {
+    "name": "connect-apps",
+    "group": "Claude and AI",
+    "shows": "The connector menu: apps switch on and join Claude",
+    "when": "connecting tools, giving access",
+    "like": "",
+    "page": "library/connect-apps/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: Claude's connector menu; a pointer switches on one app after another; each app's mark flies down and joins the Claude mark, so the access can be seen. NOTHING IS WRITTEN INTO THIS PAGE: no app names or times. Whoever uses it gives them, as \"fill\": { \"apps\": [{ \"name\": \"Gmail\", \"logo\": \"gmail\" }], (one to six, up to twelve on the full screen; \"logo\": gmail, drive, notion, a picture of \"at\": { \"appear\": 0, \"on\": [1.0, 1.8] } } your own, or left out for the letter the menu shows) \"screen\": \"full\" fills the whole tall frame (1080 x 1920) instead of the top part (1080 x 1056). \"ground\": another background. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: empty. REAL: the menu's bottom row and the switch that is on (from a screenshot of the app taken by its user), and the logos (the studio's logo files). DRAWN: the white panel, its rows and the switch that is off. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "on": [
+          1,
+          1.8,
+          2.6,
+          3.4
+        ]
+      }
+    }
+  },
+  {
+    "name": "it-remembers",
+    "group": "Claude and AI",
+    "shows": "A fact is filed in a memory drawer and used a week later",
+    "when": "memory, not repeating yourself",
+    "like": "",
+    "page": "library/it-remembers/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Light or dark. THE GRAPHIC: something is mentioned in a chat; the fact lifts out as a note and files itself into a memory drawer. Later, a new request: the note rises out of the drawer and the answer uses it. NOTHING IS WRITTEN INTO THIS PAGE: no words, names or times. Whoever uses it gives them, as \"fill\": { \"look\": \"light\", \"dark\" or \"black\" (black background, colors a little richer), \"drawer\": \"Memory\", \"old\": [\"voice.md\"], \"said\": \"the message\", \"keep\": \"the words in it to keep\", \"note\": { \"file\": \"dana.md\", \"text\": \"...\" }, \"reply\": \"Noted.\", \"later\": \"A week later\", \"ask\": \"the new request\", \"answer\": \"the answer\", \"uses\": \"the words in it that come from the note\", \"at\": { \"appear\": 0, \"type\": [0.3, 1.5], \"send\": 1.6, \"note\": 2.1, \"reply\": 3.0, \"later\": 4.0, \"type2\": [4.5, 5.3], \"send2\": 5.4, \"recall\": 5.9, \"answer\": 6.6 } } (seconds) Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty message box. REAL: the message box (pictures of the app). DRAWN: the messages, the note and the drawer. COLORS: every color of this graphic's own can be changed: \"colors\": { \"card\": \"#...\", \"line\": \"#...\", \"second\": \"#...\", \"accent\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "type": [
+          0.3,
+          1.4
+        ],
+        "send": 1.5,
+        "note": 2.1,
+        "reply": 3.3,
+        "later": 4.4,
+        "type2": [
+          4.8,
+          5.5
+        ],
+        "send2": 5.6,
+        "recall": 6.1,
+        "answer": 7
+      }
+    }
+  },
+  {
+    "name": "reach",
+    "group": "Claude and AI",
+    "shows": "Lines reach out from the Claude mark to points of light",
+    "when": "finding many customers or places",
+    "like": "",
+    "page": "library/reach/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Dark, in Claude's own orange. THE GRAPHIC: the Claude mark in the middle; thin curved lines reach out one after another, each ending in a point of light that rings once; the mark pulses as each is found. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"places\": 9 (or [\"name\", \"name\", ...], up to 12), \"title\": \"optional\", \"at\": { \"appear\": 0, \"places\": [0.6, 0.9, ...] } } (seconds: one moment each) or \"at\": { \"appear\": 0, \"from\": 0.6, \"to\": 2.8 } for a run that quickens. \"logo\": another mark, \"accent\" and \"ground\": other colors. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the mark alone. REAL: the Claude mark (the studio's logo file). COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"accent\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "from": 0.5,
+        "to": 2.8
+      }
+    }
+  },
+  {
+    "name": "searching",
+    "group": "Claude and AI",
+    "shows": "A beam sweeps and lights up sites around Claude",
+    "when": "searching everywhere, research",
+    "like": "",
+    "page": "library/searching/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: a searcher in the middle, sites waiting dim around it; its beam sweeps one full turn and each site lights as the beam finds it. NOTHING IS WRITTEN INTO THIS PAGE: no sites or times. Whoever uses it gives them, as \"fill\": { \"sites\": [{ \"icon\": \"github\" }, { \"icon\": \"mail\", \"color\": \"#...\" }, { \"logo\": \"a picture of your own\" }], (four to 22) \"searcher\": \"claude\" or a picture of your own, \"at\": { \"appear\": 0, \"sweep\": [0.5, 2.3] } } (seconds: the sweep starts and ends) \"ground\", \"accent\": other colors. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the searcher alone. LOGOS inside: github, google, slack, gmail, notion, x, reddit, instagram, facebook, youtube, tiktok, wikipedia, drive (files found on this computer), and the Claude mark. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"accent\": \"#...\", \"second\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "sweep": [
+          0.5,
+          2.4
+        ]
+      }
+    }
+  },
+  {
+    "name": "team-at-once",
+    "group": "Claude and AI",
+    "shows": "A lead hands work to helpers that run side by side",
+    "when": "doing several things at once",
+    "like": "",
+    "page": "library/team-at-once/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic: every color and word can be changed. THE GRAPHIC: a lead at the top, helpers under it. A dot carries the work down to each, their bars fill at the same time, each gets a check when done, a dot carries the result back, and the lead's edge lights when all are back. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"lead\": { \"name\": \"...\", \"sub\": \"...\", \"figure\": true }, (\"figure\": the small Claude Code character) \"workers\": [{ \"name\": \"...\", \"task\": \"...\" }], (two to six) \"at\": { \"appear\": 0, \"send\": 0.6, \"done\": [1.6, 2.0, 1.8, 2.2] } } (seconds; one \"done\" moment for each helper) Colors, all optional: \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"ok\". Without them: the dark set. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"soft\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\", \"ok\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "send": 0.6,
+        "done": [
+          2,
+          2.6,
+          1.7,
+          2.9
+        ]
+      }
+    }
+  },
+  {
+    "name": "watch-it-work",
+    "group": "Claude and AI",
+    "shows": "The Claude Code figure goes through stages to a result",
+    "when": "a job done in steps by itself",
+    "like": "",
+    "page": "library/watch-it-work/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Light or dark. THE GRAPHIC: the Claude Code figure wakes, a working line spins while the time counts, a step bar fills stage by stage with a line under it saying what is happening, and at the end the figure jumps and the result appears. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"dark\" or \"light\", \"name\": \"Claude Code\", \"logo\": \"optional, in place of the figure\", \"stages\": [{ \"name\": \"Read\", \"word\": \"Reading\", \"line\": \"...\" }], (two to five) \"seconds\": 95, \"result\": \"...\", \"confetti\": false, (\"confetti\": leave it out to have it) \"at\": { \"appear\": 0, \"stages\": [0.6, 1.9, 3.2], \"done\": 4.6 } } (seconds: when each stage starts) \"ground\", \"accent\": other colors. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. DRAWN: the figure is built from the block characters the program prints. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"ink\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\", \"ok\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "stages": [
+          0.6,
+          1.9,
+          3.2
+        ],
+        "done": 4.6
+      }
+    }
+  },
+  {
+    "name": "stuck-waiting",
+    "group": "Claude and AI",
+    "shows": "A timer races, the box locks, a stamp; then done",
+    "when": "waiting, wasted time",
+    "like": "",
+    "page": "library/stuck-waiting/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: a request is sent, a timer races up, the message box locks and a stamp lands. With \"done\", the stamp flips to a second one, the box unlocks and the timer stops. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"ask\": \"what was asked\", \"working\": \"what it is doing\", \"waiting\": \"words in the locked box\", \"timer\": { \"from\": \"03:53\", \"to\": \"20:00\" }, (or plain numbers with \"after\": \" days\") \"stamp\": \"STUCK\", \"done\": { \"stamp\": \"DONE\", \"working\": \"finished words\" }, (optional) \"at\": { \"appear\": 0, \"run\": 0.4, \"stuck\": 1.8, \"done\": 3.4 } } (seconds: the moments of the spoken words) Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty message box. REAL: the message box and the row under it (pictures of the app) and the Claude mark. DRAWN from memory: the rest. COLORS: every color of this graphic's own can be changed: \"colors\": { \"card\": \"#...\", \"bad\": \"#...\", \"ok\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "run": 0.4,
+        "stuck": 1.9,
+        "done": 3.6
+      }
+    }
+  },
+  {
+    "name": "claude-and",
+    "group": "Claude and AI",
+    "shows": "Claude and another tool slide in and click together",
+    "when": "one tool plus another",
+    "like": "",
+    "page": "library/claude-and/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: two app tiles come in from the sides, a line runs out from each and they click together with a spark; then something travels between them, and a small bar underneath is highlighted if wanted. NOTHING IS WRITTEN INTO THIS PAGE: no tool names or times. Whoever uses it gives them, as \"fill\": { \"look\": \"dark\" or \"light\", \"left\": { \"logo\": \"claude\", \"name\": \"optional\" }, (left out: the Claude mark) \"right\": { \"logo\": \"slack\", \"name\": \"optional\" }, (a logo's name, a picture of your own, or only a \"name\") \"bar\": { \"head\": \"Built by\", \"value\": \"...\" }, (optional) \"at\": { \"appear\": 0, \"join\": 0.7, \"bar\": 1.6, \"mark\": 2.1 } } (seconds) \"ground\", \"accent\": other colors. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"ink\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "join": 0.8,
+        "bar": 1.5,
+        "mark": 2
+      }
+    }
+  },
+  {
+    "name": "terminal",
+    "group": "Screens and apps",
+    "shows": "A dark terminal: a command and its lines; can grow tall and check code",
+    "when": "running a command, code problems",
+    "like": "terminal-earlier",
+    "page": "library/terminal/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Dark. THE GRAPHIC: a terminal window appears, a command types itself, lines arrive one at a time, and with \"glow\" a light runs round the window once and leaves its edge lit. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"title\": \"window bar\", \"name\": \"Claude Code\", \"sub\": \"small line\", \"glow\": true, \"lines\": [{ \"type\": \"command\", \"text\": \"...\" }, { \"type\": \"done\", \"text\": \"...\" }, { \"type\": \"setting\", \"key\": \"...\", \"value\": \"...\" }, { \"type\": \"plain\", \"text\": \"...\" }], \"at\": { \"appear\": 0, \"lines\": [0.1, 0.6, 1.2], \"glow\": 0.5 } } (seconds: one moment for each line) A CHECK OF THE LINES: give a line \"flag\": \"what is wrong\" (and \"fixed\": \"the line rewritten\"), \"at.scan\": [from, to], \"at.fix\": [from, to] (optional), and \"count\": { \"problem\", \"problems\", \"clear\" } for a count above the window. Red and green always mean no and yes. \"name\" may be left out: no header and no figure. To make the window tall: \"height\": 960 (lines past it scroll up), \"progress\": { \"label\": \"...\", \"color\": \"#optional\" } for a bar along the bottom (its moments: at.progress [from, to]), \"size\": the text size. \"ground\" and \"accent\" colors are optional. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty window. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"accent\": \"#...\", \"ok\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "lines": [
+          0.1,
+          0.7,
+          1.4,
+          1.8
+        ],
+        "glow": 0.55
+      }
+    }
+  },
+  {
+    "name": "terminal-earlier",
+    "group": "Screens and apps",
+    "shows": "A plain black terminal window with a command and ticks",
+    "when": "running a command",
+    "like": "terminal",
+    "page": "library/terminal-earlier/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"command\": \"\" \"type_at\": 0.3 \"type_end\": 1.8 \"enter_at\": 2.1 \"lines\": \"\" \"line_at\": \"2.4,2.9,3.4,3.9,4.4\" \"name\": \"\" \"mark\": \"\" \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. A tool's own window keeps its colors; only the ground changes. With no fill it shows the ground alone.",
+    "pace": {
+      "type_at": 0.3,
+      "type_end": 1.8,
+      "enter_at": 2.1,
+      "line_at": "2.4,2.9,3.4,3.9,4.4"
+    }
+  },
+  {
+    "name": "vscode",
+    "group": "Screens and apps",
+    "shows": "The VS Code window, moving in on changes being written",
+    "when": "building software",
+    "like": "",
+    "page": "library/vscode/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Dark. THE GRAPHIC: the whole VS Code window, then the view moves in on Claude's side: changed lines stream in (red out, green in), a note, and the working line with its time and token count climbing, then a result. NOTHING IS WRITTEN INTO THIS PAGE: no names, code or times. Whoever uses it gives them, as \"fill\": { \"project\": \"...\", \"file\": \"...\", \"files\": [\"...\"], \"code\": [\"editor line\", ...], \"diff\": [{ \"t\": \"add\" | \"del\" | \"same\", \"n\": 12, \"text\": \"...\" }], \"note\": \"...\", \"command\": \"...\", \"working\": \"Synthesizing\", \"seconds\": 130, \"tokens\": 14900, \"result\": \"...\", \"footer\": \"...\", \"at\": { \"appear\": 0, \"move\": 1.0, \"diff\": [1.4, 3.0], \"note\": 3.2, \"command\": 3.6, \"result\": 5.0 } } Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty window. REAL: the icon strip on the left (from a screenshot of the app). DRAWN in the app's colors: everything else.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "move": 0.9,
+        "diff": [
+          1.4,
+          3.4
+        ],
+        "note": 3.6,
+        "command": 4.1,
+        "result": 5.2
+      }
+    }
+  },
+  {
+    "name": "file-window",
+    "group": "Screens and apps",
+    "shows": "A real Finder window, folders arriving one by one",
+    "when": "organizing folders",
+    "like": "file-window-earlier",
+    "page": "library/file-window/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. The real pictures of the window and the folder are inside it. THE GRAPHIC: a Finder window rises into place, and its folders arrive one by one, each at its own moment. NOTHING IS WRITTEN INTO THIS PAGE: no names, no numbers, no times. Whoever uses it gives them, as \"fill\": { \"title\": \"the folder's name\", \"folders\": [\"name\", \"name\"], \"ground\": \"#FFFFFF\", \"at\": { \"appear\": 0, \"folders\": [1.0, 1.6] } } (seconds; one moment for each folder, the moments of the spoken words) Given as window.FILL before the script, or in the address as ?fill=<that JSON>. With no fill: the empty window, no title. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that one moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "folders": [
+          0.8,
+          1.2,
+          1.6,
+          2,
+          2.4
+        ]
+      }
+    }
+  },
+  {
+    "name": "file-window-earlier",
+    "group": "Screens and apps",
+    "shows": "A file window: files are dragged in and a menu is used",
+    "when": "adding files, a project",
+    "like": "file-window",
+    "page": "library/file-window-earlier/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"drop_text\": \"\" \"counts\": \"\" \"title\": \"\" \"badge\": \"\" \"files\": \"\" \"file_at\": \"4.4,5,5.5,7.5,8,8.5\" \"batch\": 3 \"title_at\": 0.6 \"badge_at\": 1.4 \"drag_at\": 2.4 \"menu_at\": 9.5 \"click_at\": 10.3 \"items\": \"\" \"pick\": 2 \"toast\": \"\" \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "file_at": "4.4,5,5.5,7.5,8,8.5",
+      "title_at": 0.6,
+      "badge_at": 1.4,
+      "drag_at": 2.4,
+      "menu_at": 9.5,
+      "click_at": 10.3
+    }
+  },
+  {
+    "name": "google-map",
+    "group": "Screens and apps",
+    "shows": "Google Maps: a search and pins dropping",
+    "when": "local businesses, places",
+    "like": "",
+    "page": "library/google-map/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. The real pictures of the map and the pin are inside it. THE GRAPHIC: the map screen appears, a search is typed into the box, and red pins drop onto the places; with \"sweep\", a soft blue line passes down the map and each pin lands as the line reaches it. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"query\": \"what is searched\", \"pins\": 14, \"sweep\": true, \"at\": { \"appear\": 0, \"type\": 0.4, \"search\": 1.6, \"done\": 3.0 } } (seconds: the moments of the spoken words) \"pins\" is how many places, or the places themselves [[x, y], ...] in shares of the picture. \"at\" may also hold \"pins\": [one moment for each pin]. Leave out \"type\" and the search is already in the box when the map appears. \"map\": another city's picture. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain map. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "search": 0.4,
+        "done": 1.5
+      }
+    }
+  },
+  {
+    "name": "youtube-search",
+    "group": "Screens and apps",
+    "shows": "The real YouTube screen: a search is tapped and typed",
+    "when": "searching on YouTube",
+    "like": "",
+    "page": "library/youtube-search/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. For the top part of a split screen (1080 x 1056). A named tool: its colors stay. THE GRAPHIC: the real YouTube home screen; the search is tapped, the view moves in on the box and the rest of the screen clears and the words are typed. NOTHING IS WRITTEN INTO THIS PAGE: fill = { \"query\": \"...\", \"at\": { \"appear\": 0, \"tap\": 2.0, \"type\": [3.0, 5.5] } }. REAL: both screens, photographed signed out in a throwaway browser. LAID IN: the typed words and the finger tap.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "tap": 0.8,
+        "type": [
+          1.6,
+          3.4
+        ]
+      }
+    }
+  },
+  {
+    "name": "web-page",
+    "group": "Screens and apps",
+    "shows": "A real web page: move in, highlight, lift the words",
+    "when": "showing a source or a name",
+    "like": "",
+    "page": "library/web-page/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: a browser window with a real page in it; the view moves in on the named words, a highlighter sweeps over them, and they lift off the page large, with a line of your own under them if wanted. NOTHING IS WRITTEN INTO THIS PAGE: no picture, words or times. Whoever uses it gives them, as \"fill\": { \"picture\": \"the screenshot\", \"width\": 600, \"height\": 560, \"spot\": [x, y, w, h], \"address\": \"...\", (made by objects/web-page/capture.mjs) \"note\": \"your own line (optional)\", \"at\": { \"appear\": 0, \"move\": 0.6, \"mark\": 1.3, \"lift\": 2.0 } } Colors, all optional: \"ground\", \"accent\". Given as window.FILL before the script. With no fill: the empty window. REAL: the page picture and the window buttons. DRAWN: the window bar round them. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"accent\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "move": 0.39,
+        "mark": 0.85,
+        "lift": 1.3
+      }
+    }
+  },
+  {
+    "name": "web-page-tour",
+    "group": "Screens and apps",
+    "shows": "Down a real web page, marking several places",
+    "when": "several points on one page",
+    "like": "",
+    "page": "library/web-page-tour/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: a browser window with a real page in it; the view travels from one named place to the next and marks each as it arrives. Earlier marks stay. At the end it can pull back. NOTHING IS WRITTEN INTO THIS PAGE: no picture, words or times. Whoever uses it gives them, as \"fill\": { \"picture\": \"the screenshot\", \"width\": 440, \"height\": 1800, \"spots\": [[x, y, w, h], ...], \"address\": \"...\", (made by: node objects/web-page/capture.mjs <address> \"one|two|three\" out.json) \"marks\": [\"highlight\", \"circle\", \"underline\"], (one for each place, optional; highlight when left out) \"at\": { \"appear\": 0, \"marks\": [0.9, 2.0, 3.1], \"back\": 4.2 } } (\"back\" optional) Colors, all optional: \"ground\", \"highlight\", \"accent\". Given as window.FILL before the script. With no fill: the empty window. REAL: the page picture and the window buttons. DRAWN: the window bar round them. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"accent\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "marks": [
+          0.9,
+          2,
+          3.1
+        ],
+        "back": 4
+      }
+    }
+  },
+  {
+    "name": "live-monitor",
+    "group": "Screens and apps",
+    "shows": "Cards with numbers and lines, news popping up; a named card grows",
+    "when": "business results, what is happening now",
+    "like": "",
+    "page": "library/live-monitor/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light. THE GRAPHIC: large cards with a number and a line that draws itself; news pops up underneath; when a card is named it flies to the middle and grows while the others fade. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"title\": \"optional\", \"panels\": [{ \"name\": \"...\", \"value\": \"128\", \"sub\": \"...\", \"icon\": \"users\", \"points\": [3,4,6] }], (two to four; \"points\": the real line, optional) \"lines\": [{ \"time\": \"09:41\", \"text\": \"...\", \"status\": \"Done\" }], \"at\": { \"appear\": 0, \"lines\": [0.8, 2.0], \"focus\": [{ \"panels\": [0], \"at\": 2.4 }, { \"panels\": [1, 2], \"at\": 3.8 }, { \"panels\": [], \"at\": 5.2 }], \"end\": 6 } } Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. ICONS (Lucide, ISC): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"line\": \"#...\", \"soft\": \"#...\", \"series\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "lines": [
+          0.9,
+          1.9,
+          3.2,
+          4.6
+        ],
+        "focus": [
+          {
+            "panels": [
+              0
+            ],
+            "at": 2.3
+          },
+          {
+            "panels": [
+              1,
+              2
+            ],
+            "at": 3.8
+          },
+          {
+            "panels": [],
+            "at": 5.4
+          }
+        ],
+        "end": 6.6
+      }
+    }
+  },
+  {
+    "name": "biz-screen",
+    "group": "Screens and apps",
+    "shows": "A phone with a simple website and a booking button",
+    "when": "your page on a phone",
+    "like": "",
+    "page": "library/biz-screen/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"numbers\": \"\" The marks before the three steps of the sample page, separated by |. A single space hides them. \"page\": \"\" Phone without a screenshot: Headline|line under it|button|heading|step|step|step. Give the words of the real offer. \"image\": \"\" Path relative to the project hf/ folder, e.g. assets/my-page.png. Empty shows a placeholder page. \"device\": \"\" Phone (pair it with a caption) or browser (fills the box on its own). \"url\": \"\" Address shown in the browser bar (browser only). A single space leaves it empty. \"caption\": \"\" Headline beside the phone (phone only); give one, or the phone alone fills only about a third of a wide box. | breaks the line. Empty hides it. \"scroll\": \"\" How far the page scrolls, in percent of what does not fit on screen. \"tap\": \"\" Show a tap and an accent ring. \"tap_x\": \"\" Tap point across the visible screen, percent. \"tap_y\": \"\" Tap point down the visible screen, percent. \"tap_at\": 0 When the tap lands, seconds from the start; 0 = near the end, as the last thing. \"exit\": \"\" How the frame leaves. Default none: it holds until the cut. \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone."
+  },
+  {
+    "name": "biz-calendar",
+    "group": "Screens and apps",
+    "shows": "This week's calendar with bookings",
+    "when": "bookings, a full week",
+    "like": "",
+    "page": "library/biz-calendar/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"days\": \"\" The seven day names, comma-separated from Monday; bookings may start with these or with Mon, Tue... \"hours\": \"\" Full screen only: the four hours over the week, comma-separated (the week runs from 8 to 20). Blank: 8:00, 11:00, 14:00, 17:00, written the way the bookings are. \"counts\": \"\" What the badge number says after each booking, comma-separated. Blank: it counts them. \"dates\": \"\" Full screen only: the date under each day, comma-separated from Monday. A single space hides them. \"next\": \"\" Full screen only: the words above the first booking in the strip at the bottom. A single space hides the strip. \"title\": \"\" Header text. A single space hides it. \"bookings\": \"\" Pipe-separated \"Day Time Title\" entries, e.g. Mon 10:00 Discovery call|Tue 2pm Onboarding. \"unit\": \"\" Word after the count in the header badge. A single space hides the badge. \"cues\": \"\" Comma-separated times in seconds when each booking lands. Blank entries use the default spacing. \"exit\": \"\" How the card leaves. Default none: it holds until the cut. \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone."
+  },
+  {
+    "name": "calendar-pages",
+    "group": "Screens and apps",
+    "shows": "A wall calendar whose pages turn: years, months or days",
+    "when": "time passing, a date, years from now or ago",
+    "like": "",
+    "page": "library/calendar-pages/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. THE GRAPHIC: a wall calendar on rings; its pages turn one after another (years, months or single days) and the last one stays, with an underline if wanted. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"pages\": [\"2027\", \"2028\", \"2029\"], each page by its date: \"2027\" a whole year, \"2027-03\" one month, \"2027-03-14\" one day \"circle\": \"2029-03-14\", optional: this day gets a circle, on a year or a month page \"lang\": \"en\", \"week\": \"monday\", optional: the language of the month and day names; the week may start on \"sunday\" \"at\": { \"appear\": 0, \"turns\": [0.2, 0.5], \"mark\": 1.2 } } (seconds: one moment for each turn, so one fewer than the pages; \"mark\" optional) or \"at\": { \"appear\": 0, \"from\": 0.2, \"to\": 1.6, \"mark\": 2 } for turns spread evenly. Dates that go back in time turn the other way: the earlier page comes down over the later one. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"soft\": \"#...\", \"line\": \"#...\", \"metal\": \"#...\", \"accent\": \"#...\", \"series\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "turns": [
+          0.3,
+          0.7,
+          1.1,
+          1.5,
+          1.9
+        ],
+        "mark": 2.5
+      }
+    }
+  },
+  {
+    "name": "eyes-closing",
+    "group": "How things work",
+    "shows": "Eyelids close over a view, then open on another one",
+    "when": "closing your eyes, imagining, a dream or a memory",
+    "like": "",
+    "page": "library/eyes-closing/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. THE GRAPHIC: seen from behind your own eyes: the eyelids come down over a view, step by step, until only the lashes are left; then, if wanted, they open again on another view. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"before\": { \"view\": \"day\", \"title\": \"Today\" }, what is seen first. \"view\": \"day\", \"sunset\", \"night\" or \"plain\"; \"title\" optional \"after\": { \"view\": \"night\", \"title\": \"In ten years\" }, optional: what is seen when the eyes open again \"at\": { \"appear\": 0, \"close\": [0.4, 0.9, 1.3], \"open\": 2.4, \"title\": 2.9 } } (seconds: one moment for each step down, the last one shuts them; \"open\" only with \"after\"; \"title\" optional: when the title of \"after\" lands) In place of \"view\", \"picture\": a data: or file: address of a picture that fills the view. In \"colors\": \"second\" is the eyelids, \"accent\" the hills, \"series\" the stars, the sun, the low sun and the moon, \"sky\" the sky, \"cloud\" the clouds. A night and the eyelids stay dark, the sun, the moon and the stars stay light, and the title turns black or white to be readable, whatever colors are given. Followed by clock-racing with \"look\": \"dark\", the eyes open on a clock running ahead. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"second\": \"#...\", \"accent\": \"#...\", \"series\": \"#...\", \"sky\": \"#...\", \"cloud\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "close": [
+          0.4,
+          0.9,
+          1.3
+        ],
+        "open": 2.4,
+        "title": 2.9
+      }
+    }
+  },
+  {
+    "name": "clock-racing",
+    "group": "Numbers",
+    "shows": "A clock's hands race while the number under it runs on",
+    "when": "time flying, choosing how far ahead or back, hours passing",
+    "like": "",
+    "page": "library/clock-racing/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: a clock whose hands race while the number under it runs ahead (or back) and stops; choices may stand below, and one lights up. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"light\" (when left out) or \"dark\", \"stops\": [2026, 2031, 2036], numbers: the number under the clock runs from one to the next. Or times of day, \"9:00\", \"17:30\": the hands go exactly there \"before\": \"\", \"after\": \"\", optional: words round a number, as in \"after\": \" years\" \"choices\": [\"1 year\", \"5 years\", \"10 years\"], \"pick\": 2, optional: up to three, and which one lights up (0 is the first) \"at\": { \"appear\": 0, \"run\": [0.4, 1.6], \"run2\": [2.6, 3.2], \"choices\": [1.8, 2.0, 2.2], \"pick\": 3.2 } } (seconds: a start and an end for each run: \"run\", then \"run2\", \"run3\"; one moment for each choice) Going back in time, the hands turn backwards. After eyes-closing, \"look\": \"dark\" carries on from the closed eyes. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"line\": \"#...\", \"second\": \"#...\", \"accent\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "run": [
+          0.4,
+          1.5
+        ],
+        "choices": [
+          1.8,
+          2,
+          2.2
+        ],
+        "run2": [
+          2.6,
+          3.2
+        ],
+        "pick": 3.1
+      }
+    }
+  },
+  {
+    "name": "biz-inbox",
+    "group": "Screens and apps",
+    "shows": "An inbox with new messages",
+    "when": "messages arriving, replies",
+    "like": "",
+    "page": "library/biz-inbox/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"counts\": \"\" What the badge number says after each new email, comma-separated. Blank: it counts them. \"earlier\": \"\" Full screen only: up to 2 emails already read, oldest first, pipe-separated Sender: Subject; time. A single space leaves them out. \"times\": \"\" Full screen only: the time of each new email, comma-separated, in the order of emails. \"search\": \"\" Full screen only: the words in the search bar. A single space hides it. \"tabs\": \"\" Full screen only: the tabs under the search bar, comma-separated. A single space hides them. \"emails\": \"\" Pipe-separated \"Sender: Subject\" entries, oldest first (the newest lands on top). \"title\": \"\" Header text. A single space hides it. \"badge\": \"\" Word after the count in the header badge (3 new). A single space hides the badge. \"cues\": \"\" Comma-separated arrival times in seconds. Blank entries use the default spacing. \"highlight\": \"\" Accent ring on the last email to arrive. \"exit\": \"\" How the card leaves. Default none: it holds until the cut. \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone."
+  },
+  {
+    "name": "biz-notification",
+    "group": "Screens and apps",
+    "shows": "Phone notifications under the time",
+    "when": "a booking or payment arriving",
+    "like": "",
+    "page": "library/biz-notification/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"date\": \"\" Full screen only: the date above the clock. A single space hides it. \"earlier\": \"\" Full screen only: up to 3 older banners, oldest first, pipe-separated App; time; message; icon. A single space leaves them out. \"app\": \"\" Generic app name on every banner. A single space hides it. \"messages\": \"\" Pipe-separated messages, oldest first. Text after the first \": \" shows in the accent. \"icon\": \"\" Generic glyph in the app icon. \"clock\": \"\" Lock-screen time above the banners. A single space hides it. \"when\": \"\" Small time on each banner. A single space hides it. \"cues\": \"\" Comma-separated times in seconds when each banner lands. Blank entries use the default spacing. \"exit\": \"\" How the banners leave. Default none: they hold until the cut. \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone."
+  },
+  {
+    "name": "biz-invoice",
+    "group": "Screens and apps",
+    "shows": "One invoice stamped paid",
+    "when": "getting paid",
+    "like": "",
+    "page": "library/biz-invoice/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"lines\": \"\" Full screen only: up to 3 lines of the invoice, pipe-separated Name; note; amount. They must add up to the amount. A single space leaves them out. \"subtotal\": \"\" Full screen only: the word before the sum of the lines. A single space hides it. \"date\": \"\" Full screen only: the date at the top right. A single space hides it. \"paid_line\": \"\" Full screen only: the line at the bottom, left; right. A single space hides it. \"client\": \"\" Who the invoice is for. A single space hides it. \"amount\": \"\" Amount with its currency, e.g. $2,400. The number counts up. \"label\": \"\" Small line at the top, e.g. the invoice number. A single space hides it. \"amount_label\": \"\" Small word above the amount. A single space hides it. \"status\": \"\" Stamp text (Paid, Sent, Signed...). A single space hides the stamp. \"cue\": \"\" When the stamp lands, seconds from the start. 0 = just after the count. \"exit\": \"\" How the card leaves. Default none: it holds until the cut. \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone."
+  },
+  {
+    "name": "data-table",
+    "group": "Screens and apps",
+    "shows": "Notes pour into a table and get tagged",
+    "when": "a database, keeping knowledge in order",
+    "like": "",
+    "page": "library/data-table/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" \"title_at\": 0.8 \"repo\": \"\" \"repo_at\": 1.6 \"items\": \"\" \"item_at\": \"3,4,5,6,7\" \"stored\": 0 \"more\": \"\" \"cols\": \"\" \"unit\": \"\" \"foot\": \"\" \"foot_done\": \"\" \"burst_at\": 9 \"total\": \"\" \"sit_at\": 11 \"badge\": \"\" \"badge_at\": 13 \"db_at\": 14.5 \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "title_at": 0.8,
+      "repo_at": 1.6,
+      "item_at": "3,4,5,6,7",
+      "burst_at": 9,
+      "sit_at": 11,
+      "badge_at": 13,
+      "db_at": 14.5
+    }
+  },
+  {
+    "name": "list-feed",
+    "group": "Lists and choices",
+    "shows": "Rows land one under another and the list scrolls",
+    "when": "one thing after another happening",
+    "like": "",
+    "page": "library/list-feed/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: a card appears and rows land in it one under the other; past five rows the list slides up and keeps coming. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"rows\": [{ \"text\": \"main line\", \"sub\": \"small line\", \"color\": \"#dot\", \"mark\": \"check\" }], \"title\": \"only if wanted\", \"at\": { \"appear\": 0, \"rows\": [0.3, 0.8] } } (seconds: one moment for each row) or \"at\": { \"appear\": 0, \"from\": 0.3, \"to\": 2.5 } for a quick run that slows at the end. A row may be a plain string. \"mark\": \"check\", \"cross\", \"\" or a short word of your own. Colors, all optional: \"ground\" (behind the card), \"card\", \"ink\", \"soft\", \"line\". Without them: light card on light cream. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"soft\": \"#...\", \"line\": \"#...\", \"ok\": \"#...\", \"bad\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "rows": [
+          0.3,
+          0.7,
+          1.1,
+          1.5,
+          1.9,
+          2.3,
+          2.7
+        ]
+      }
+    }
+  },
+  {
+    "name": "icon-tiles",
+    "group": "Lists and choices",
+    "shows": "One to twelve icon tiles; one can be lifted",
+    "when": "a set of services or features",
+    "like": "",
+    "page": "library/icon-tiles/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic: every color and word can be changed. THE GRAPHIC: tiles arrive one at a time, each icon drawing itself; one can be lifted when it is named. The grid sizes itself to the number of tiles (one to twelve). NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"title\": \"optional\", \"tiles\": [{ \"icon\": \"calendar\", \"label\": \"...\", \"color\": \"#optional\" }], \"at\": { \"appear\": 0, \"tiles\": [0.2, 0.6, ...], \"pick\": [{ \"tile\": 1, \"at\": 2.4 }] } } (\"pick\" optional) or \"at\": { \"appear\": 0, \"from\": 0.2, \"to\": 1.4 } for a quick run. Colors, all optional: \"ground\", \"card\", \"ink\", \"line\", \"accent\" (title). Without them: the dark set. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. ICONS (Lucide, ISC licence, lucide.dev): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "from": 0.2,
+        "to": 1.4,
+        "pick": [
+          {
+            "tile": 1,
+            "at": 2.2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "card-hand",
+    "group": "Lists and choices",
+    "shows": "Cards dealt from a mark into a fan; one lifts",
+    "when": "a few offers or methods",
+    "like": "",
+    "page": "library/card-hand/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: a mark at the top deals cards one by one; each flies out face down, flips as it lands and takes its place in a fan; a card can then be lifted when it is named. NOTHING IS WRITTEN INTO THIS PAGE: no words or times. Whoever uses it gives them, as \"fill\": { \"look\": \"light\" (when left out) or \"dark\", \"mark\": { \"logo\": \"claude\", \"name\": \"optional\" }, (a logo's name, a picture of your own, or an \"icon\") \"cards\": [{ \"title\": \"...\", \"sub\": \"...\", \"icon\": \"mail\", \"picture\": \"optional\", \"color\": \"#optional\" }], (three to six) \"at\": { \"appear\": 0, \"cards\": [0.5, 0.9, ...], \"pick\": [{ \"card\": 1, \"at\": 3.2 }] } } or \"from\" and \"to\" Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"series\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "from": 0.5,
+        "to": 2.1,
+        "pick": [
+          {
+            "card": 2,
+            "at": 3.3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "card-wall",
+    "group": "Lists and choices",
+    "shows": "A wall of many cards, then the few that matter",
+    "when": "lots of options, then where to start",
+    "like": "",
+    "page": "library/card-wall/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: many small cards rain into a wall while a number counts up; then the wall fades back and a few cards fly forward, large enough to read. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"light\" (when left out) or \"dark\", \"counted\": \"words after the number\", \"after\": \"the line over the few that stay\", \"cards\": [{ \"title\": \"...\", \"icon\": \"users\", \"picture\": \"optional, your own\", \"keep\": true }], (six to 36; up to four with \"keep\") \"at\": { \"appear\": 0, \"from\": 0.3, \"to\": 2.4, \"narrow\": 3.4 } } (\"narrow\" left out: the wall stays) Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. ICONS (Lucide, ISC): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"series\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "from": 0.3,
+        "to": 2.4,
+        "narrow": 3.5
+      }
+    }
+  },
+  {
+    "name": "drop-these",
+    "group": "Lists and choices",
+    "shows": "Side by side costs crossed off one by one",
+    "when": "what to stop paying for or doing",
+    "like": "stack-up",
+    "page": "library/drop-these/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: things you have (tools, subscriptions, chores, anything) arrive as cards while a total climbs; then they are crossed off one by one and the total counts down. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"dark\" or \"light\", \"totalLabel\": \"...\", \"before\": \"$\", \"unit\": \" hours\", (\"before\"/\"unit\": round the numbers) \"cards\": [{ \"name\": \"...\", \"line\": \"...\", \"amount\": 29, \"icon\": \"calendar\", \"logo\": \"slack\", \"picture\": \"optional\" }], (two to eight; all but \"name\" optional) \"end\": \"strike\" | \"sweep\" | \"stamp\" | \"none\", \"stamp\": \"...\", \"left\": \"$0\", (\"left\": what the total reads at the end) \"at\": { \"appear\": 0, \"from\": 0.3, \"to\": 2.4, \"end\": 3.4 } } or \"cards\": [one moment for each] Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\", \"bad\": \"#...\", \"ok\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "from": 0.3,
+        "to": 2,
+        "end": 3
+      }
+    }
+  },
+  {
+    "name": "stack-up",
+    "group": "Lists and choices",
+    "shows": "Cards pile up, then swept away or crossed",
+    "when": "costs or tasks piling on",
+    "like": "drop-these",
+    "page": "library/stack-up/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: things (invoices, tools, subscriptions, chores, anything) drop onto a pile while a total climbs; then the pile is crossed out, stamped, swept away, or left. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"dark\" or \"light\", \"heading\": \"optional, on every card\", \"totalLabel\": \"...\", \"before\": \"$\", \"unit\": \" hours\", \"cards\": [{ \"name\": \"...\", \"line\": \"...\", \"amount\": 29, \"icon\": \"calendar\", \"logo\": \"slack\", \"picture\": \"optional\" }], (two to eight) \"end\": \"cross\" | \"stamp\" | \"sweep\" | \"none\", \"stamp\": \"...\", \"left\": \"$0\", (what the total turns to, optional) \"at\": { \"appear\": 0, \"cards\": [0.3, 0.9, ...], \"end\": 3.6 } } or \"from\" and \"to\" for a run that quickens Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"soft\": \"#...\", \"accent\": \"#...\", \"bad\": \"#...\", \"ok\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "from": 0.3,
+        "to": 2.6,
+        "end": 3.8
+      },
+      "end": "sweep"
+    }
+  },
+  {
+    "name": "yes-no-list",
+    "group": "Lists and choices",
+    "shows": "A checklist of yes and no",
+    "when": "what you have and what is missing",
+    "like": "",
+    "page": "library/yes-no-list/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" the heading \"items\": \"\" 2 to 5 lines: words; small note; yes or no | ... \"count\": \"\" the big number, how many are a yes \"count_of\": \"\" the words after it \"highlight\": \"\" which line is lit at the end; 0 for none \"item_at\": \"0.35,1.1,1.85,2.6\" when each line arrives \"highlight_at\": \"3.3\" when the line is lit \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "item_at": "0.35,1.1,1.85,2.6",
+      "highlight_at": "3.3"
+    }
+  },
+  {
+    "name": "list-to-board",
+    "group": "Lists and choices",
+    "shows": "To do, doing, done columns",
+    "when": "moving work along",
+    "like": "",
+    "page": "library/list-to-board/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" the heading \"tasks\": \"\" 4 to 8 short tasks in the order of the list: words: the column it lands in, 1, 2 or 3 | ...; three in a column at most \"columns\": \"\" the three columns; the last one is the finished one \"column_counts\": \"\" the number in each heading; empty: none \"count_start\": \"\" the big number over the list \"count_start_label\": \"\" the words after it \"count\": \"\" the big number at the end, how many are finished \"count_label\": \"\" the words after it \"progress\": \"\" how far each unfinished card is, 0 to 100, in the order of the list \"sort_at\": \"0.85,1.9\" when the rows start to move and when the last one has landed \"done_at\": \"2.2,3.2\" when the first and the last finished card are ticked off \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "sort_at": "0.85,1.9",
+      "done_at": "2.2,3.2"
+    }
+  },
+  {
+    "name": "check-up",
+    "group": "Lists and choices",
+    "shows": "A scanner marks problems red, then fixed green",
+    "when": "auditing, finding what is wrong",
+    "like": "",
+    "page": "library/check-up/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: three screens on display; a scanner stops at spot after spot and marks each red (a problem) or green (fine); then the red ones turn green one by one and the count at the top becomes the all-clear. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"light\" (when left out) or \"dark\", \"problem\": \"problem\", \"problems\": \"problems\", \"clear\": \"All clear\", \"time\": \"optional, on the phone's top bar\", \"screens\": [{ \"kind\": \"browser\", \"phone\" or \"card\", \"address\": \"for a browser\", \"title\": \"...\", \"icon\": \"globe\", \"rows\": [\"...\"], \"button\": \"...\", \"picture\": \"optional\" }], (three: side, phone, side) \"spots\": [{ \"screen\": 0, \"row\": 1, \"label\": \"what is wrong\", \"fixed\": \"what it became\", \"ok\": false }], (\"ok\": true marks it fine at once; on a picture give \"y\": 0 to 1 in place of \"row\") \"at\": { \"appear\": 0, \"scan\": [0.8, 3.2], \"fix\": [3.8, 5.2] } } (\"fix\" optional) Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. Green and red always mean yes and no. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "scan": [
+          0.8,
+          3.8
+        ],
+        "fix": [
+          4.5,
+          5.7
+        ]
+      }
+    }
+  },
+  {
+    "name": "find-then-do",
+    "group": "Lists and choices",
+    "shows": "A magnifier finds the right cards, then an action runs on them",
+    "when": "find, then act",
+    "like": "",
+    "page": "library/find-then-do/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Dark. THE GRAPHIC: two buttons. A magnifying glass searches a field of dim cards and the right ones stay lit; then the second button presses, an instruction types itself, and the lit cards fly one by one into the target, ending on a check. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"find\": \"Find\", \"do\": \"Do\", \"cards\": [{ \"title\": \"...\", \"sub\": \"...\", \"icon\": \"mail\", \"pick\": true }], (four to twelve; \"pick\": the ones found) \"findIcon\": \"optional\", \"doIcon\": \"optional\", (icons of the two buttons) \"command\": \"what to do with them\", \"target\": \"gmail\" or a picture of your own, (optional: without it, a plain ring) \"at\": { \"appear\": 0, \"search\": [0.4, 2.6], \"switch\": 2.9, \"type\": [3.1, 4.1], \"run\": [4.3, 5.6] } } (seconds) Colors, optional: \"ground\", \"accent\". Given as window.FILL before the script, or as ?fill=<that JSON>. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"ink\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"soft\": \"#...\", \"accent\": \"#...\", \"ok\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "search": [
+          0.5,
+          2.8
+        ],
+        "switch": 3.1,
+        "type": [
+          3.3,
+          4.2
+        ],
+        "run": [
+          4.4,
+          5.9
+        ]
+      }
+    }
+  },
+  {
+    "name": "offer-card",
+    "group": "Lists and choices",
+    "shows": "An offer with what is inside and a price",
+    "when": "presenting an offer",
+    "like": "",
+    "page": "library/offer-card/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" the name of the offer \"tag\": \"\" the small tag next to it; empty: none \"items\": \"\" 2 to 4 things that are included: words: icon | ...; an icon is one of video, page, chat, play, mail, calendar, card, form, chart, call, star, clock, folder, web, check, or their own picture (assets/file.png) \"old_price\": \"\" the price that is struck through; empty: none \"price\": \"\" the price \"save\": \"\" the green tag; empty: none \"item_at\": \"0.5,0.85,1.2,1.55\" when each line arrives \"old_at\": \"0.1\" when the old price arrives, big \"strike_at\": \"2.05\" when it is struck through \"price_at\": \"2.55\" when the new price lands and the old one shrinks away \"save_at\": \"3.05\" when the green tag lands \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "item_at": "0.5,0.85,1.2,1.55",
+      "old_at": "0.1",
+      "strike_at": "2.05",
+      "price_at": "2.55",
+      "save_at": "3.05"
+    }
+  },
+  {
+    "name": "steps",
+    "group": "How things work",
+    "shows": "Three steps with arrows",
+    "when": "how you work with someone",
+    "like": "flow-diagram",
+    "page": "library/steps/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" \"labels\": \"\" \"pictures\": \"\" \"step_at\": \"0.4,1.4,2.4\" \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "step_at": "0.4,1.4,2.4"
+    }
+  },
+  {
+    "name": "flow-diagram",
+    "group": "How things work",
+    "shows": "Boxes top to bottom, one circled, a dot travels",
+    "when": "a process with a checkpoint",
+    "like": "steps",
+    "page": "library/flow-diagram/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic, so every color and word can be changed. THE GRAPHIC: boxes arrive top to bottom, each joined to the one before by an arrow; a marker draws round the box being named; a dot can travel down through the steps; an arrow can lead back from the last to the first. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"frame\": \"name round it all (optional)\", \"back\": \"words on the way back (optional)\", \"steps\": [{ \"title\": \"...\", \"sub\": \"...\" }], (two to four) \"at\": { \"appear\": 0, \"steps\": [0, 0.5, 1.0], \"marks\": [{ \"step\": 1, \"at\": 1.6 }], \"go\": 2.6, \"back\": 3.6 } } \"marks\", \"go\" and \"back\" may be left out. Colors, all optional: \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\". Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"soft\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "steps": [
+          0.1,
+          0.6,
+          1.1
+        ],
+        "marks": [
+          {
+            "step": 1,
+            "at": 1.6
+          }
+        ],
+        "go": 2.4,
+        "back": 3.4
+      }
+    }
+  },
+  {
+    "name": "balance-scale",
+    "group": "How things work",
+    "shows": "A cinematic brass scale weighing two sides",
+    "when": "is it worth it, comparing",
+    "like": "",
+    "page": "library/balance-scale/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic, drawn on a canvas. Dark. THE GRAPHIC: a brass balance under a spotlight. Things drop into its two pans; the beam swings and settles by their weights; the light goes to the heavier side and a verdict appears. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"left\": { \"label\": \"...\", \"color\": \"#...\", \"items\": [{ \"title\": \"...\", \"sub\": \"...\", \"icon\": \"mail\", \"weight\": 1 }] }, \"right\": { same }, (up to four things a side) \"verdict\": \"optional\", \"at\": { \"appear\": 0, \"left\": [0.8, 1.6], \"right\": [2.6], \"verdict\": 3.8 } } (seconds: one moment for each thing) \"weight\" decides the tilt and is never shown. \"logo\": a picture in place of the icon. \"screen\": \"full\" for the whole tall frame. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty scale. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"ink\": \"#...\", \"soft\": \"#...\", \"card\": \"#...\", \"accent\": \"#...\", \"second\": \"#...\", \"metal\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "left": [
+          0.7,
+          1.4
+        ],
+        "right": [
+          2.3,
+          3,
+          3.8
+        ],
+        "verdict": 5
+      }
+    }
+  },
+  {
+    "name": "share-card",
+    "group": "How things work",
+    "shows": "A result card that changes color",
+    "when": "a summary to share",
+    "like": "",
+    "page": "library/share-card/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic: every color and word can be changed. THE GRAPHIC: a result card builds piece by piece, its numbers counting up; then color dots are tapped and each new color sweeps over the card from the dot. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"kicker\": \"...\", \"title\": \"...\", \"labelHead\": \"...\", \"label\": \"...\", \"tags\": \"...\", \"lists\": [{ \"head\": \"...\", \"items\": [\"...\"] }], (up to two, three items each) \"stats\": [{ \"value\": \"1,200\", \"name\": \"...\" }], (up to four; the number in a value counts up) \"footer\": \"...\", \"buttons\": [\"...\"], \"themes\": [\"#color\", ...], \"at\": { \"appear\": 0, \"build\": 1.4, \"picks\": [{ \"theme\": 1, \"at\": 2.4 }] } } (\"build\": when the card is complete) Every part may be left out. Colors, optional: \"ground\". Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "build": 1.5,
+        "picks": [
+          {
+            "theme": 1,
+            "at": 2.2
+          },
+          {
+            "theme": 2,
+            "at": 3.1
+          },
+          {
+            "theme": 3,
+            "at": 4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "bar-race",
+    "group": "Numbers",
+    "shows": "Bars run out from each source and count up",
+    "when": "where things come from",
+    "like": "",
+    "page": "library/bar-race/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: a row for each source with its mark; bars run out one after another while their numbers count up; at the end the biggest one is picked out. NOTHING IS WRITTEN INTO THIS PAGE: no names, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"dark\" or \"light\", \"title\": \"optional\", \"rows\": [{ \"logo\": \"reddit\", \"value\": 16 }, { \"icon\": \"mail\", \"label\": \"Email\", \"value\": \"1,240\", \"color\": \"#...\" }], (two to ten) \"winner\": true, \"at\": { \"appear\": 0, \"from\": 0.4, \"to\": 2.0 } } or \"rows\": [one moment for each row] (seconds) \"ground\": another background. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"ink\": \"#...\" }.",
+    "pace": {
+      "at": {
+        "appear": 0,
+        "from": 0.4,
+        "to": 1.9
+      }
+    }
+  },
+  {
+    "name": "big-number",
+    "group": "Numbers",
+    "shows": "One big number counting up over bars",
+    "when": "one headline figure",
+    "like": "",
+    "page": "library/big-number/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"number\": \"\" the number, with its sign: 12,480 or 38% or $9,000 \"label\": \"\" 2 to 4 words under it \"bars\": \"\" how tall each bar is, 0 to 100; the last one is in color \"ends\": \"\" under the first and the last bar \"figures\": \"\" full screen: one or two smaller figures: number: words | ... \"number_at\": \"0.2,1.9\" when it starts and stops counting \"label_at\": \"0.5\" when its words arrive \"figures_at\": \"2.3,3\" when the smaller ones arrive \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "number_at": "0.2,1.9",
+      "label_at": "0.5",
+      "figures_at": "2.3,3"
+    }
+  },
+  {
+    "name": "growth-line",
+    "group": "Numbers",
+    "shows": "A line growing month by month",
+    "when": "growth over time",
+    "like": "rising-line",
+    "page": "library/growth-line/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"label\": \"\" what the number is \"value\": \"\" the big number, where the line ends \"change\": \"\" the tag \"from\": \"\" full screen: the line under the number \"from_split\": \"\" split screen: the same, shorter \"values\": \"\" the real numbers the line goes through, with ; between them \"months\": \"\" one word under each \"point_labels\": \"\" a number over a point, one place for each value; empty: none \"compare\": \"\" the dotted line, as many numbers; blank for none \"compare_label\": \"\" its name \"scale\": \"\" full screen: the numbers at the side, evenly spaced from 0 \"scale_split\": \"\" split screen: the same \"line_at\": \"0.4,2.8\" when the line starts and ends \"change_at\": \"3.1\" when the tag lands \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "line_at": "0.4,2.8",
+      "change_at": "3.1"
+    }
+  },
+  {
+    "name": "rising-line",
+    "group": "Numbers",
+    "shows": "A rising line with what caused each jump",
+    "when": "growth and why",
+    "like": "growth-line",
+    "page": "library/rising-line/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" what is growing or falling \"change\": \"\" the tag at the end \"points\": \"\" how high each point of the line is, 0 to 100; let it fall when the speaker says it fell \"marks\": \"\" which point: what happened there | ...; at most 3 \"months\": \"\" the words under the line \"before\": \"\" word: number \"now\": \"\" word: number \"line_at\": \"0.3,2.5\" when the line starts and ends \"change_at\": \"2.6\" when the tag lands \"figures_at\": \"2.9,3.3\" when before and now arrive \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "line_at": "0.3,2.5",
+      "change_at": "2.6",
+      "figures_at": "2.9,3.3"
+    }
+  },
+  {
+    "name": "magnifier",
+    "group": "Numbers",
+    "shows": "A lens enlarges one number on a dashboard",
+    "when": "one figure that matters",
+    "like": "",
+    "page": "library/magnifier/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" the bar on top \"stats\": \"\" 2 or 3 figures: word: number | ...; the first one is the one the lens lifts out \"label\": \"\" under the lens \"arrow\": \"\" up, down or none: the small arrow in the lens \"chart_title\": \"\" full screen: over the bars \"bars\": \"\" how tall each bar is, 0 to 100 \"rows\": \"\" full screen: up to three lines with a bar: word: how long, 0 to 100 | ... \"image\": \"\" assets/file.png: their own screenshot instead of the drawn page \"spot\": \"\" with a screenshot: where the figure is, percent from the left and from the top \"stat_at\": \"0.25,0.55,0.85\" when each figure arrives \"chart_at\": \"1,1.8\" when the bars start and end \"circle_at\": \"2.2\" when the circle is drawn \"lens_at\": \"2.7\" when the lens lifts it out \"label_at\": \"3.3\" when the label lands \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "stat_at": "0.25,0.55,0.85",
+      "chart_at": "1,1.8",
+      "circle_at": "2.2",
+      "lens_at": "2.7",
+      "label_at": "3.3"
+    }
+  },
+  {
+    "name": "ring-split",
+    "group": "Numbers",
+    "shows": "A ring split into shares of a total",
+    "when": "where time or money goes",
+    "like": "",
+    "page": "library/ring-split/index.html",
+    "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" the heading \"parts\": \"\" 2 to 6 parts: name: number | ...; they must add up to the total \"total\": \"\" the number in the middle \"unit\": \"\" the word under it \"highlight\": \"\" which part steps forward; 0 for none \"part_at\": \"0.35,0.95,1.55,2.15\" when each part arrives \"highlight_at\": \"3\" when it steps forward \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
+    "pace": {
+      "part_at": "0.35,0.95,1.55,2.15",
+      "highlight_at": "3"
+    }
   }
- },
- {
-  "name": "ai-chat",
-  "group": "Claude and AI",
-  "shows": "A Claude chat window with a question and a short answer",
-  "when": "a question and its answer",
-  "like": "claude-chat-box",
-  "page": "library/ai-chat/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"tool\": \"claude\" \"prompt\": \"\" \"type_at\": 0.3 \"type_end\": 1.9 \"send_at\": 2.2 \"reply\": \"\" \"lines\": \"\" \"line_at\": \"3.3,3.8,4.3,4.8,5.2\" \"name\": \"\" \"greeting\": \"\" \"placeholder\": \"\" \"model\": \"\" \"level\": \"\" \"environment\": \"\" \"approval\": \"\" \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. A tool's own window keeps its colors; only the ground changes. With no fill it shows the ground alone.",
-  "example": "watch/stash-ai-chat.html",
-  "pace": {
-   "type_at": 0.3,
-   "type_end": 1.9,
-   "send_at": 2.2,
-   "line_at": "3.3,3.8,4.3,4.8,5.2"
-  }
- },
- {
-  "name": "connect-apps",
-  "group": "Claude and AI",
-  "shows": "The connector menu: apps switch on and join Claude",
-  "when": "connecting tools, giving access",
-  "like": "",
-  "page": "library/connect-apps/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: Claude's connector menu; a pointer switches on one app after another; each app's mark flies down and joins the Claude mark, so the access can be seen. NOTHING IS WRITTEN INTO THIS PAGE: no app names or times. Whoever uses it gives them, as \"fill\": { \"apps\": [{ \"name\": \"Gmail\", \"logo\": \"gmail\" }], (one to six, up to twelve on the full screen; \"logo\": gmail, drive, notion, a picture of \"at\": { \"appear\": 0, \"on\": [1.0, 1.8] } } your own, or left out for the letter the menu shows) \"screen\": \"full\" fills the whole tall frame (1080 x 1920) instead of the top part (1080 x 1056). \"ground\": another background. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: empty. REAL: the menu's bottom row and the switch that is on (from a screenshot of the app taken by its user), and the logos (the studio's logo files). DRAWN: the white panel, its rows and the switch that is off. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\" }.",
-  "example": "watch/connect-apps.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "on": [
-     1,
-     1.8,
-     2.6,
-     3.4
-    ]
-   }
-  }
- },
- {
-  "name": "it-remembers",
-  "group": "Claude and AI",
-  "shows": "A fact is filed in a memory drawer and used a week later",
-  "when": "memory, not repeating yourself",
-  "like": "",
-  "page": "library/it-remembers/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Light or dark. THE GRAPHIC: something is mentioned in a chat; the fact lifts out as a note and files itself into a memory drawer. Later, a new request: the note rises out of the drawer and the answer uses it. NOTHING IS WRITTEN INTO THIS PAGE: no words, names or times. Whoever uses it gives them, as \"fill\": { \"look\": \"light\", \"dark\" or \"black\" (black background, colors a little richer), \"drawer\": \"Memory\", \"old\": [\"voice.md\"], \"said\": \"the message\", \"keep\": \"the words in it to keep\", \"note\": { \"file\": \"dana.md\", \"text\": \"...\" }, \"reply\": \"Noted.\", \"later\": \"A week later\", \"ask\": \"the new request\", \"answer\": \"the answer\", \"uses\": \"the words in it that come from the note\", \"at\": { \"appear\": 0, \"type\": [0.3, 1.5], \"send\": 1.6, \"note\": 2.1, \"reply\": 3.0, \"later\": 4.0, \"type2\": [4.5, 5.3], \"send2\": 5.4, \"recall\": 5.9, \"answer\": 6.6 } } (seconds) Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty message box. REAL: the message box (pictures of the app). DRAWN: the messages, the note and the drawer. COLORS: every color of this graphic's own can be changed: \"colors\": { \"card\": \"#...\", \"line\": \"#...\", \"second\": \"#...\", \"accent\": \"#...\" }.",
-  "example": "watch/it-remembers-light.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "type": [
-     0.3,
-     1.4
-    ],
-    "send": 1.5,
-    "note": 2.1,
-    "reply": 3.3,
-    "later": 4.4,
-    "type2": [
-     4.8,
-     5.5
-    ],
-    "send2": 5.6,
-    "recall": 6.1,
-    "answer": 7
-   }
-  }
- },
- {
-  "name": "reach",
-  "group": "Claude and AI",
-  "shows": "Lines reach out from the Claude mark to points of light",
-  "when": "finding many customers or places",
-  "like": "",
-  "page": "library/reach/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Dark, in Claude's own orange. THE GRAPHIC: the Claude mark in the middle; thin curved lines reach out one after another, each ending in a point of light that rings once; the mark pulses as each is found. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"places\": 9 (or [\"name\", \"name\", ...], up to 12), \"title\": \"optional\", \"at\": { \"appear\": 0, \"places\": [0.6, 0.9, ...] } } (seconds: one moment each) or \"at\": { \"appear\": 0, \"from\": 0.6, \"to\": 2.8 } for a run that quickens. \"logo\": another mark, \"accent\" and \"ground\": other colors. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the mark alone. REAL: the Claude mark (the studio's logo file). COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"accent\": \"#...\" }.",
-  "example": "watch/reach.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "from": 0.5,
-    "to": 2.8
-   }
-  }
- },
- {
-  "name": "searching",
-  "group": "Claude and AI",
-  "shows": "A beam sweeps and lights up sites around Claude",
-  "when": "searching everywhere, research",
-  "like": "",
-  "page": "library/searching/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: a searcher in the middle, sites waiting dim around it; its beam sweeps one full turn and each site lights as the beam finds it. NOTHING IS WRITTEN INTO THIS PAGE: no sites or times. Whoever uses it gives them, as \"fill\": { \"sites\": [{ \"icon\": \"github\" }, { \"icon\": \"mail\", \"color\": \"#...\" }, { \"logo\": \"a picture of your own\" }], (four to 22) \"searcher\": \"claude\" or a picture of your own, \"at\": { \"appear\": 0, \"sweep\": [0.5, 2.3] } } (seconds: the sweep starts and ends) \"ground\", \"accent\": other colors. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the searcher alone. LOGOS inside: github, google, slack, gmail, notion, x, reddit, instagram, facebook, youtube, tiktok, wikipedia, drive (files found on this computer), and the Claude mark. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"accent\": \"#...\", \"second\": \"#...\" }.",
-  "example": "watch/searching.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "sweep": [
-     0.5,
-     2.4
-    ]
-   }
-  }
- },
- {
-  "name": "team-at-once",
-  "group": "Claude and AI",
-  "shows": "A lead hands work to helpers that run side by side",
-  "when": "doing several things at once",
-  "like": "",
-  "page": "library/team-at-once/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic: every color and word can be changed. THE GRAPHIC: a lead at the top, helpers under it. A dot carries the work down to each, their bars fill at the same time, each gets a check when done, a dot carries the result back, and the lead's edge lights when all are back. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"lead\": { \"name\": \"...\", \"sub\": \"...\", \"figure\": true }, (\"figure\": the small Claude Code character) \"workers\": [{ \"name\": \"...\", \"task\": \"...\" }], (two to six) \"at\": { \"appear\": 0, \"send\": 0.6, \"done\": [1.6, 2.0, 1.8, 2.2] } } (seconds; one \"done\" moment for each helper) Colors, all optional: \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"ok\". Without them: the dark set. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"soft\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\", \"ok\": \"#...\" }.",
-  "example": "watch/team-at-once.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "send": 0.6,
-    "done": [
-     2,
-     2.6,
-     1.7,
-     2.9
-    ]
-   }
-  }
- },
- {
-  "name": "watch-it-work",
-  "group": "Claude and AI",
-  "shows": "The Claude Code figure goes through stages to a result",
-  "when": "a job done in steps by itself",
-  "like": "",
-  "page": "library/watch-it-work/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Light or dark. THE GRAPHIC: the Claude Code figure wakes, a working line spins while the time counts, a step bar fills stage by stage with a line under it saying what is happening, and at the end the figure jumps and the result appears. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"dark\" or \"light\", \"name\": \"Claude Code\", \"logo\": \"optional, in place of the figure\", \"stages\": [{ \"name\": \"Read\", \"word\": \"Reading\", \"line\": \"...\" }], (two to five) \"seconds\": 95, \"result\": \"...\", \"confetti\": false, (\"confetti\": leave it out to have it) \"at\": { \"appear\": 0, \"stages\": [0.6, 1.9, 3.2], \"done\": 4.6 } } (seconds: when each stage starts) \"ground\", \"accent\": other colors. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. DRAWN: the figure is built from the block characters the program prints. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"ink\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\", \"ok\": \"#...\" }.",
-  "example": "watch/watch-it-work-light.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "stages": [
-     0.6,
-     1.9,
-     3.2
-    ],
-    "done": 4.6
-   }
-  }
- },
- {
-  "name": "stuck-waiting",
-  "group": "Claude and AI",
-  "shows": "A timer races, the box locks, a stamp; then done",
-  "when": "waiting, wasted time",
-  "like": "",
-  "page": "library/stuck-waiting/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: a request is sent, a timer races up, the message box locks and a stamp lands. With \"done\", the stamp flips to a second one, the box unlocks and the timer stops. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"ask\": \"what was asked\", \"working\": \"what it is doing\", \"waiting\": \"words in the locked box\", \"timer\": { \"from\": \"03:53\", \"to\": \"20:00\" }, (or plain numbers with \"after\": \" days\") \"stamp\": \"STUCK\", \"done\": { \"stamp\": \"DONE\", \"working\": \"finished words\" }, (optional) \"at\": { \"appear\": 0, \"run\": 0.4, \"stuck\": 1.8, \"done\": 3.4 } } (seconds: the moments of the spoken words) Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty message box. REAL: the message box and the row under it (pictures of the app) and the Claude mark. DRAWN from memory: the rest. COLORS: every color of this graphic's own can be changed: \"colors\": { \"card\": \"#...\", \"bad\": \"#...\", \"ok\": \"#...\" }.",
-  "example": "watch/stuck-waiting.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "run": 0.4,
-    "stuck": 1.9,
-    "done": 3.6
-   }
-  }
- },
- {
-  "name": "claude-and",
-  "group": "Claude and AI",
-  "shows": "Claude and another tool slide in and click together",
-  "when": "one tool plus another",
-  "like": "",
-  "page": "library/claude-and/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: two app tiles come in from the sides, a line runs out from each and they click together with a spark; then something travels between them, and a small bar underneath is highlighted if wanted. NOTHING IS WRITTEN INTO THIS PAGE: no tool names or times. Whoever uses it gives them, as \"fill\": { \"look\": \"dark\" or \"light\", \"left\": { \"logo\": \"claude\", \"name\": \"optional\" }, (left out: the Claude mark) \"right\": { \"logo\": \"slack\", \"name\": \"optional\" }, (a logo's name, a picture of your own, or only a \"name\") \"bar\": { \"head\": \"Built by\", \"value\": \"...\" }, (optional) \"at\": { \"appear\": 0, \"join\": 0.7, \"bar\": 1.6, \"mark\": 2.1 } } (seconds) \"ground\", \"accent\": other colors. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"ink\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\" }.",
-  "example": "watch/claude-and-light.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "join": 0.8,
-    "bar": 1.5,
-    "mark": 2
-   }
-  }
- },
- {
-  "name": "terminal",
-  "group": "Screens and apps",
-  "shows": "A dark terminal: a command and its lines; can grow tall and check code",
-  "when": "running a command, code problems",
-  "like": "terminal-earlier",
-  "page": "library/terminal/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Dark. THE GRAPHIC: a terminal window appears, a command types itself, lines arrive one at a time, and with \"glow\" a light runs round the window once and leaves its edge lit. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"title\": \"window bar\", \"name\": \"Claude Code\", \"sub\": \"small line\", \"glow\": true, \"lines\": [{ \"type\": \"command\", \"text\": \"...\" }, { \"type\": \"done\", \"text\": \"...\" }, { \"type\": \"setting\", \"key\": \"...\", \"value\": \"...\" }, { \"type\": \"plain\", \"text\": \"...\" }], \"at\": { \"appear\": 0, \"lines\": [0.1, 0.6, 1.2], \"glow\": 0.5 } } (seconds: one moment for each line) A CHECK OF THE LINES: give a line \"flag\": \"what is wrong\" (and \"fixed\": \"the line rewritten\"), \"at.scan\": [from, to], \"at.fix\": [from, to] (optional), and \"count\": { \"problem\", \"problems\", \"clear\" } for a count above the window. Red and green always mean no and yes. \"name\" may be left out: no header and no figure. To make the window tall: \"height\": 960 (lines past it scroll up), \"progress\": { \"label\": \"...\", \"color\": \"#optional\" } for a bar along the bottom (its moments: at.progress [from, to]), \"size\": the text size. \"ground\" and \"accent\" colors are optional. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty window. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"accent\": \"#...\", \"ok\": \"#...\" }.",
-  "example": "watch/terminal.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "lines": [
-     0.1,
-     0.7,
-     1.4,
-     1.8
-    ],
-    "glow": 0.55
-   }
-  }
- },
- {
-  "name": "terminal-earlier",
-  "group": "Screens and apps",
-  "shows": "A plain black terminal window with a command and ticks",
-  "when": "running a command",
-  "like": "terminal",
-  "page": "library/terminal-earlier/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"command\": \"\" \"type_at\": 0.3 \"type_end\": 1.8 \"enter_at\": 2.1 \"lines\": \"\" \"line_at\": \"2.4,2.9,3.4,3.9,4.4\" \"name\": \"\" \"mark\": \"\" \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. A tool's own window keeps its colors; only the ground changes. With no fill it shows the ground alone.",
-  "example": "watch/stash-terminal-earlier.html",
-  "pace": {
-   "type_at": 0.3,
-   "type_end": 1.8,
-   "enter_at": 2.1,
-   "line_at": "2.4,2.9,3.4,3.9,4.4"
-  }
- },
- {
-  "name": "vscode",
-  "group": "Screens and apps",
-  "shows": "The VS Code window, moving in on changes being written",
-  "when": "building software",
-  "like": "",
-  "page": "library/vscode/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Dark. THE GRAPHIC: the whole VS Code window, then the view moves in on Claude's side: changed lines stream in (red out, green in), a note, and the working line with its time and token count climbing, then a result. NOTHING IS WRITTEN INTO THIS PAGE: no names, code or times. Whoever uses it gives them, as \"fill\": { \"project\": \"...\", \"file\": \"...\", \"files\": [\"...\"], \"code\": [\"editor line\", ...], \"diff\": [{ \"t\": \"add\" | \"del\" | \"same\", \"n\": 12, \"text\": \"...\" }], \"note\": \"...\", \"command\": \"...\", \"working\": \"Synthesizing\", \"seconds\": 130, \"tokens\": 14900, \"result\": \"...\", \"footer\": \"...\", \"at\": { \"appear\": 0, \"move\": 1.0, \"diff\": [1.4, 3.0], \"note\": 3.2, \"command\": 3.6, \"result\": 5.0 } } Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty window. REAL: the icon strip on the left (from a screenshot of the app). DRAWN in the app's colors: everything else.",
-  "example": "watch/vscode.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "move": 0.9,
-    "diff": [
-     1.4,
-     3.4
-    ],
-    "note": 3.6,
-    "command": 4.1,
-    "result": 5.2
-   }
-  }
- },
- {
-  "name": "file-window",
-  "group": "Screens and apps",
-  "shows": "A real Finder window, folders arriving one by one",
-  "when": "organizing folders",
-  "like": "file-window-earlier",
-  "page": "library/file-window/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. The real pictures of the window and the folder are inside it. THE GRAPHIC: a Finder window rises into place, and its folders arrive one by one, each at its own moment. NOTHING IS WRITTEN INTO THIS PAGE: no names, no numbers, no times. Whoever uses it gives them, as \"fill\": { \"title\": \"the folder's name\", \"folders\": [\"name\", \"name\"], \"ground\": \"#FFFFFF\", \"at\": { \"appear\": 0, \"folders\": [1.0, 1.6] } } (seconds; one moment for each folder, the moments of the spoken words) Given as window.FILL before the script, or in the address as ?fill=<that JSON>. With no fill: the empty window, no title. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that one moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\" }.",
-  "example": "watch/file-window.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "folders": [
-     0.8,
-     1.2,
-     1.6,
-     2,
-     2.4
-    ]
-   }
-  }
- },
- {
-  "name": "file-window-earlier",
-  "group": "Screens and apps",
-  "shows": "A file window: files are dragged in and a menu is used",
-  "when": "adding files, a project",
-  "like": "file-window",
-  "page": "library/file-window-earlier/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"drop_text\": \"\" \"counts\": \"\" \"title\": \"\" \"badge\": \"\" \"files\": \"\" \"file_at\": \"4.4,5,5.5,7.5,8,8.5\" \"batch\": 3 \"title_at\": 0.6 \"badge_at\": 1.4 \"drag_at\": 2.4 \"menu_at\": 9.5 \"click_at\": 10.3 \"items\": \"\" \"pick\": 2 \"toast\": \"\" \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-file-window-earlier.html",
-  "pace": {
-   "file_at": "4.4,5,5.5,7.5,8,8.5",
-   "title_at": 0.6,
-   "badge_at": 1.4,
-   "drag_at": 2.4,
-   "menu_at": 9.5,
-   "click_at": 10.3
-  }
- },
- {
-  "name": "google-map",
-  "group": "Screens and apps",
-  "shows": "Google Maps: a search and pins dropping",
-  "when": "local businesses, places",
-  "like": "",
-  "page": "library/google-map/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. The real pictures of the map and the pin are inside it. THE GRAPHIC: the map screen appears, a search is typed into the box, and red pins drop onto the places; with \"sweep\", a soft blue line passes down the map and each pin lands as the line reaches it. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"query\": \"what is searched\", \"pins\": 14, \"sweep\": true, \"at\": { \"appear\": 0, \"type\": 0.4, \"search\": 1.6, \"done\": 3.0 } } (seconds: the moments of the spoken words) \"pins\" is how many places, or the places themselves [[x, y], ...] in shares of the picture. \"at\" may also hold \"pins\": [one moment for each pin]. Leave out \"type\" and the search is already in the box when the map appears. \"map\": another city's picture. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain map. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment.",
-  "example": "watch/google-map.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "search": 0.4,
-    "done": 1.5
-   }
-  }
- },
- {
-  "name": "youtube-search",
-  "group": "Screens and apps",
-  "shows": "The real YouTube screen: a search is tapped and typed",
-  "when": "searching on YouTube",
-  "like": "",
-  "page": "library/youtube-search/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. For the top part of a split screen (1080 x 1056). A named tool: its colors stay. THE GRAPHIC: the real YouTube home screen; the search is tapped, the view moves in on the box and the rest of the screen clears and the words are typed. NOTHING IS WRITTEN INTO THIS PAGE: fill = { \"query\": \"...\", \"at\": { \"appear\": 0, \"tap\": 2.0, \"type\": [3.0, 5.5] } }. REAL: both screens, photographed signed out in a throwaway browser. LAID IN: the typed words and the finger tap.",
-  "example": "watch/youtube-search.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "tap": 0.8,
-    "type": [
-     1.6,
-     3.4
-    ]
-   }
-  }
- },
- {
-  "name": "web-page",
-  "group": "Screens and apps",
-  "shows": "A real web page: move in, highlight, lift the words",
-  "when": "showing a source or a name",
-  "like": "",
-  "page": "library/web-page/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: a browser window with a real page in it; the view moves in on the named words, a highlighter sweeps over them, and they lift off the page large, with a line of your own under them if wanted. NOTHING IS WRITTEN INTO THIS PAGE: no picture, words or times. Whoever uses it gives them, as \"fill\": { \"picture\": \"the screenshot\", \"width\": 600, \"height\": 560, \"spot\": [x, y, w, h], \"address\": \"...\", (made by objects/web-page/capture.mjs) \"note\": \"your own line (optional)\", \"at\": { \"appear\": 0, \"move\": 0.6, \"mark\": 1.3, \"lift\": 2.0 } } Colors, all optional: \"ground\", \"accent\". Given as window.FILL before the script. With no fill: the empty window. REAL: the page picture and the window buttons. DRAWN: the window bar round them. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"accent\": \"#...\" }.",
-  "example": "watch/web-page.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "move": 0.39,
-    "mark": 0.85,
-    "lift": 1.3
-   }
-  }
- },
- {
-  "name": "web-page-tour",
-  "group": "Screens and apps",
-  "shows": "Down a real web page, marking several places",
-  "when": "several points on one page",
-  "like": "",
-  "page": "library/web-page-tour/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: a browser window with a real page in it; the view travels from one named place to the next and marks each as it arrives. Earlier marks stay. At the end it can pull back. NOTHING IS WRITTEN INTO THIS PAGE: no picture, words or times. Whoever uses it gives them, as \"fill\": { \"picture\": \"the screenshot\", \"width\": 440, \"height\": 1800, \"spots\": [[x, y, w, h], ...], \"address\": \"...\", (made by: node objects/web-page/capture.mjs <address> \"one|two|three\" out.json) \"marks\": [\"highlight\", \"circle\", \"underline\"], (one for each place, optional; highlight when left out) \"at\": { \"appear\": 0, \"marks\": [0.9, 2.0, 3.1], \"back\": 4.2 } } (\"back\" optional) Colors, all optional: \"ground\", \"highlight\", \"accent\". Given as window.FILL before the script. With no fill: the empty window. REAL: the page picture and the window buttons. DRAWN: the window bar round them. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"accent\": \"#...\" }.",
-  "example": "watch/web-page-tour.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "marks": [
-     0.9,
-     2,
-     3.1
-    ],
-    "back": 4
-   }
-  }
- },
- {
-  "name": "live-monitor",
-  "group": "Screens and apps",
-  "shows": "Cards with numbers and lines, news popping up; a named card grows",
-  "when": "business results, what is happening now",
-  "like": "",
-  "page": "library/live-monitor/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light. THE GRAPHIC: large cards with a number and a line that draws itself; news pops up underneath; when a card is named it flies to the middle and grows while the others fade. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"title\": \"optional\", \"panels\": [{ \"name\": \"...\", \"value\": \"128\", \"sub\": \"...\", \"icon\": \"users\", \"points\": [3,4,6] }], (two to four; \"points\": the real line, optional) \"lines\": [{ \"time\": \"09:41\", \"text\": \"...\", \"status\": \"Done\" }], \"at\": { \"appear\": 0, \"lines\": [0.8, 2.0], \"focus\": [{ \"panels\": [0], \"at\": 2.4 }, { \"panels\": [1, 2], \"at\": 3.8 }, { \"panels\": [], \"at\": 5.2 }], \"end\": 6 } } Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. ICONS (Lucide, ISC): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"line\": \"#...\", \"soft\": \"#...\", \"series\": \"#...\" }.",
-  "example": "watch/live-monitor.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "lines": [
-     0.9,
-     1.9,
-     3.2,
-     4.6
-    ],
-    "focus": [
-     {
-      "panels": [
-       0
-      ],
-      "at": 2.3
-     },
-     {
-      "panels": [
-       1,
-       2
-      ],
-      "at": 3.8
-     },
-     {
-      "panels": [],
-      "at": 5.4
-     }
-    ],
-    "end": 6.6
-   }
-  }
- },
- {
-  "name": "biz-screen",
-  "group": "Screens and apps",
-  "shows": "A phone with a simple website and a booking button",
-  "when": "your page on a phone",
-  "like": "",
-  "page": "library/biz-screen/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"numbers\": \"\" The marks before the three steps of the sample page, separated by |. A single space hides them. \"page\": \"\" Phone without a screenshot: Headline|line under it|button|heading|step|step|step. Give the words of the real offer. \"image\": \"\" Path relative to the project hf/ folder, e.g. assets/my-page.png. Empty shows a placeholder page. \"device\": \"\" Phone (pair it with a caption) or browser (fills the box on its own). \"url\": \"\" Address shown in the browser bar (browser only). A single space leaves it empty. \"caption\": \"\" Headline beside the phone (phone only); give one, or the phone alone fills only about a third of a wide box. | breaks the line. Empty hides it. \"scroll\": \"\" How far the page scrolls, in percent of what does not fit on screen. \"tap\": \"\" Show a tap and an accent ring. \"tap_x\": \"\" Tap point across the visible screen, percent. \"tap_y\": \"\" Tap point down the visible screen, percent. \"tap_at\": 0 When the tap lands, seconds from the start; 0 = near the end, as the last thing. \"exit\": \"\" How the frame leaves. Default none: it holds until the cut. \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-biz-screen.html"
- },
- {
-  "name": "biz-calendar",
-  "group": "Screens and apps",
-  "shows": "This week's calendar with bookings",
-  "when": "bookings, a full week",
-  "like": "",
-  "page": "library/biz-calendar/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"days\": \"\" The seven day names, comma-separated from Monday; bookings may start with these or with Mon, Tue... \"hours\": \"\" Full screen only: the four hours over the week, comma-separated (the week runs from 8 to 20). Blank: 8:00, 11:00, 14:00, 17:00, written the way the bookings are. \"counts\": \"\" What the badge number says after each booking, comma-separated. Blank: it counts them. \"dates\": \"\" Full screen only: the date under each day, comma-separated from Monday. A single space hides them. \"next\": \"\" Full screen only: the words above the first booking in the strip at the bottom. A single space hides the strip. \"title\": \"\" Header text. A single space hides it. \"bookings\": \"\" Pipe-separated \"Day Time Title\" entries, e.g. Mon 10:00 Discovery call|Tue 2pm Onboarding. \"unit\": \"\" Word after the count in the header badge. A single space hides the badge. \"cues\": \"\" Comma-separated times in seconds when each booking lands. Blank entries use the default spacing. \"exit\": \"\" How the card leaves. Default none: it holds until the cut. \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-biz-calendar.html"
- },
- {
-  "name": "calendar-pages",
-  "group": "Screens and apps",
-  "shows": "A wall calendar whose pages turn: years, months or days",
-  "when": "time passing, a date, years from now or ago",
-  "like": "",
-  "page": "library/calendar-pages/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. THE GRAPHIC: a wall calendar on rings; its pages turn one after another (years, months or single days) and the last one stays, with an underline if wanted. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"pages\": [\"2027\", \"2028\", \"2029\"], each page by its date: \"2027\" a whole year, \"2027-03\" one month, \"2027-03-14\" one day \"circle\": \"2029-03-14\", optional: this day gets a circle, on a year or a month page \"lang\": \"en\", \"week\": \"monday\", optional: the language of the month and day names; the week may start on \"sunday\" \"at\": { \"appear\": 0, \"turns\": [0.2, 0.5], \"mark\": 1.2 } } (seconds: one moment for each turn, so one fewer than the pages; \"mark\" optional) or \"at\": { \"appear\": 0, \"from\": 0.2, \"to\": 1.6, \"mark\": 2 } for turns spread evenly. Dates that go back in time turn the other way: the earlier page comes down over the later one. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"soft\": \"#...\", \"line\": \"#...\", \"metal\": \"#...\", \"accent\": \"#...\", \"series\": \"#...\" }.",
-  "example": "watch/calendar-pages.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "turns": [
-     0.3,
-     0.7,
-     1.1,
-     1.5,
-     1.9
-    ],
-    "mark": 2.5
-   }
-  }
- },
- {
-  "name": "eyes-closing",
-  "group": "How things work",
-  "shows": "Eyelids close over a view, then open on another one",
-  "when": "closing your eyes, imagining, a dream or a memory",
-  "like": "",
-  "page": "library/eyes-closing/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. THE GRAPHIC: seen from behind your own eyes: the eyelids come down over a view, step by step, until only the lashes are left; then, if wanted, they open again on another view. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"before\": { \"view\": \"day\", \"title\": \"Today\" }, what is seen first. \"view\": \"day\", \"sunset\", \"night\" or \"plain\"; \"title\" optional \"after\": { \"view\": \"night\", \"title\": \"In ten years\" }, optional: what is seen when the eyes open again \"at\": { \"appear\": 0, \"close\": [0.4, 0.9, 1.3], \"open\": 2.4, \"title\": 2.9 } } (seconds: one moment for each step down, the last one shuts them; \"open\" only with \"after\"; \"title\" optional: when the title of \"after\" lands) In place of \"view\", \"picture\": a data: or file: address of a picture that fills the view. In \"colors\": \"second\" is the eyelids, \"accent\" the hills, \"series\" the stars, the sun, the low sun and the moon, \"sky\" the sky, \"cloud\" the clouds. A night and the eyelids stay dark, the sun, the moon and the stars stay light, and the title turns black or white to be readable, whatever colors are given. Followed by clock-racing with \"look\": \"dark\", the eyes open on a clock running ahead. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"second\": \"#...\", \"accent\": \"#...\", \"series\": \"#...\", \"sky\": \"#...\", \"cloud\": \"#...\" }.",
-  "example": "watch/eyes-closing.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "close": [
-     0.4,
-     0.9,
-     1.3
-    ],
-    "open": 2.4,
-    "title": 2.9
-   }
-  }
- },
- {
-  "name": "clock-racing",
-  "group": "Numbers",
-  "shows": "A clock's hands race while the number under it runs on",
-  "when": "time flying, choosing how far ahead or back, hours passing",
-  "like": "",
-  "page": "library/clock-racing/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: a clock whose hands race while the number under it runs ahead (or back) and stops; choices may stand below, and one lights up. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"light\" (when left out) or \"dark\", \"stops\": [2026, 2031, 2036], numbers: the number under the clock runs from one to the next. Or times of day, \"9:00\", \"17:30\": the hands go exactly there \"before\": \"\", \"after\": \"\", optional: words round a number, as in \"after\": \" years\" \"choices\": [\"1 year\", \"5 years\", \"10 years\"], \"pick\": 2, optional: up to three, and which one lights up (0 is the first) \"at\": { \"appear\": 0, \"run\": [0.4, 1.6], \"run2\": [2.6, 3.2], \"choices\": [1.8, 2.0, 2.2], \"pick\": 3.2 } } (seconds: a start and an end for each run: \"run\", then \"run2\", \"run3\"; one moment for each choice) Going back in time, the hands turn backwards. After eyes-closing, \"look\": \"dark\" carries on from the closed eyes. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"line\": \"#...\", \"second\": \"#...\", \"accent\": \"#...\" }.",
-  "example": "watch/clock-racing.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "run": [
-     0.4,
-     1.5
-    ],
-    "choices": [
-     1.8,
-     2,
-     2.2
-    ],
-    "run2": [
-     2.6,
-     3.2
-    ],
-    "pick": 3.1
-   }
-  }
- },
- {
-  "name": "biz-inbox",
-  "group": "Screens and apps",
-  "shows": "An inbox with new messages",
-  "when": "messages arriving, replies",
-  "like": "",
-  "page": "library/biz-inbox/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"counts\": \"\" What the badge number says after each new email, comma-separated. Blank: it counts them. \"earlier\": \"\" Full screen only: up to 2 emails already read, oldest first, pipe-separated Sender: Subject; time. A single space leaves them out. \"times\": \"\" Full screen only: the time of each new email, comma-separated, in the order of emails. \"search\": \"\" Full screen only: the words in the search bar. A single space hides it. \"tabs\": \"\" Full screen only: the tabs under the search bar, comma-separated. A single space hides them. \"emails\": \"\" Pipe-separated \"Sender: Subject\" entries, oldest first (the newest lands on top). \"title\": \"\" Header text. A single space hides it. \"badge\": \"\" Word after the count in the header badge (3 new). A single space hides the badge. \"cues\": \"\" Comma-separated arrival times in seconds. Blank entries use the default spacing. \"highlight\": \"\" Accent ring on the last email to arrive. \"exit\": \"\" How the card leaves. Default none: it holds until the cut. \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-biz-inbox.html"
- },
- {
-  "name": "biz-notification",
-  "group": "Screens and apps",
-  "shows": "Phone notifications under the time",
-  "when": "a booking or payment arriving",
-  "like": "",
-  "page": "library/biz-notification/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"date\": \"\" Full screen only: the date above the clock. A single space hides it. \"earlier\": \"\" Full screen only: up to 3 older banners, oldest first, pipe-separated App; time; message; icon. A single space leaves them out. \"app\": \"\" Generic app name on every banner. A single space hides it. \"messages\": \"\" Pipe-separated messages, oldest first. Text after the first \": \" shows in the accent. \"icon\": \"\" Generic glyph in the app icon. \"clock\": \"\" Lock-screen time above the banners. A single space hides it. \"when\": \"\" Small time on each banner. A single space hides it. \"cues\": \"\" Comma-separated times in seconds when each banner lands. Blank entries use the default spacing. \"exit\": \"\" How the banners leave. Default none: they hold until the cut. \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-biz-notification.html"
- },
- {
-  "name": "biz-invoice",
-  "group": "Screens and apps",
-  "shows": "One invoice stamped paid",
-  "when": "getting paid",
-  "like": "",
-  "page": "library/biz-invoice/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"lines\": \"\" Full screen only: up to 3 lines of the invoice, pipe-separated Name; note; amount. They must add up to the amount. A single space leaves them out. \"subtotal\": \"\" Full screen only: the word before the sum of the lines. A single space hides it. \"date\": \"\" Full screen only: the date at the top right. A single space hides it. \"paid_line\": \"\" Full screen only: the line at the bottom, left; right. A single space hides it. \"client\": \"\" Who the invoice is for. A single space hides it. \"amount\": \"\" Amount with its currency, e.g. $2,400. The number counts up. \"label\": \"\" Small line at the top, e.g. the invoice number. A single space hides it. \"amount_label\": \"\" Small word above the amount. A single space hides it. \"status\": \"\" Stamp text (Paid, Sent, Signed...). A single space hides the stamp. \"cue\": \"\" When the stamp lands, seconds from the start. 0 = just after the count. \"exit\": \"\" How the card leaves. Default none: it holds until the cut. \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-biz-invoice.html"
- },
- {
-  "name": "data-table",
-  "group": "Screens and apps",
-  "shows": "Notes pour into a table and get tagged",
-  "when": "a database, keeping knowledge in order",
-  "like": "",
-  "page": "library/data-table/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" \"title_at\": 0.8 \"repo\": \"\" \"repo_at\": 1.6 \"items\": \"\" \"item_at\": \"3,4,5,6,7\" \"stored\": 0 \"more\": \"\" \"cols\": \"\" \"unit\": \"\" \"foot\": \"\" \"foot_done\": \"\" \"burst_at\": 9 \"total\": \"\" \"sit_at\": 11 \"badge\": \"\" \"badge_at\": 13 \"db_at\": 14.5 \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-data-table.html",
-  "pace": {
-   "title_at": 0.8,
-   "repo_at": 1.6,
-   "item_at": "3,4,5,6,7",
-   "burst_at": 9,
-   "sit_at": 11,
-   "badge_at": 13,
-   "db_at": 14.5
-  }
- },
- {
-  "name": "list-feed",
-  "group": "Lists and choices",
-  "shows": "Rows land one under another and the list scrolls",
-  "when": "one thing after another happening",
-  "like": "",
-  "page": "library/list-feed/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. THE GRAPHIC: a card appears and rows land in it one under the other; past five rows the list slides up and keeps coming. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"rows\": [{ \"text\": \"main line\", \"sub\": \"small line\", \"color\": \"#dot\", \"mark\": \"check\" }], \"title\": \"only if wanted\", \"at\": { \"appear\": 0, \"rows\": [0.3, 0.8] } } (seconds: one moment for each row) or \"at\": { \"appear\": 0, \"from\": 0.3, \"to\": 2.5 } for a quick run that slows at the end. A row may be a plain string. \"mark\": \"check\", \"cross\", \"\" or a short word of your own. Colors, all optional: \"ground\" (behind the card), \"card\", \"ink\", \"soft\", \"line\". Without them: light card on light cream. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"soft\": \"#...\", \"line\": \"#...\", \"ok\": \"#...\", \"bad\": \"#...\" }.",
-  "example": "watch/list-feed.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "rows": [
-     0.3,
-     0.7,
-     1.1,
-     1.5,
-     1.9,
-     2.3,
-     2.7
-    ]
-   }
-  }
- },
- {
-  "name": "icon-tiles",
-  "group": "Lists and choices",
-  "shows": "One to twelve icon tiles; one can be lifted",
-  "when": "a set of services or features",
-  "like": "",
-  "page": "library/icon-tiles/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic: every color and word can be changed. THE GRAPHIC: tiles arrive one at a time, each icon drawing itself; one can be lifted when it is named. The grid sizes itself to the number of tiles (one to twelve). NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"title\": \"optional\", \"tiles\": [{ \"icon\": \"calendar\", \"label\": \"...\", \"color\": \"#optional\" }], \"at\": { \"appear\": 0, \"tiles\": [0.2, 0.6, ...], \"pick\": [{ \"tile\": 1, \"at\": 2.4 }] } } (\"pick\" optional) or \"at\": { \"appear\": 0, \"from\": 0.2, \"to\": 1.4 } for a quick run. Colors, all optional: \"ground\", \"card\", \"ink\", \"line\", \"accent\" (title). Without them: the dark set. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. ICONS (Lucide, ISC licence, lucide.dev): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\" }.",
-  "example": "watch/icon-tiles.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "from": 0.2,
-    "to": 1.4,
-    "pick": [
-     {
-      "tile": 1,
-      "at": 2.2
-     }
-    ]
-   }
-  }
- },
- {
-  "name": "card-hand",
-  "group": "Lists and choices",
-  "shows": "Cards dealt from a mark into a fan; one lifts",
-  "when": "a few offers or methods",
-  "like": "",
-  "page": "library/card-hand/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: a mark at the top deals cards one by one; each flies out face down, flips as it lands and takes its place in a fan; a card can then be lifted when it is named. NOTHING IS WRITTEN INTO THIS PAGE: no words or times. Whoever uses it gives them, as \"fill\": { \"look\": \"light\" (when left out) or \"dark\", \"mark\": { \"logo\": \"claude\", \"name\": \"optional\" }, (a logo's name, a picture of your own, or an \"icon\") \"cards\": [{ \"title\": \"...\", \"sub\": \"...\", \"icon\": \"mail\", \"picture\": \"optional\", \"color\": \"#optional\" }], (three to six) \"at\": { \"appear\": 0, \"cards\": [0.5, 0.9, ...], \"pick\": [{ \"card\": 1, \"at\": 3.2 }] } } or \"from\" and \"to\" Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"series\": \"#...\" }.",
-  "example": "watch/card-hand-light.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "from": 0.5,
-    "to": 2.1,
-    "pick": [
-     {
-      "card": 2,
-      "at": 3.3
-     }
-    ]
-   }
-  }
- },
- {
-  "name": "card-wall",
-  "group": "Lists and choices",
-  "shows": "A wall of many cards, then the few that matter",
-  "when": "lots of options, then where to start",
-  "like": "",
-  "page": "library/card-wall/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: many small cards rain into a wall while a number counts up; then the wall fades back and a few cards fly forward, large enough to read. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"light\" (when left out) or \"dark\", \"counted\": \"words after the number\", \"after\": \"the line over the few that stay\", \"cards\": [{ \"title\": \"...\", \"icon\": \"users\", \"picture\": \"optional, your own\", \"keep\": true }], (six to 36; up to four with \"keep\") \"at\": { \"appear\": 0, \"from\": 0.3, \"to\": 2.4, \"narrow\": 3.4 } } (\"narrow\" left out: the wall stays) Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. ICONS (Lucide, ISC): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"series\": \"#...\" }.",
-  "example": "watch/card-wall.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "from": 0.3,
-    "to": 2.4,
-    "narrow": 3.5
-   }
-  }
- },
- {
-  "name": "drop-these",
-  "group": "Lists and choices",
-  "shows": "Side by side costs crossed off one by one",
-  "when": "what to stop paying for or doing",
-  "like": "stack-up",
-  "page": "library/drop-these/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: things you have (tools, subscriptions, chores, anything) arrive as cards while a total climbs; then they are crossed off one by one and the total counts down. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"dark\" or \"light\", \"totalLabel\": \"...\", \"before\": \"$\", \"unit\": \" hours\", (\"before\"/\"unit\": round the numbers) \"cards\": [{ \"name\": \"...\", \"line\": \"...\", \"amount\": 29, \"icon\": \"calendar\", \"logo\": \"slack\", \"picture\": \"optional\" }], (two to eight; all but \"name\" optional) \"end\": \"strike\" | \"sweep\" | \"stamp\" | \"none\", \"stamp\": \"...\", \"left\": \"$0\", (\"left\": what the total reads at the end) \"at\": { \"appear\": 0, \"from\": 0.3, \"to\": 2.4, \"end\": 3.4 } } or \"cards\": [one moment for each] Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\", \"bad\": \"#...\", \"ok\": \"#...\" }.",
-  "example": "watch/drop-these-tools.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "from": 0.3,
-    "to": 2,
-    "end": 3
-   }
-  }
- },
- {
-  "name": "stack-up",
-  "group": "Lists and choices",
-  "shows": "Cards pile up, then swept away or crossed",
-  "when": "costs or tasks piling on",
-  "like": "drop-these",
-  "page": "library/stack-up/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: things (invoices, tools, subscriptions, chores, anything) drop onto a pile while a total climbs; then the pile is crossed out, stamped, swept away, or left. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"dark\" or \"light\", \"heading\": \"optional, on every card\", \"totalLabel\": \"...\", \"before\": \"$\", \"unit\": \" hours\", \"cards\": [{ \"name\": \"...\", \"line\": \"...\", \"amount\": 29, \"icon\": \"calendar\", \"logo\": \"slack\", \"picture\": \"optional\" }], (two to eight) \"end\": \"cross\" | \"stamp\" | \"sweep\" | \"none\", \"stamp\": \"...\", \"left\": \"$0\", (what the total turns to, optional) \"at\": { \"appear\": 0, \"cards\": [0.3, 0.9, ...], \"end\": 3.6 } } or \"from\" and \"to\" for a run that quickens Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"soft\": \"#...\", \"accent\": \"#...\", \"bad\": \"#...\", \"ok\": \"#...\" }.",
-  "example": "watch/stack-up-sweep.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "from": 0.3,
-    "to": 2.6,
-    "end": 3.8
-   },
-   "end": "sweep"
-  }
- },
- {
-  "name": "yes-no-list",
-  "group": "Lists and choices",
-  "shows": "A checklist of yes and no",
-  "when": "what you have and what is missing",
-  "like": "",
-  "page": "library/yes-no-list/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" the heading \"items\": \"\" 2 to 5 lines: words; small note; yes or no | ... \"count\": \"\" the big number, how many are a yes \"count_of\": \"\" the words after it \"highlight\": \"\" which line is lit at the end; 0 for none \"item_at\": \"0.35,1.1,1.85,2.6\" when each line arrives \"highlight_at\": \"3.3\" when the line is lit \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-yes-no-list.html",
-  "pace": {
-   "item_at": "0.35,1.1,1.85,2.6",
-   "highlight_at": "3.3"
-  }
- },
- {
-  "name": "list-to-board",
-  "group": "Lists and choices",
-  "shows": "To do, doing, done columns",
-  "when": "moving work along",
-  "like": "",
-  "page": "library/list-to-board/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" the heading \"tasks\": \"\" 4 to 8 short tasks in the order of the list: words: the column it lands in, 1, 2 or 3 | ...; three in a column at most \"columns\": \"\" the three columns; the last one is the finished one \"column_counts\": \"\" the number in each heading; empty: none \"count_start\": \"\" the big number over the list \"count_start_label\": \"\" the words after it \"count\": \"\" the big number at the end, how many are finished \"count_label\": \"\" the words after it \"progress\": \"\" how far each unfinished card is, 0 to 100, in the order of the list \"sort_at\": \"0.85,1.9\" when the rows start to move and when the last one has landed \"done_at\": \"2.2,3.2\" when the first and the last finished card are ticked off \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-list-to-board.html",
-  "pace": {
-   "sort_at": "0.85,1.9",
-   "done_at": "2.2,3.2"
-  }
- },
- {
-  "name": "check-up",
-  "group": "Lists and choices",
-  "shows": "A scanner marks problems red, then fixed green",
-  "when": "auditing, finding what is wrong",
-  "like": "",
-  "page": "library/check-up/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: three screens on display; a scanner stops at spot after spot and marks each red (a problem) or green (fine); then the red ones turn green one by one and the count at the top becomes the all-clear. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"light\" (when left out) or \"dark\", \"problem\": \"problem\", \"problems\": \"problems\", \"clear\": \"All clear\", \"time\": \"optional, on the phone's top bar\", \"screens\": [{ \"kind\": \"browser\", \"phone\" or \"card\", \"address\": \"for a browser\", \"title\": \"...\", \"icon\": \"globe\", \"rows\": [\"...\"], \"button\": \"...\", \"picture\": \"optional\" }], (three: side, phone, side) \"spots\": [{ \"screen\": 0, \"row\": 1, \"label\": \"what is wrong\", \"fixed\": \"what it became\", \"ok\": false }], (\"ok\": true marks it fine at once; on a picture give \"y\": 0 to 1 in place of \"row\") \"at\": { \"appear\": 0, \"scan\": [0.8, 3.2], \"fix\": [3.8, 5.2] } } (\"fix\" optional) Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. Green and red always mean yes and no. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\" }.",
-  "example": "watch/check-up-light.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "scan": [
-     0.8,
-     3.8
-    ],
-    "fix": [
-     4.5,
-     5.7
-    ]
-   }
-  }
- },
- {
-  "name": "find-then-do",
-  "group": "Lists and choices",
-  "shows": "A magnifier finds the right cards, then an action runs on them",
-  "when": "find, then act",
-  "like": "",
-  "page": "library/find-then-do/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Dark. THE GRAPHIC: two buttons. A magnifying glass searches a field of dim cards and the right ones stay lit; then the second button presses, an instruction types itself, and the lit cards fly one by one into the target, ending on a check. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"find\": \"Find\", \"do\": \"Do\", \"cards\": [{ \"title\": \"...\", \"sub\": \"...\", \"icon\": \"mail\", \"pick\": true }], (four to twelve; \"pick\": the ones found) \"findIcon\": \"optional\", \"doIcon\": \"optional\", (icons of the two buttons) \"command\": \"what to do with them\", \"target\": \"gmail\" or a picture of your own, (optional: without it, a plain ring) \"at\": { \"appear\": 0, \"search\": [0.4, 2.6], \"switch\": 2.9, \"type\": [3.1, 4.1], \"run\": [4.3, 5.6] } } (seconds) Colors, optional: \"ground\", \"accent\". Given as window.FILL before the script, or as ?fill=<that JSON>. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"ink\": \"#...\", \"card\": \"#...\", \"line\": \"#...\", \"soft\": \"#...\", \"accent\": \"#...\", \"ok\": \"#...\" }.",
-  "example": "watch/find-then-do.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "search": [
-     0.5,
-     2.8
-    ],
-    "switch": 3.1,
-    "type": [
-     3.3,
-     4.2
-    ],
-    "run": [
-     4.4,
-     5.9
-    ]
-   }
-  }
- },
- {
-  "name": "offer-card",
-  "group": "Lists and choices",
-  "shows": "An offer with what is inside and a price",
-  "when": "presenting an offer",
-  "like": "",
-  "page": "library/offer-card/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" the name of the offer \"tag\": \"\" the small tag next to it; empty: none \"items\": \"\" 2 to 4 things that are included: words: icon | ...; an icon is one of video, page, chat, play, mail, calendar, card, form, chart, call, star, clock, folder, web, check, or their own picture (assets/file.png) \"old_price\": \"\" the price that is struck through; empty: none \"price\": \"\" the price \"save\": \"\" the green tag; empty: none \"item_at\": \"0.5,0.85,1.2,1.55\" when each line arrives \"old_at\": \"0.1\" when the old price arrives, big \"strike_at\": \"2.05\" when it is struck through \"price_at\": \"2.55\" when the new price lands and the old one shrinks away \"save_at\": \"3.05\" when the green tag lands \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-offer-card.html",
-  "pace": {
-   "item_at": "0.5,0.85,1.2,1.55",
-   "old_at": "0.1",
-   "strike_at": "2.05",
-   "price_at": "2.55",
-   "save_at": "3.05"
-  }
- },
- {
-  "name": "steps",
-  "group": "How things work",
-  "shows": "Three steps with arrows",
-  "when": "how you work with someone",
-  "like": "flow-diagram",
-  "page": "library/steps/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" \"labels\": \"\" \"pictures\": \"\" \"step_at\": \"0.4,1.4,2.4\" \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-steps.html",
-  "pace": {
-   "step_at": "0.4,1.4,2.4"
-  }
- },
- {
-  "name": "flow-diagram",
-  "group": "How things work",
-  "shows": "Boxes top to bottom, one circled, a dot travels",
-  "when": "a process with a checkpoint",
-  "like": "steps",
-  "page": "library/flow-diagram/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic, so every color and word can be changed. THE GRAPHIC: boxes arrive top to bottom, each joined to the one before by an arrow; a marker draws round the box being named; a dot can travel down through the steps; an arrow can lead back from the last to the first. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"frame\": \"name round it all (optional)\", \"back\": \"words on the way back (optional)\", \"steps\": [{ \"title\": \"...\", \"sub\": \"...\" }], (two to four) \"at\": { \"appear\": 0, \"steps\": [0, 0.5, 1.0], \"marks\": [{ \"step\": 1, \"at\": 1.6 }], \"go\": 2.6, \"back\": 3.6 } } \"marks\", \"go\" and \"back\" may be left out. Colors, all optional: \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\". Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. Opened plainly with a fill it plays in a loop; with ?t=<seconds> it shows that moment. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"card\": \"#...\", \"ink\": \"#...\", \"soft\": \"#...\", \"line\": \"#...\", \"accent\": \"#...\" }.",
-  "example": "watch/flow-diagram.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "steps": [
-     0.1,
-     0.6,
-     1.1
-    ],
-    "marks": [
-     {
-      "step": 1,
-      "at": 1.6
-     }
-    ],
-    "go": 2.4,
-    "back": 3.4
-   }
-  }
- },
- {
-  "name": "balance-scale",
-  "group": "How things work",
-  "shows": "A cinematic brass scale weighing two sides",
-  "when": "is it worth it, comparing",
-  "like": "",
-  "page": "library/balance-scale/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic, drawn on a canvas. Dark. THE GRAPHIC: a brass balance under a spotlight. Things drop into its two pans; the beam swings and settles by their weights; the light goes to the heavier side and a verdict appears. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"left\": { \"label\": \"...\", \"color\": \"#...\", \"items\": [{ \"title\": \"...\", \"sub\": \"...\", \"icon\": \"mail\", \"weight\": 1 }] }, \"right\": { same }, (up to four things a side) \"verdict\": \"optional\", \"at\": { \"appear\": 0, \"left\": [0.8, 1.6], \"right\": [2.6], \"verdict\": 3.8 } } (seconds: one moment for each thing) \"weight\" decides the tilt and is never shown. \"logo\": a picture in place of the icon. \"screen\": \"full\" for the whole tall frame. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the empty scale. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"ink\": \"#...\", \"soft\": \"#...\", \"card\": \"#...\", \"accent\": \"#...\", \"second\": \"#...\", \"metal\": \"#...\" }.",
-  "example": "watch/balance-scale.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "left": [
-     0.7,
-     1.4
-    ],
-    "right": [
-     2.3,
-     3,
-     3.8
-    ],
-    "verdict": 5
-   }
-  }
- },
- {
-  "name": "share-card",
-  "group": "How things work",
-  "shows": "A result card that changes color",
-  "when": "a summary to share",
-  "like": "",
-  "page": "library/share-card/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic: every color and word can be changed. THE GRAPHIC: a result card builds piece by piece, its numbers counting up; then color dots are tapped and each new color sweeps over the card from the dot. NOTHING IS WRITTEN INTO THIS PAGE: no words, numbers or times. Whoever uses it gives them, as \"fill\": { \"kicker\": \"...\", \"title\": \"...\", \"labelHead\": \"...\", \"label\": \"...\", \"tags\": \"...\", \"lists\": [{ \"head\": \"...\", \"items\": [\"...\"] }], (up to two, three items each) \"stats\": [{ \"value\": \"1,200\", \"name\": \"...\" }], (up to four; the number in a value counts up) \"footer\": \"...\", \"buttons\": [\"...\"], \"themes\": [\"#color\", ...], \"at\": { \"appear\": 0, \"build\": 1.4, \"picks\": [{ \"theme\": 1, \"at\": 2.4 }] } } (\"build\": when the card is complete) Every part may be left out. Colors, optional: \"ground\". Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the plain background. COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\" }.",
-  "example": "watch/share-card.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "build": 1.5,
-    "picks": [
-     {
-      "theme": 1,
-      "at": 2.2
-     },
-     {
-      "theme": 2,
-      "at": 3.1
-     },
-     {
-      "theme": 3,
-      "at": 4
-     }
-    ]
-   }
-  }
- },
- {
-  "name": "bar-race",
-  "group": "Numbers",
-  "shows": "Bars run out from each source and count up",
-  "when": "where things come from",
-  "like": "",
-  "page": "library/bar-race/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. Our own graphic. Light or dark. THE GRAPHIC: a row for each source with its mark; bars run out one after another while their numbers count up; at the end the biggest one is picked out. NOTHING IS WRITTEN INTO THIS PAGE: no names, numbers or times. Whoever uses it gives them, as \"fill\": { \"look\": \"dark\" or \"light\", \"title\": \"optional\", \"rows\": [{ \"logo\": \"reddit\", \"value\": 16 }, { \"icon\": \"mail\", \"label\": \"Email\", \"value\": \"1,240\", \"color\": \"#...\" }], (two to ten) \"winner\": true, \"at\": { \"appear\": 0, \"from\": 0.4, \"to\": 2.0 } } or \"rows\": [one moment for each row] (seconds) \"ground\": another background. Given as window.FILL before the script, or as ?fill=<that JSON>. With no fill: the background. LOGOS inside: claude, facebook, github, gmail, google-drive, google, instagram, notion, reddit, slack, tiktok, wikipedia, x, youtube. ICONS (Lucide, ISC licence): calendar, bell, message-square, star, mail, phone, users, user, globe, search, shopping-cart, credit-card, dollar-sign, file-text, folder, image, video, mic, camera, play, send, inbox, clock, circle-check, settings, zap, sparkles, bot, brain, target, trending-up, chart-column, chart-pie, megaphone, share-2, link, map-pin, house, briefcase, gift, heart, thumbs-up, shield, lock, key, code, terminal, database, cloud, upload, download, pencil, clipboard-list, list-checks, calendar-check, book-open, graduation-cap, rocket, lightbulb, headphones, receipt, handshake, repeat, dumbbell, apple, carrot, salad, beef, egg, fish, milk, droplet, glass-water, moon, bed, footprints, bike, heart-pulse, activity, flame, scale, timer, utensils, chef-hat, sandwich, coffee, wine, ban, sun, trees, mountain, waves, person-standing, smile, notebook-pen, ruler, shopping-basket, croissant, candy-off, cup-soda, alarm-clock, stethoscope, banana, cherry, leaf, wheat, cookie, pizza, music, snowflake, thermometer, pill COLORS: every color of this graphic's own can be changed: \"colors\": { \"ground\": \"#...\", \"ink\": \"#...\" }.",
-  "example": "watch/bar-race-light.html",
-  "pace": {
-   "at": {
-    "appear": 0,
-    "from": 0.4,
-    "to": 1.9
-   }
-  }
- },
- {
-  "name": "big-number",
-  "group": "Numbers",
-  "shows": "One big number counting up over bars",
-  "when": "one headline figure",
-  "like": "",
-  "page": "library/big-number/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"number\": \"\" the number, with its sign: 12,480 or 38% or $9,000 \"label\": \"\" 2 to 4 words under it \"bars\": \"\" how tall each bar is, 0 to 100; the last one is in color \"ends\": \"\" under the first and the last bar \"figures\": \"\" full screen: one or two smaller figures: number: words | ... \"number_at\": \"0.2,1.9\" when it starts and stops counting \"label_at\": \"0.5\" when its words arrive \"figures_at\": \"2.3,3\" when the smaller ones arrive \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-big-number.html",
-  "pace": {
-   "number_at": "0.2,1.9",
-   "label_at": "0.5",
-   "figures_at": "2.3,3"
-  }
- },
- {
-  "name": "growth-line",
-  "group": "Numbers",
-  "shows": "A line growing month by month",
-  "when": "growth over time",
-  "like": "rising-line",
-  "page": "library/growth-line/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"label\": \"\" what the number is \"value\": \"\" the big number, where the line ends \"change\": \"\" the tag \"from\": \"\" full screen: the line under the number \"from_split\": \"\" split screen: the same, shorter \"values\": \"\" the real numbers the line goes through, with ; between them \"months\": \"\" one word under each \"point_labels\": \"\" a number over a point, one place for each value; empty: none \"compare\": \"\" the dotted line, as many numbers; blank for none \"compare_label\": \"\" its name \"scale\": \"\" full screen: the numbers at the side, evenly spaced from 0 \"scale_split\": \"\" split screen: the same \"line_at\": \"0.4,2.8\" when the line starts and ends \"change_at\": \"3.1\" when the tag lands \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-growth-line.html",
-  "pace": {
-   "line_at": "0.4,2.8",
-   "change_at": "3.1"
-  }
- },
- {
-  "name": "rising-line",
-  "group": "Numbers",
-  "shows": "A rising line with what caused each jump",
-  "when": "growth and why",
-  "like": "growth-line",
-  "page": "library/rising-line/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" what is growing or falling \"change\": \"\" the tag at the end \"points\": \"\" how high each point of the line is, 0 to 100; let it fall when the speaker says it fell \"marks\": \"\" which point: what happened there | ...; at most 3 \"months\": \"\" the words under the line \"before\": \"\" word: number \"now\": \"\" word: number \"line_at\": \"0.3,2.5\" when the line starts and ends \"change_at\": \"2.6\" when the tag lands \"figures_at\": \"2.9,3.3\" when before and now arrive \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-rising-line.html",
-  "pace": {
-   "line_at": "0.3,2.5",
-   "change_at": "2.6",
-   "figures_at": "2.9,3.3"
-  }
- },
- {
-  "name": "magnifier",
-  "group": "Numbers",
-  "shows": "A lens enlarges one number on a dashboard",
-  "when": "one figure that matters",
-  "like": "",
-  "page": "library/magnifier/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" the bar on top \"stats\": \"\" 2 or 3 figures: word: number | ...; the first one is the one the lens lifts out \"label\": \"\" under the lens \"arrow\": \"\" up, down or none: the small arrow in the lens \"chart_title\": \"\" full screen: over the bars \"bars\": \"\" how tall each bar is, 0 to 100 \"rows\": \"\" full screen: up to three lines with a bar: word: how long, 0 to 100 | ... \"image\": \"\" assets/file.png: their own screenshot instead of the drawn page \"spot\": \"\" with a screenshot: where the figure is, percent from the left and from the top \"stat_at\": \"0.25,0.55,0.85\" when each figure arrives \"chart_at\": \"1,1.8\" when the bars start and end \"circle_at\": \"2.2\" when the circle is drawn \"lens_at\": \"2.7\" when the lens lifts it out \"label_at\": \"3.3\" when the label lands \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-magnifier.html",
-  "pace": {
-   "stat_at": "0.25,0.55,0.85",
-   "chart_at": "1,1.8",
-   "circle_at": "2.2",
-   "lens_at": "2.7",
-   "label_at": "3.3"
-  }
- },
- {
-  "name": "ring-split",
-  "group": "Numbers",
-  "shows": "A ring split into shares of a total",
-  "when": "where time or money goes",
-  "like": "",
-  "page": "library/ring-split/index.html",
-  "settings": "LIBRARY PAGE, one file, nothing else needed. An earlier graphic the user picked to keep. NOTHING IS WRITTEN INTO THIS PAGE: its words and numbers are given from outside, as \"fill\" (window.FILL before the script, or ?fill=<JSON>): \"title\": \"\" the heading \"parts\": \"\" 2 to 6 parts: name: number | ...; they must add up to the total \"total\": \"\" the number in the middle \"unit\": \"\" the word under it \"highlight\": \"\" which part steps forward; 0 for none \"part_at\": \"0.35,0.95,1.55,2.15\" when each part arrives \"highlight_at\": \"3\" when it steps forward \"seconds\": how long it stays on screen (it leaves at the end of that). COLORS, optional: \"colors\": { \"ground\", \"card\", \"ink\", \"soft\", \"line\", \"accent\", \"series\": [...] }. Green and red stay: yes and no. With no fill it shows the ground alone.",
-  "example": "watch/stash-ring-split.html",
-  "pace": {
-   "part_at": "0.35,0.95,1.55,2.15",
-   "highlight_at": "3"
-  }
- }
 ]
