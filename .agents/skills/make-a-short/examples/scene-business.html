@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><div id="s"></div><script>
+// A drawn graphic on its own page: one function, window.build(scene, height, beats), then window.__hf.seek(t).
+// The renderer fills in Parts and the brand colors; t and beats are seconds from the start of the phrase.
+// In the plan, a segment names its page:
+//   { "from": 3.29, "to": 9.72, "layout": "split", "parts": ["head", "button"], "scene": "business", "film": "business.html", "beats": [...] }
+// Its drawing is kept with its page, so changing this file redraws only this graphic.
+// "how do I start an AI business if I don't know how to write even a single line of code?"
+window.build = async (scene, height, T) => {
+  await Parts.icons(["play", "sparkles", "code"]);
+  const C = Parts.C, M = Parts.move, s = document.getElementById("s"); document.body.style.background = C.ground;
+  s.style.cssText = "position:relative;height:" + height + "px;box-sizing:border-box;padding:56px 60px 0;overflow:hidden";
+  // beats: 0 how 1 do 2 I 3 start 4 an 5 AI 6 business | 7 if 8 I 9 don't 10 know 11 how 12 to 13 write 14 even 15 a 16 single 17 line 18 of 19 code?
+  const wrap = document.createElement("div"); wrap.style.cssText = "width:720px;transform:scale(1.3333);transform-origin:0 0"; s.appendChild(wrap);
+  const top = document.createElement("div"); wrap.appendChild(top);
+  const go = document.createElement("div"); top.appendChild(go); Parts.button({ icon: "play", label: "Start", color: C.orange, into: go }); const btn = go.firstChild;
+  const biz = document.createElement("div"); biz.className = "p p-card"; biz.style.marginTop = "24px"; top.appendChild(biz);
+  Parts.head({ icon: "sparkles", title: "AI business", badge: "Start", color: C.teal, into: biz });
+  const ed = document.createElement("div"); ed.className = "p p-card"; ed.style.marginTop = "30px"; wrap.appendChild(ed);
+  Parts.head({ icon: "code", title: "Code", badge: "Don't know", color: C.blue, into: ed });
+  const tag = ed.querySelector(".p-badge"); tag.style.background = C.red;
+  const body = document.createElement("div"); body.className = "p"; body.style.padding = "14px 0"; ed.appendChild(body);
+  const mono = "font:600 38px/1 ui-monospace,Menlo,monospace;";
+  const rows = [1, 2, 3].map((n) => { const r = document.createElement("div"); r.className = "p"; r.style.cssText = "display:flex;align-items:center;height:100px;margin:0 22px;padding-right:20px;border-radius:14px;border:3px solid transparent;" + mono;
+    r.innerHTML = "<span style='width:74px;text-align:right;padding-right:26px;color:" + C.soft + "'>" + n + "</span><span style='color:" + C.ink + "'></span>"; body.appendChild(r); return r; });
+  const typed = rows[0].children[1], cur = Parts.move.cursor({ width: 4, height: 46, color: C.ink, into: rows[0] }); cur.style.marginLeft = "3px";
+  const q = document.createElement("span"); q.textContent = "?"; q.style.cssText = "margin-left:auto;font-weight:800;color:" + C.red; rows[0].appendChild(q);
+  const code = "print(", w0 = T[13] + 0.1;
+  window.__hf = { seek(t) {
+    btn.style.transform = "scale(" + M.press(t, T[3], 0.35, 0.07) + ")"; btn.style.background = M.cl((t - T[3]) / 0.35) > 0.35 ? C.green : C.orange;   // pressed on "start", then green
+    const c = M.ramp(t, T[5] - 0.05, 0.4); biz.style.opacity = c; biz.style.transform = "translateY(" + (1 - c) * -40 + "px) scale(" + (0.94 + 0.06 * c) + ")";   // the business grows out of it
+    const e = M.ramp(t, T[9] - 0.05, 0.45); ed.style.opacity = e; ed.style.transform = "translateY(" + (1 - e) * 120 + "px)"; top.style.transform = "translateY(" + (1 - e) * 230 + "px)";   // the code window rises
+    const k = M.ramp(t, T[10] - 0.03, 0.25); tag.style.opacity = k; tag.style.transform = "scale(" + (1.5 - 0.5 * k) + ")";   // "know": the red tag
+    typed.textContent = t < T[19] - 0.02 ? M.typed(code, t, w0, 0.11) : "";                    // it tries to write; on "code?" the letters are wiped
+    cur.style.opacity = (t >= T[12] && M.blink(t, 0, 0.8)) || (t > w0 && t < w0 + 0.9) ? 1 : 0;
+    const one = M.ramp(t, T[16] - 0.03, 0.25), dim = M.ramp(t, T[17] - 0.03, 0.25), no = M.ramp(t, T[19] - 0.03, 0.22);   // "single", "line", "code?"
+    rows[0].style.borderColor = no > 0.5 ? C.red : one > 0.5 ? C.orange : "transparent"; rows[0].style.background = no > 0.5 ? C.red + "1F" : "";
+    rows[0].firstChild.style.color = one > 0.5 ? (no > 0.5 ? C.red : C.orange) : C.soft; rows[1].style.opacity = rows[2].style.opacity = 1 - 0.6 * dim;
+    q.style.opacity = no; q.style.transform = "scale(" + (1.8 - 0.8 * no) + ")";
+  } };
+};
+</script>

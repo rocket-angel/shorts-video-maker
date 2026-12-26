@@ -3,7 +3,7 @@
 //   node render.mjs <plan.json> <out.mp4>     half size; refuses unless the stills were made for this exact plan
 //   node render.mjs <plan.json> <out.mp4> --full     1080 x 1920, only when the user asks; refuses unless a preview was made of this exact plan
 // Run scripts/setup.mjs once first: it says where the browser is.
-// plan: { video, words, speaker_crop "w:h:x:y", film (scene page, for parts and new), segments: [{ from, to, layout "split" | "full",
+// plan: { video, words, speaker_crop "w:h:x:y", film (scene page, for parts and new; a segment may name its own "film"), segments: [{ from, to, layout "split" | "full",
 //   beats, and: library + fill, or parts [..] and/or new "what" + scene }] }
 // The storyboard check runs first. Preview size only: 540 x 960.
 import "./scripts/ff.mjs"; import { fileURLToPath } from "node:url"; import { check, FIRST, STRIP } from "./storyboard.mjs"; import { energy, voicedFrames } from "./scripts/align.mjs"; import { stillness, MAX_STILL } from "./still.mjs"; import { kitFor, colorsFor, unreadable, choose } from "./brand.mjs"; import { createRequire } from "node:module"; import fs from "node:fs"; import path from "node:path"; import { spawn, spawnSync } from "node:child_process"; import os from "node:os"; import crypto from "node:crypto";
@@ -24,8 +24,8 @@ const kit = kitFor(dir), FULL = flag === "--full";
 const Z = FULL ? Math.min(1, Number(process.env.SHORTS_TEST_SCALE) || 1) : 0.5, W = 1080 * Z, H = 1920 * Z, CRF = FULL ? "18" : "20";
 const wordsFile = path.resolve(dir, plan.words || "cut_words.json"), faults = check(plan, JSON.parse(fs.readFileSync(wordsFile, "utf8")));
 if (faults.length) stop(faults.join("\n") + `\n${faults.length} fault(s). Nothing was drawn.`);
-const film = plan.film ? path.resolve(dir, plan.film) : null, page_of = (name) => path.join(here, "library", name, "index.html");
-const inputs = [path.resolve(planFile), wordsFile, film, ...["parts.js", "render.mjs", "storyboard.mjs", "still.mjs", "brand.mjs", "scripts/align.mjs"].map((f) => path.join(here, f)), ...plan.segments.filter((s) => s.library).map((s) => page_of(s.library))].filter(Boolean);
+const film = plan.film ? path.resolve(dir, plan.film) : null, filmOf = (s) => (s.film ? path.resolve(dir, s.film) : film), page_of = (name) => path.join(here, "library", name, "index.html");
+const inputs = [path.resolve(planFile), wordsFile, film, ...plan.segments.filter((s) => s.film).map((s) => path.resolve(dir, s.film)), ...["parts.js", "render.mjs", "storyboard.mjs", "still.mjs", "brand.mjs", "scripts/align.mjs"].map((f) => path.join(here, f)), ...plan.segments.filter((s) => s.library).map((s) => page_of(s.library))].filter(Boolean);
 const stamp = crypto.createHash("sha1").update(Buffer.concat([...inputs.map((f) => fs.readFileSync(f)), Buffer.from(JSON.stringify(kit))])).digest("hex"), stills = path.join(dir, "stills"), made = path.join(stills, "made.json"), STILLS = what === "--stills";
 if (!STILLS && !(fs.existsSync(made) && JSON.parse(fs.readFileSync(made)).stamp === stamp)) stop("No stills for this exact plan. Run with --stills, show them, then render.");
 const previewed = path.join(stills, "preview.json");
@@ -36,7 +36,8 @@ if (FULL && !(fs.existsSync(previewed) && JSON.parse(fs.readFileSync(previewed))
 const spoken = voicedFrames(energy(path.resolve(dir, plan.video))).v.indexOf(true) * 0.01 - plan.segments[0].from;
 if (spoken < 0 || spoken > FIRST) stop(spoken < 0 ? "the sound of this video could not be read as speech" : `the Short opens on ${spoken.toFixed(2)} s without a word: it has to start on the first word. Run scripts/cut.mjs; if the cut still opens quiet, drop the word the transcript heard there (cut.json "drops")`);
 // neighboring phrases that continue one scene are one scene
-const scenes = []; for (const s of plan.segments) { const last = scenes.at(-1); if (s.scene && last && last.scene === s.scene && last.layout === s.layout) { last.to = s.to; last.beats.push(...s.beats); (s.parts || []).forEach((p) => last.parts.add(p)); } else scenes.push({ ...s, beats: [...(s.beats || [])], parts: new Set(s.parts || []) }); }
+const scenes = []; for (const s of plan.segments) { const last = scenes.at(-1); if (s.scene && last && last.scene === s.scene && last.layout === s.layout && last.film === s.film) { last.to = s.to; last.beats.push(...s.beats); (s.parts || []).forEach((p) => last.parts.add(p)); } else scenes.push({ ...s, beats: [...(s.beats || [])], parts: new Set(s.parts || []) }); }
+for (const [n, sc] of scenes.entries()) if (!sc.library && sc.layout !== "speaker" && !(filmOf(sc) && fs.existsSync(filmOf(sc)))) stop(`graphic ${n + 1} (${sc.scene}): its page is not there. A drawn graphic needs "film" on its segment (its own page) or in the plan (one page for all of them)`);
 const puppeteer = createRequire(setup.modules + "/x.js")("puppeteer-core"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "short-")), FPS = 30, video = path.resolve(dir, plan.video), start = scenes[0].from;
 const ff = (a) => { const r = spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-y", ...a], { stdio: ["ignore", "inherit", "inherit"] }); if (r.status) throw new Error("ffmpeg failed: " + a.join(" ")); };
 // the reading of a scene at one moment: painted boxes that show nothing (no words, picture or icon)
@@ -72,7 +73,7 @@ const crowded = new Map();
 // graphic whose key is the same is not drawn again. What is kept is only the drawing: the checks run on every run.
 const sha = (x) => crypto.createHash("sha256").update(x).digest("hex"), isFile = (f) => { try { return fs.statSync(f).isFile(); } catch { return false; } };
 const secs = (t) => ((Date.now() - t) / 1000).toFixed(1), pad = (i) => String(i).padStart(5, "0");
-const CACHE = path.join(stills, ".cache"), PARTS = path.join(CACHE, "parts"), used = new Set(), usedParts = new Set(), entry = (key) => path.join(CACHE, key), partFile = (key) => path.join(PARTS, key + ".mp4");
+const CACHE = path.join(stills, ".cache"), PARTS = path.join(CACHE, "parts"), READINGS = path.join(CACHE, "readings"), used = new Set(), usedParts = new Set(), usedReadings = new Set(), entry = (key) => path.join(CACHE, key), partFile = (key) => path.join(PARTS, key + ".mp4");
 // the local files a page names: a change in one of them is a change in the drawing
 const named = (text, base) => { const out = new Set(); for (const m of text.matchAll(/(?:src|href)\s*=\s*["']([^"']+)["']|url\(\s*["']?([^"')]+)["']?\s*\)/g)) { const r = m[1] || m[2]; if (!r || /^(data:|https?:|#|\/\/)/.test(r)) continue; const f = path.resolve(base, r.replace(/^file:\/\//, "").split(/[?#]/)[0]); if (isFile(f)) out.add(f); } return [...out].sort(); };
 // and the local files a fill names (a picture of the user's own)
@@ -82,19 +83,23 @@ const pageHashes = new Map();
 const pageHash = (file) => { if (!pageHashes.has(file)) { const text = fs.readFileSync(file, "utf8"); pageHashes.set(file, sha(JSON.stringify([text, named(text, path.dirname(file)).map((f) => sha(fs.readFileSync(f)))]))); } return pageHashes.get(file); };
 let videoHash = null;
 const sceneKey = (n, sc, h, extra) => sha(JSON.stringify({ code, extra, h, start, kit: kit ? colorsFor(kit, n) : null,
-  page: sc.library ? pageHash(page_of(sc.library)) : pageHash(film), files: fillFiles(sc.fill).map((f) => sha(fs.readFileSync(f))), sc: { ...sc, parts: [...sc.parts].sort() } }));
-const keep = (key, i0, p0, found0, logs, n) => {
+  page: sc.library ? pageHash(page_of(sc.library)) : pageHash(filmOf(sc)), files: fillFiles(sc.fill).map((f) => sha(fs.readFileSync(f))), sc: { ...sc, parts: [...sc.parts].sort() } }));
+// what the page asked for while it was drawn (pictures, icons, scripts) is kept with the drawing, and checked again before it is reused
+const asked = (page) => { const seen = new Set(); page.on("request", (r) => { if (r.url().startsWith("file://")) { try { seen.add(fileURLToPath(r.url())); } catch {} } }); return seen; };
+const filesOf = (seen) => [...seen].filter(isFile).sort().map((f) => [f, sha(fs.readFileSync(f))]);
+const current = (file) => { if (!isFile(file)) return null; const m = JSON.parse(fs.readFileSync(file, "utf8")); return (m.files || []).every(([f, d]) => isFile(f) && sha(fs.readFileSync(f)) === d) ? m : null; };
+const keep = (key, i0, p0, found0, logs, n, seen) => {
   const to = entry(key) + ".tmp-" + process.pid; fs.rmSync(to, { recursive: true, force: true }); fs.mkdirSync(path.join(to, "m"), { recursive: true }); fs.mkdirSync(path.join(to, "p"));
   for (let i = i0; i < moving.length; i++) fs.copyFileSync(path.join(tmp, `m${pad(i)}.png`), path.join(to, "m", `${pad(i - i0)}.png`));
   pictures.slice(p0).forEach((p, k) => fs.copyFileSync(path.join(stills, p.file), path.join(to, "p", `${k}.jpg`)));
-  fs.writeFileSync(path.join(to, "meta.json"), JSON.stringify({ moving: moving.length - i0, pictures: pictures.slice(p0).map(({ word, name, at }) => ({ word, name, at })), found: found.slice(found0), lines: logs, crowded: crowded.get(n) || null }));
+  fs.writeFileSync(path.join(to, "meta.json"), JSON.stringify({ files: filesOf(seen), moving: moving.length - i0, pictures: pictures.slice(p0).map(({ word, name, at }) => ({ word, name, at })), found: found.slice(found0), lines: logs, crowded: crowded.get(n) || null }));
   fs.rmSync(entry(key), { recursive: true, force: true }); fs.renameSync(to, entry(key)); };
 const restore = (key, n, h) => {
   const from = entry(key), meta = JSON.parse(fs.readFileSync(path.join(from, "meta.json"), "utf8"));
   for (let j = 0; j < meta.moving; j++) { fs.copyFileSync(path.join(from, "m", `${pad(j)}.png`), path.join(tmp, `m${pad(moving.length)}.png`)); moving.push(h); }
   meta.pictures.forEach((p, k) => { const file = `${String(pictures.length + 1).padStart(3, "0")}.jpg`; fs.copyFileSync(path.join(from, "p", `${k}.jpg`), path.join(stills, file)); pictures.push({ file, word: p.word, name: p.name, at: p.at }); });
   found.push(...meta.found); meta.lines.forEach((l) => console.log(l)); if (meta.crowded) crowded.set(n, meta.crowded); };
-let drew = 0, reused = 0;
+let drew = 0, reused = 0, readKept = 0;
 const keys = [];   // the key of each scene's drawing, for the stills step
 const tRun = Date.now();
 const browser = await puppeteer.launch({ executablePath: setup.browser, headless: true, args: ["--allow-file-access-from-files"] });
@@ -115,9 +120,9 @@ for (const [n, sc] of scenes.entries()) {
   }
   const key = STILLS ? sceneKey(n, sc, h, { i0 }) : sceneKey(n, sc, h, { video: (videoHash ??= sha(fs.readFileSync(video))), crop: plan.speaker_crop, CRF, tall });
   if (STILLS) { used.add(key); keys[n] = key; } else if (!FULL) usedParts.add(key);
-  if (STILLS && isFile(path.join(entry(key), "meta.json"))) { restore(key, n, h); reused++; console.log(`${n + 1}/${scenes.length} ${name}: kept from before`); continue; }
-  if (!STILLS && !FULL && isFile(partFile(key))) { const part = path.join(tmp, `p${n}.mp4`); fs.copyFileSync(partFile(key), part); parts.push(part); reused++; console.log(`${n + 1}/${scenes.length} ${name} ${(frames / FPS).toFixed(1)}s on screen, kept from before`); continue; }
-  const page = await browser.newPage(), errors = []; page.on("pageerror", (e) => errors.push(e.message));
+  if (STILLS && current(path.join(entry(key), "meta.json"))) { restore(key, n, h); reused++; console.log(`${n + 1}/${scenes.length} ${name}: kept from before`); continue; }
+  if (!STILLS && !FULL && isFile(partFile(key)) && current(partFile(key) + ".files.json")) { const part = path.join(tmp, `p${n}.mp4`); fs.copyFileSync(partFile(key), part); parts.push(part); reused++; console.log(`${n + 1}/${scenes.length} ${name} ${(frames / FPS).toFixed(1)}s on screen, kept from before`); continue; }
+  const page = await browser.newPage(), errors = [], seen = asked(page); page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewport({ width: 1080, height: h, deviceScaleFactor: Z });
   const colors = kit ? colorsFor(kit, n) : null;
   if (colors) await page.evaluateOnNewDocument((b) => { window.BRAND = b; }, colors);
@@ -130,7 +135,7 @@ for (const [n, sc] of scenes.entries()) {
     // a library page is drawn 1056 high: it is fitted above the captions' strip (shrunk in a split, placed there in a full
     // screen), and its own ground carries on around it
     await page.evaluate((top, tall) => { const s = document.getElementById("stage"); if (!s || s.offsetHeight !== 1056) return; document.documentElement.style.background = document.body.style.background = getComputedStyle(s).background; document.body.style.margin = "0"; document.body.style.minHeight = tall ? "1920px" : "1056px"; const w = document.createElement("div"); w.style.cssText = `position:relative;width:1080px;height:1056px;transform-origin:50% 0;transform:${tall ? `translateY(${top - 1056}px)` : `scale(${top / 1056})`}`; for (const e of [...document.body.children]) if (e.tagName !== "SCRIPT") w.appendChild(e); document.body.appendChild(w); }, STRIP[sc.layout][0], tall); }
-  else { await page.goto("file://" + film, { waitUntil: "load" }); if (!(await page.evaluate(() => !!window.Parts))) await page.addScriptTag({ url: "file://" + path.join(here, "parts.js") }); await page.evaluate((a, b, c) => window.build(a, b, c), sc.scene, h, sc.beats.map((b) => Math.max(0, +(b[0] - t0).toFixed(3)))); }
+  else { await page.goto("file://" + filmOf(sc), { waitUntil: "load" }); if (!(await page.evaluate(() => !!window.Parts))) await page.addScriptTag({ url: "file://" + path.join(here, "parts.js") }); await page.evaluate((a, b, c) => window.build(a, b, c), sc.scene, h, sc.beats.map((b) => Math.max(0, +(b[0] - t0).toFixed(3)))); }
   await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
   if (errors.length || !(await page.evaluate(() => !!window.__hf))) stop(`${name}: ${errors[0] || "the page cannot be asked for a moment"}`);
   if (STILLS) {
@@ -147,7 +152,7 @@ for (const [n, sc] of scenes.entries()) {
         const t = await page.evaluate(heavy, THIN); if (t.length) found.push(`"${word}" (${name}, ${at} s): ${t.length} thick line(s) or hard shadow(s), e.g. ${t.slice(0, 2).join("; ")}`); }
     }
     if (sc.parts.size) { const used = await page.evaluate(() => [...(window.Parts?.used || [])]); const unused = [...sc.parts].filter((p) => !fs.existsSync(page_of(p)) && !used.includes(p)); if (unused.length) found.push(`${name}: the plan names the part(s) ${unused.join(", ")} and the scene does not use them`); }
-    await page.close(); keep(key, i0, p0, found0, logs, n); drew++; console.log(`${n + 1}/${scenes.length} ${name}: drawn in ${secs(tScene)} s`); continue;
+    await page.close(); keep(key, i0, p0, found0, logs, n, seen); drew++; console.log(`${n + 1}/${scenes.length} ${name}: drawn in ${secs(tScene)} s`); continue;
   }
   const graphic = path.join(tmp, `g${n}.mp4`), enc = spawn("ffmpeg", ["-nostdin", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-", "-s", `${W}x${h * Z}`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", FULL ? "16" : "18", graphic], { stdio: ["pipe", "inherit", "inherit"] });
   // an encoder that dies is reported, never waited for
@@ -158,14 +163,14 @@ for (const [n, sc] of scenes.entries()) {
   const part = path.join(tmp, `p${n}.mp4`);
   if (tall) ff(["-i", graphic, "-frames:v", String(frames), "-s", `${W}x${H}`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", CRF, "-an", part]);
   else ff(["-i", graphic, "-ss", t0.toFixed(3), "-i", video, "-filter_complex", `[1:v]fps=${FPS},crop=${plan.speaker_crop},scale=${W}:${864 * Z},setsar=1[s];[0:v]setsar=1[g];[g][s]vstack=inputs=2[v]`, "-map", "[v]", "-frames:v", String(frames), "-s", `${W}x${H}`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", CRF, "-an", part]);
-  parts.push(part); if (!FULL) { fs.mkdirSync(PARTS, { recursive: true }); fs.copyFileSync(part, partFile(key) + ".tmp"); fs.renameSync(partFile(key) + ".tmp", partFile(key)); }
+  parts.push(part); if (!FULL) { fs.mkdirSync(PARTS, { recursive: true }); fs.copyFileSync(part, partFile(key) + ".tmp"); fs.renameSync(partFile(key) + ".tmp", partFile(key)); fs.writeFileSync(partFile(key) + ".files.json", JSON.stringify({ files: filesOf(seen) })); }
   drew++; console.log(`${n + 1}/${scenes.length} ${name} ${(frames / FPS).toFixed(1)}s on screen, drawn in ${secs(tScene)} s`);
 }
 await browser.close();
 const tDrawing = secs(tRun);
 // what the plan no longer uses is let go
-if (STILLS) for (const d of fs.existsSync(CACHE) ? fs.readdirSync(CACHE) : []) { if (d !== "parts" && !used.has(d)) fs.rmSync(path.join(CACHE, d), { recursive: true, force: true }); }
-else if (!FULL) for (const f of fs.existsSync(PARTS) ? fs.readdirSync(PARTS) : []) if (!usedParts.has(f.replace(/\.mp4$/, ""))) fs.rmSync(path.join(PARTS, f), { force: true });
+if (STILLS) for (const d of fs.existsSync(CACHE) ? fs.readdirSync(CACHE) : []) { if (!["parts", "readings"].includes(d) && !used.has(d)) fs.rmSync(path.join(CACHE, d), { recursive: true, force: true }); }
+else if (!FULL) for (const f of fs.existsSync(PARTS) ? fs.readdirSync(PARTS) : []) if (!usedParts.has(f.replace(/\.mp4(\.files\.json|\.tmp)?$/, ""))) fs.rmSync(path.join(PARTS, f), { force: true });
 if (STILLS) {
   // lines 38 and 39 on the picture itself: how long each phrase goes with nothing new on screen
   const tTail = Date.now();
@@ -175,19 +180,24 @@ if (STILLS) {
   for (const [i, s] of plan.segments.entries()) {
     if (s.layout === "speaker") continue;
     const g = { n: i + 1, place: s.layout, t0: s.from - start, t1: s.to - start }, f0 = Math.ceil((g.t0 + 0.05) * 5), f1 = Math.floor((g.t1 - 0.05) * 5), first = Math.min(f0, moving.length - 1);
-    const home = entry(keys[scenes.findIndex((c) => c.from <= s.from && s.to <= c.to)]), file = path.join(home, `read-${sha(JSON.stringify([g.t0, g.t1, g.place, f0])).slice(0, 16)}.json`);
+    // a reading is named by the pictures it reads (the last of them can be drawn by the next graphic) and by the check's own code
+    const frames = []; for (let f = first; f <= Math.min(f1, moving.length - 1); f++) frames.push(sha(fs.readFileSync(path.join(tmp, `m${pad(f)}.png`))));
+    const name = sha(JSON.stringify([code, g.t0, g.t1, g.place, f0, first, frames])).slice(0, 24), file = path.join(READINGS, name + ".json");
+    usedReadings.add(name);
     let one = isFile(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+    if (one) readKept++;
     if (!one) {
       const mini = path.join(tmp, `read-${i}.mp4`);
       ff(["-framerate", "5", "-start_number", String(first), "-i", path.join(tmp, "m%05d.png"), "-frames:v", String(Math.max(1, f1 - first + 1)), "-s", "540x960", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", mini]);
       one = stillness(mini, { graphics: [g] }, { first })?.[0] ?? null;
-      if (one) { fs.writeFileSync(file + ".tmp", JSON.stringify(one)); fs.renameSync(file + ".tmp", file); }
+      if (one) { fs.mkdirSync(READINGS, { recursive: true }); fs.writeFileSync(file + ".tmp", JSON.stringify(one)); fs.renameSync(file + ".tmp", file); }
     }
     if (one) read.push(one); else unread = true;
   }
   if (unread) found.push("the movement could not be read");
   for (const g of read) if (g.wait > MAX_STILL + 0.15) found.push(`graphic ${g.n} (${plan.segments[g.n - 1].from} s): nothing new on screen for ${g.wait} s, from ${(start + g.at).toFixed(1)} s`);
   if (read.length) console.log(`movement: the longest wait for something new is ${Math.max(...read.map((g) => g.wait))} s`);
+  for (const f of fs.existsSync(READINGS) ? fs.readdirSync(READINGS) : []) if (!usedReadings.has(f.replace(/\.json$/, ""))) fs.rmSync(path.join(READINGS, f), { force: true });
   const tMove = secs(tTail);
   // the user's page: one graphic at a time, moving, with the words said over it. words.html (a picture for every word) is for line 41
   const cards = scenes.map((sc, n) => {
@@ -202,7 +212,7 @@ if (STILLS) {
   fs.writeFileSync(path.join(stills, "index.html"), top(`Your Short, graphic by graphic (${cards.length}). Click the speaker to hear it.`) + cards.join(""));
   fs.writeFileSync(path.join(stills, "words.html"), `<!doctype html><meta charset="utf-8"><title>Stills: one for every word</title><body style="background:#222;color:#fff;font:16px sans-serif;display:flex;flex-wrap:wrap;gap:14px">` + pictures.map((p) => `<figure style="margin:0"><img src="${p.file}" style="width:270px;display:block"><figcaption>${p.word.replace(/</g, "&lt;")} · ${p.name} · ${p.at.toFixed(1)} s</figcaption></figure>`).join(""));
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log(`Drawn ${drew}, kept from before ${reused}. Time: drawing ${tDrawing} s, reading the movement ${tMove} s, the page of graphics ${(Number(secs(tTail)) - Number(tMove)).toFixed(1)} s.`);
+  console.log(`Drawn ${drew}, kept from before ${reused}; movement read again for ${read.length - readKept} of ${read.length}. Time: drawing ${tDrawing} s, reading the movement ${tMove} s, the page of graphics ${(Number(secs(tTail)) - Number(tMove)).toFixed(1)} s.`);
   if (found.length) stop(found.join("\n") + `\n${found.length} fault(s). Stills are in ${stills}; no video until these are fixed.`);
   fs.writeFileSync(made, JSON.stringify({ stamp })); console.log(`To show the user: ${path.join(stills, "index.html")}\nA picture for every word, for your own check: ${path.join(stills, "words.html")}`); process.exit(0);
 }

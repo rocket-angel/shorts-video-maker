@@ -42,6 +42,18 @@
   const laptop = ({ content, into }) => { const g = el(""), s = el(""); s.style.cssText = "background:#fff;border:3px solid #17161A;border-radius:22px;overflow:hidden;box-shadow:0 22px 38px rgba(60,48,20,.26)"; inside("laptop", content).forEach((c) => s.appendChild(c)); g.appendChild(s);
     g.insertAdjacentHTML("beforeend", hard("height:24px;margin:-2px -14px 0;background:linear-gradient(#E4E6EA,#A9ADB6);border-radius:5px 5px 18px 18px")); return add("laptop", g, into); };
 
-  window.Parts = { C, ic, head, row, card, stat, button, phone, browser, laptop, used,
+  // Timing for a scene's seek(t), the same in every scene. Every time and size is given by the scene: its pace comes from its words
+  // (and catalog.json "pace"), not from here. These are not parts and are never named in a plan's "parts".
+  const cl = (x) => Math.max(0, Math.min(1, x)), out = (x) => 1 - Math.pow(1 - x, 3);
+  const move = {
+    cl, out,
+    ramp: (t, at, dur) => out(cl((t - at) / dur)),                                                          // 0 to 1 over dur seconds from at
+    typed: (text, t, at, step) => text.slice(0, Math.max(0, Math.min(text.length, Math.floor((t - at) / step) + 1))),   // one more letter every step seconds from at
+    blink: (t, from, period) => (t >= from && (t - from) % period < period / 2 ? 1 : 0),                    // 1 for the first half of every period, from from
+    press: (t, at, dur, depth) => 1 - depth * Math.sin(Math.PI * cl((t - at) / dur)),                         // a scale: down by depth and back over dur seconds
+    rise: (el, t, at, dur, dy) => { const k = out(cl((t - at) / dur)); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; return k; },   // fades in while coming up dy px
+    cursor: ({ width, height, color, into }) => { const c = document.createElement("i"); c.dataset.part = "hardware"; c.style.cssText = `display:block;width:${width}px;height:${height}px;background:${color}`; if (into) into.appendChild(c); return c; },   // a bar that may hold nothing
+  };
+  window.Parts = { C, ic, head, row, card, stat, button, phone, browser, laptop, used, move,
     icons: (names) => Promise.all(names.map(async (n) => { const t = await (await fetch(`${here}library/logos-and-icons/icons/${n}.svg`)).text(); ICON[n] = t.slice(t.indexOf("<svg")); })) };
 })();

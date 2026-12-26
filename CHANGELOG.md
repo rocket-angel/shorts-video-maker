@@ -1,5 +1,17 @@
 # Changes
 
+## 0.4.0 (2026-12-27)
+
+- A drawn graphic can have its own page: a segment names it with "film". Changing one page redraws only that graphic. Before, all the
+  drawn graphics shared one file, so changing one redrew them all. A plan-wide "film" still works.
+- On the test Short, a new graphic on its own page took 20 s for the storyboard and 34 s for the preview (77 s and 86 s before). A
+  preview of a plan that did not change takes 26 s (69 s before).
+- Fixed: a graphic's movement reading could be kept when only its neighbor changed. It is now kept only for the same pictures.
+- A kept drawing is used only while the pictures, icons and scripts its page asked for are unchanged, so a picture replaced under the
+  same name shows.
+- The captions are checked on the finished copy several at a time, so that step takes about 15 s and not 23 s. The check is the same.
+- Timing helpers for new graphics (`Parts.move`), and a worked example page, `examples/scene-business.html`.
+
 ## 0.3.0 (2026-12-27)
 
 - A change to one graphic redraws only that graphic, in the storyboard and in the preview. Before, everything was drawn again.

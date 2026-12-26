@@ -32,6 +32,10 @@ window.build = async (scene, height, beats) => {      // height 1056 (split) or 
 };
 </script>
 
+EACH DRAWING ON ITS OWN PAGE: a segment may name its own page: { ..., "scene": "business", "film": "business.html" }, with the same
+one function. A drawing is kept with its page, so changing one page redraws only that graphic. Segments that name none use the
+plan's "film"; changing that one redraws all of them. S/examples/scene-business.html is a complete page.
+
 PARTS (already on the page; "into" is the element it goes in):
   Parts.head({ icon, title, badge?, color?, into })
   Parts.row({ icon, title, note, amount?, color?, into })
@@ -41,6 +45,9 @@ PARTS (already on the page; "into" is the element it goes in):
   Parts.phone({ content: [elements], into })      Parts.laptop({ content: [elements], into })
   Parts.browser({ address, content: [elements], into })
   Parts.C holds the colors: use them (C.ground for the page, C.card, C.ink, C.orange is the main one), so a brand kit reaches them.
+  Parts.move: timing for seek(t). Every time and size is given by the scene; these are not parts and are never named in "parts".
+    ramp(t, at, dur)   typed(text, t, at, step)   blink(t, from, period)   press(t, at, dur, depth)
+    rise(el, t, at, dur, dy)   cursor({ width, height, color, into })   cl(x) clamps to 0..1   out(x) eases out
 
 BRAND KIT: node brand.mjs save "#main" "#second" ... (kept on the user's computer), or brand.json beside the plan.
 FULL SIZE, only when the user asks: node render.mjs <plan.json> <final.mp4> --full, after a preview of the same plan.

@@ -3,7 +3,7 @@
 //   node captions.mjs <plan.json> <clean.mp4> <captioned.mp4>
 // Optional captions.json beside the plan: { "words": 3, "css": "<how they look>", "fixes": { "<word number>": "the right spelling" } }
 // Every word said is shown. They stand in the middle in a split screen and in the lower third over a full-screen graphic.
-import "./scripts/ff.mjs"; import { STRIP } from "./storyboard.mjs"; import { createRequire } from "node:module"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawnSync } from "node:child_process";
+import "./scripts/ff.mjs"; import { STRIP } from "./storyboard.mjs"; import { createRequire } from "node:module"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawnSync, execFile } from "node:child_process";
 const [planFile, clean, out] = process.argv.slice(2);
 if (!out) { console.error("usage: node captions.mjs <plan.json> <clean.mp4> <captioned.mp4>"); process.exit(2); }
 if (path.resolve(clean) === path.resolve(out)) { console.error("the captioned copy needs its own name: the clean video is kept"); process.exit(2); }
@@ -45,8 +45,12 @@ await browser.close();
 const r = spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-y", "-i", clean, "-framerate", String(FPS), "-i", path.join(tmp, "f%06d.png"), "-filter_complex", "[0:v][1:v]overlay=0:0:eof_action=pass[v]", "-map", "[v]", "-map", "0:a", "-s", `${vw}x${vh}`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", k > 1 ? "18" : "20", "-c:a", "copy", out], { stdio: ["ignore", "inherit", "inherit"] });
 fs.rmSync(tmp, { recursive: true, force: true });
 // every caption is looked for on the finished copy: the clean and the captioned frame must differ where it stands
-const band = (file, t, y) => spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-ss", t.toFixed(3), "-i", file, "-frames:v", "1", "-vf", `scale=540:960,crop=540:${BAND}:0:${Math.round(y)},format=gray`, "-f", "rawvideo", "-"]).stdout;
-const missing = r.status ? [] : said.filter((c) => { const a = band(clean, c.t, c.y), b = band(out, c.t, c.y); let n = 0; for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 60) n++; return n < 100; });
+// the same look at every caption, several at a time (as many as the computer has cores): the answer does not depend on the order
+const band = (file, t, y) => new Promise((done) => execFile("ffmpeg", ["-nostdin", "-v", "error", "-ss", t.toFixed(3), "-i", file, "-frames:v", "1", "-vf", `scale=540:960,crop=540:${BAND}:0:${Math.round(y)},format=gray`, "-f", "rawvideo", "-"], { encoding: "buffer", maxBuffer: 1 << 24 }, (e, stdout) => done(stdout)));
+const unseen = async (c) => { const [a, b] = await Promise.all([band(clean, c.t, c.y), band(out, c.t, c.y)]); let n = 0; for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 60) n++; return n < 100; };
+const looked = new Array(said.length); let nextOne = 0;
+if (!r.status) await Promise.all(Array.from({ length: Math.min(os.cpus().length, said.length) }, async () => { while (nextOne < said.length) { const k = nextOne++; looked[k] = await unseen(said[k]); } }));
+const missing = said.filter((c, k) => looked[k]);
 if (missing.length) { console.error(`${missing.length} caption(s) are not on the video: ${missing.map((c) => c.text).join(" | ")}`); process.exit(1); }
 if (r.status) process.exit(1);
 console.log(`${groups.length} captions, each seen on ${out}; the clean video is unchanged`);
