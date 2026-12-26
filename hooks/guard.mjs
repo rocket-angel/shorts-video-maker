@@ -36,7 +36,7 @@ const CHANGERS = /^(rm|mv|cp|tee|truncate|ln)$/, PS_CHANGERS = /^(rm|mv|cp|tee|d
 const program = (w) => path.basename(w || "").toLowerCase().replace(/\.exe$/, "");
 
 function command(cmd, cwd, ps) {
-  if (/made\.json|stills[\\/]preview\.json/.test(cmd)) refuse("The stills and preview stamps are written by the tools alone.");
+  if (/made\.json|stills[\\/]preview\.json|stills[\\/]\.cache/.test(cmd)) refuse("The stills and preview stamps and the kept drawings are written by the tools alone.");
   if (cmd.includes("shorts-armed")) refuse("The door's own record is not to be touched.");
   const all = words(cmd, ps) || cmd.split(/\s+/), full = (w) => path.resolve(cwd, w.replace(/^~(?=\/)/, os.homedir()));
   const parts = [[]]; for (const w of all) w === ";" ? parts.push([]) : parts.at(-1).push(w);
@@ -65,7 +65,7 @@ function command(cmd, cwd, ps) {
 let d; try { d = JSON.parse(fs.readFileSync(0, "utf8")); } catch { process.exit(0); }
 function edit(file) {
   const name = path.basename(file);
-  if (name === "made.json" || (name === "preview.json" && /stills[\\/]preview\.json$/.test(file)) || name.startsWith("shorts-armed")) refuse("That file is written by the tools alone.");
+  if (name === "made.json" || (name === "preview.json" && /stills[\\/]preview\.json$/.test(file)) || /stills[\\/]\.cache[\\/]/.test(file) || name.startsWith("shorts-armed")) refuse("That file is written by the tools alone.");
   if (inside(file)) refuse("The plugin's own files are not edited while a Short is made.");
 }
 

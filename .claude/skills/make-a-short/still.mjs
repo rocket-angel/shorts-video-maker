@@ -10,7 +10,7 @@ import fs from "node:fs";
 export const MAX_STILL = 1.5;      // seconds; her limit, 2026-12-25
 const W = 120, H = 214, FPS = 5, B = 8, R = 7, SAME = 0.72, SHARE = 0.02;
 const rowsOf = (place) => Math.floor(((place === "full" ? 1920 : 1056) / 1920) * H);   // the graphic itself; captions are a separate layer
-const frame = (buf, i) => buf.subarray(i * W * H, (i + 1) * W * H);
+const frameAt = (buf, i) => buf.subarray(i * W * H, (i + 1) * W * H);
 function scaled(src, k) {   // the earlier picture as a camera that moved in or out would show it
   if (k === 1) return src;
   const o = new Uint8Array(W * H);
@@ -83,12 +83,14 @@ function repainted(a, b, rows) {   // a, b: color frames
 const LOOP = 3 * FPS;   // how far back a picture is looked for: one that was there before is not new
 
 // for every graphic: its longest wait for something new [{ n, wait, at }]; null when the video could not be read
-export function stillness(video, layout) {
+// { first }: the video starts at that picture (5 a second) of a longer one, so a graphic can be read on its own pictures
+export function stillness(video, layout, { first = 0 } = {}) {
   const r = spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-i", video, "-vf", `fps=${FPS},scale=${W}:${H}:flags=area`, "-f", "rawvideo", "-pix_fmt", "gray", "-"], { maxBuffer: 1 << 30 });
-  const buf = r.stdout, count = buf ? Math.floor(buf.length / (W * H)) : 0;
-  if (r.status !== 0 || !count) return null;
+  const buf = r.stdout, got = buf ? Math.floor(buf.length / (W * H)) : 0, count = first + got;
+  if (r.status !== 0 || !got) return null;
+  const frame = (b, i) => frameAt(b, i - first);
   const rgb = spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-i", video, "-vf", `fps=${FPS},scale=${W}:${H}:flags=area`, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 1 << 30 }).stdout;
-  const col = (i) => rgb.subarray(i * W * H * 3, (i + 1) * W * H * 3);
+  const col = (i) => rgb.subarray((i - first) * W * H * 3, (i - first + 1) * W * H * 3);
   const by = new Map();
   for (const g of layout.graphics) if (g.place === "full" || g.place === "split") by.set(g.n, [...(by.get(g.n) || []), g]);
   return [...by].map(([n, parts]) => {

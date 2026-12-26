@@ -29,8 +29,9 @@ Claude asks your permission before it runs things on your computer.
 | Preview | A half-size video with captions: `preview-captions.mp4` | Watch it, ask for changes |
 | Full size | `final.mp4`, only when you ask | Ask for it |
 
-On one Mac, a recording of about a minute took roughly 15 minutes of planning, 2 minutes for the storyboard and 4 for the
-preview. Your computer and recording will differ.
+On one Mac, a recording of about a minute took roughly 15 minutes of planning, 2 to 3 minutes for the storyboard and about 3 for
+the preview. When you ask to change one graphic, only that graphic is drawn again: under a minute for the storyboard and about
+a minute for the preview. Your computer and recording will differ.
 
 ## 4. Things you can ask
 
