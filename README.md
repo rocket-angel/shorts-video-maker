@@ -72,6 +72,7 @@ did not start the skill.
 - It has been tried with English speech.
 - A full-size 1080 x 1920 video has not yet been made with it.
 - A recording filmed upright has not been tried.
+- The files for Codex and Cursor in this repository, their lock included, have not been tried in either app.
 
 ## Remove it
 

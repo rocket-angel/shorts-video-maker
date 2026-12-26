@@ -9,7 +9,7 @@ const WHY = "Shorts: a video is made only with the plugin's render.mjs (--stills
 const refuse = (why) => { process.stderr.write(WHY + why + "\n"); process.exit(2); };
 // Installed as a plugin, the whole folder is the plugin's. Opened as a project folder (.claude/settings.json runs this hook),
 // only the tool folders are: the user's Shorts may sit in the same folder.
-const PROJECT = !process.env.CLAUDE_PLUGIN_ROOT, OWN = PROJECT ? ["skills", ".claude", ".agents", "hooks"].map((f) => path.join(ROOT, f)) : [ROOT];
+const PROJECT = !process.env.CLAUDE_PLUGIN_ROOT, OWN = PROJECT ? ["skills", ".claude", ".agents", ".codex", ".cursor", ".codex-plugin", ".cursor-plugin", "hooks"].map((f) => path.join(ROOT, f)) : [ROOT];
 const inside = (file) => OWN.some((o) => path.resolve(file).startsWith(o + path.sep));
 const isFile = (f) => { try { return fs.statSync(f).isFile(); } catch { return false; } };
 
@@ -63,16 +63,27 @@ function command(cmd, cwd, ps) {
 }
 
 let d; try { d = JSON.parse(fs.readFileSync(0, "utf8")); } catch { process.exit(0); }
-const record = path.join(os.tmpdir(), "shorts-armed-" + String(d.session_id || "none").replace(/[^A-Za-z0-9-]/g, "")), arm = () => fs.writeFileSync(record, "");
-const tool = d.tool_name, inp = d.tool_input || {};
-// every tool that runs a command: Bash, PowerShell (Windows) and Monitor (commands watched in the background)
-const shell = ["Bash", "PowerShell", "Monitor"].includes(tool), ps = tool === "PowerShell";
-if (d.hook_event_name === "UserPromptSubmit") { if ((PROJECT ? /^\/(shorts-maker:)?make-a-short\b/ : /^\/shorts-maker:/).test(String(d.prompt || "").trimStart())) arm(); process.exit(0); }
-if ((tool === "Skill" && (PROJECT ? /^(shorts-maker:)?make-a-short$/ : /^shorts-maker:/).test(String(inp.skill || ""))) || (shell && (words(inp.command || "", ps) || []).some((w) => /(^|[\\/])render\.mjs$/.test(w) && inside(path.resolve(d.cwd || process.cwd(), w))))) arm();
-if (!fs.existsSync(record)) process.exit(0);
-if (shell) command(inp.command || "", d.cwd || process.cwd(), ps);
-if (["Write", "Edit", "NotebookEdit"].includes(tool)) {
-  const file = path.resolve(inp.file_path || inp.notebook_path || "x"), name = path.basename(file);
-  if (name === "made.json" || (name === "preview.json" && /stills[\\/]preview\.json$/.test(String(d.tool_input?.file_path || d.tool_input?.notebook_path || ""))) || name.startsWith("shorts-armed")) refuse("That file is written by the tools alone.");
+function edit(file) {
+  const name = path.basename(file);
+  if (name === "made.json" || (name === "preview.json" && /stills[\\/]preview\.json$/.test(file)) || name.startsWith("shorts-armed")) refuse("That file is written by the tools alone.");
   if (inside(file)) refuse("The plugin's own files are not edited while a Short is made.");
 }
+
+// Claude Code, Codex and Cursor name things differently. "codex" or "cursor" after the file name says who is asking.
+const host = process.argv[2] || "claude";
+const record = path.join(os.tmpdir(), "shorts-armed-" + String(d.session_id || d.conversation_id || "none").replace(/[^A-Za-z0-9-]/g, "")), arm = () => fs.writeFileSync(record, "");
+const tool = d.tool_name, inp = d.tool_input || {}, cwd = d.cwd || inp.working_directory || d.workspace_roots?.[0] || process.cwd();
+// every tool that runs a command: Bash, PowerShell (Windows), Monitor (watched in the background) and Cursor's Shell
+const shell = ["Bash", "PowerShell", "Monitor", "Shell"].includes(tool);
+// Codex and Cursor run their commands through PowerShell on Windows, whatever the tool is called
+const ps = tool === "PowerShell" || (process.platform === "win32" && (host !== "claude" || tool === "Shell"));
+if (["UserPromptSubmit", "beforeSubmitPrompt"].includes(d.hook_event_name)) {
+  if ((PROJECT ? /^[\/$](shorts-maker:)?make-a-short\b/ : /^\/shorts-maker:/).test(String(d.prompt || "").trimStart())) arm();
+  process.exit(0);
+}
+if ((tool === "Skill" && (PROJECT ? /^(shorts-maker:)?make-a-short$/ : /^shorts-maker:/).test(String(inp.skill || ""))) || (shell && (words(inp.command || "", ps) || []).some((w) => /(^|[\\/])render\.mjs$/.test(w) && inside(path.resolve(cwd, w))))) arm();
+if (!fs.existsSync(record)) process.exit(0);
+// Codex edits files with a patch: every file it names is checked like an edit
+if (tool === "apply_patch") for (const m of String(inp.command || "").matchAll(/^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+)$/gm)) edit(path.resolve(cwd, m[1].trim()));
+if (shell) command(inp.command || "", cwd, ps);
+if (["Write", "Edit", "NotebookEdit"].includes(tool)) edit(path.resolve(cwd, inp.file_path || inp.path || inp.notebook_path || "x"));

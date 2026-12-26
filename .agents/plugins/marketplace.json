@@ -1,0 +1,17 @@
+{
+  "name": "shorts-video-maker",
+  "plugins": [
+    {
+      "name": "shorts-maker",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

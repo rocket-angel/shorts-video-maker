@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "node hooks/guard.mjs cursor"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "node hooks/guard.mjs cursor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "shorts-maker",
+  "version": "0.1.0",
+  "description": "Makes vertical Shorts from your own recording",
+  "author": {
+    "name": "Monika Mileva, The Expert Impact"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": "https://github.com/rocket-angel/shorts-video-maker",
+  "skills": "./skills/"
+}
