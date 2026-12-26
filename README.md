@@ -18,14 +18,14 @@ You can give it your brand colors. It uses them only when you give them or say y
 
 - The [Claude desktop app](https://claude.com/download), with its **Code** tab
 - Node.js 22 or newer
-- FFmpeg
 
 ## What it downloads by itself
 
-You install Node.js and FFmpeg. The plugin downloads the rest the first time, without asking you again:
+You install Node.js. The plugin downloads the rest the first time, without asking you again:
 
 | What | What it is for |
 |---|---|
+| [FFmpeg](https://ffmpeg.org), only if your computer has none, by way of [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static) and [ffprobe-installer](https://github.com/SavageCore/node-ffprobe-installer) | Reads and writes the video |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) 0.10.18, by HeyGen | Fetches the drawing browser and runs the speech model |
 | A headless Chrome browser, fetched by HyperFrames | Draws every graphic |
 | [puppeteer-core](https://github.com/puppeteer/puppeteer) 24 | Lets the plugin drive that browser |

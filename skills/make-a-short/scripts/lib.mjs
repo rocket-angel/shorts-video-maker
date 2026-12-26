@@ -1,5 +1,5 @@
 // Shared helpers for the shorts scripts. Node built-ins only, plus ffmpeg/ffprobe and npx on the PATH.
-import { spawnSync } from "node:child_process";
+import "./ff.mjs"; import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 

@@ -3,7 +3,7 @@
 //   node captions.mjs <plan.json> <clean.mp4> <captioned.mp4>
 // Optional captions.json beside the plan: { "words": 3, "css": "<how they look>", "fixes": { "<word number>": "the right spelling" } }
 // Every word said is shown. They stand in the middle in a split screen and in the lower third over a full-screen graphic.
-import { STRIP } from "./storyboard.mjs"; import { createRequire } from "node:module"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawnSync } from "node:child_process";
+import "./scripts/ff.mjs"; import { STRIP } from "./storyboard.mjs"; import { createRequire } from "node:module"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawnSync } from "node:child_process";
 const [planFile, clean, out] = process.argv.slice(2);
 if (!out) { console.error("usage: node captions.mjs <plan.json> <clean.mp4> <captioned.mp4>"); process.exit(2); }
 if (path.resolve(clean) === path.resolve(out)) { console.error("the captioned copy needs its own name: the clean video is kept"); process.exit(2); }

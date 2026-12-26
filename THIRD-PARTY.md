@@ -26,4 +26,5 @@ owner's rules before you publish a video that shows one. Map images are Google's
 | Parakeet TDT 0.6B v3, by NVIDIA | Speech to text | CC BY 4.0: https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3 |
 | Whisper, by OpenAI (only if Parakeet fails) | Speech to text | MIT: https://github.com/openai/whisper |
 
-FFmpeg and Node.js are installed by you, under their own licenses.
+Node.js is installed by you, under its own license. If your computer has no FFmpeg, the plugin downloads a build of it to your
+computer (FFmpeg's builds are under the GPL); it is not inside this package.

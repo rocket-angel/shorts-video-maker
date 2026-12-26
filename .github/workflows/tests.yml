@@ -13,12 +13,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - if: runner.os == 'Windows'
-        run: choco install ffmpeg -y
-      - if: runner.os == 'macOS'
-        run: brew install ffmpeg
       # the real first-time setup: it downloads the drawing browser and the library that drives it
       - run: node skills/make-a-short/scripts/setup.mjs
       - if: success() || failure()

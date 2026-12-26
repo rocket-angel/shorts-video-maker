@@ -4,7 +4,7 @@
 // the camera, and a spot that never stops changing counts for nothing.
 // Copied from the old vertical-shorts skill (scripts/still.mjs); the color reading was added 2026-12-25 (her yes).
 // render.mjs runs it at the stills step, on the drawn graphics, before any video is made. By hand: node still.mjs <video.mp4> <plan.json>
-import { spawnSync } from "node:child_process";
+import "./scripts/ff.mjs"; import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 export const MAX_STILL = 1.5;      // seconds; her limit, 2026-12-25

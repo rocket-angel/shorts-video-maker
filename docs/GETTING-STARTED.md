@@ -13,9 +13,8 @@ In the **Code** tab, choose a new, empty folder and type:
 /shorts-maker:make-a-short
 ```
 
-The plugin needs two free programs, **Node.js 22 or newer** and **FFmpeg**. If you are not sure you have them, ask:
-`Check that Node.js and FFmpeg are installed, and help me install what is missing.`
-Node.js also has an ordinary installer at [nodejs.org](https://nodejs.org).
+The plugin needs one free program, **Node.js 22 or newer**. It has an ordinary installer at [nodejs.org](https://nodejs.org).
+Everything else, FFmpeg included, is downloaded the first time.
 
 Then give it your recording, for example: `make a Short from ~/Downloads/take1.mp4`.
 Claude asks your permission before it runs things on your computer.
@@ -24,7 +23,7 @@ Claude asks your permission before it runs things on your computer.
 
 | Step | What you see | You |
 |---|---|---|
-| Setup, the first time | It checks Node.js and FFmpeg and downloads the rest | Wait |
+| Setup, the first time | It checks Node.js and downloads the rest | Wait |
 | Words | Your whole transcript, with what will be cut | Say yes, or what to keep |
 | Storyboard | A page with a still picture for every phrase: `stills/index.html` | Say yes, or what to change |
 | Preview | A half-size video with captions: `preview-captions.mp4` | Watch it, ask for changes |
@@ -47,7 +46,9 @@ A question gets an answer and changes nothing.
 
 ## 5. Common problems
 
-**It says Node.js or FFmpeg is missing.** Ask Claude to help you install it, then close the app, open it again and retry.
+**It says Node.js is missing.** Install it from [nodejs.org](https://nodejs.org), close the app, open it again and retry.
+
+**It says FFmpeg is missing.** The download did not finish. Check your internet connection and start again.
 
 **The speech model download stops.** It tries again by itself and keeps the finished files. If it still cannot be installed,
 the plugin uses Whisper. Whisper leaves out "um" and "uh", so check the transcript for them.

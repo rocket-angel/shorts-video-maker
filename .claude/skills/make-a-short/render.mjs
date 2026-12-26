@@ -6,7 +6,7 @@
 // plan: { video, words, speaker_crop "w:h:x:y", film (scene page, for parts and new), segments: [{ from, to, layout "split" | "full",
 //   beats, and: library + fill, or parts [..] and/or new "what" + scene }] }
 // The storyboard check runs first. Preview size only: 540 x 960.
-import { fileURLToPath } from "node:url"; import { check, FIRST, STRIP } from "./storyboard.mjs"; import { energy, voicedFrames } from "./scripts/align.mjs"; import { stillness, MAX_STILL } from "./still.mjs"; import { kitFor, colorsFor, unreadable, choose } from "./brand.mjs"; import { createRequire } from "node:module"; import fs from "node:fs"; import path from "node:path"; import { spawn, spawnSync } from "node:child_process"; import os from "node:os"; import crypto from "node:crypto";
+import "./scripts/ff.mjs"; import { fileURLToPath } from "node:url"; import { check, FIRST, STRIP } from "./storyboard.mjs"; import { energy, voicedFrames } from "./scripts/align.mjs"; import { stillness, MAX_STILL } from "./still.mjs"; import { kitFor, colorsFor, unreadable, choose } from "./brand.mjs"; import { createRequire } from "node:module"; import fs from "node:fs"; import path from "node:path"; import { spawn, spawnSync } from "node:child_process"; import os from "node:os"; import crypto from "node:crypto";
 const [planFile, what, flag] = process.argv.slice(2);
 if (planFile === "--how") { process.stdout.write(fs.readFileSync(new URL("./how.txt", import.meta.url), "utf8")); process.exit(0); }
 if (!planFile || !what) { console.error("usage: node render.mjs <plan.json> --stills | <out.mp4>"); process.exit(2); }
