@@ -7,6 +7,6 @@ about: Something did not work
 
 **What happened instead?** Paste the message if there was one.
 
-**Your computer** (Mac, Windows or Linux), and where you used it (Claude Code or Codex):
+**Your computer** (Mac, Windows or Linux):
 
 Please do not attach recordings or pictures of other people, or anything private.

@@ -1,24 +1,24 @@
 # Getting started
 
-## 1. Install what you need
+## 1. Add the plugin
 
-| | Mac | Windows (not tested) | Linux (not tested) |
-|---|---|---|---|
-| Node.js 22 or newer | `brew install node` | `winget install OpenJS.NodeJS.LTS` | from nodejs.org |
-| FFmpeg | `brew install ffmpeg` | `winget install Gyan.FFmpeg` | `sudo apt install ffmpeg` |
-
-Then install [Claude Code](https://claude.com/claude-code) and the plugin, as shown in the [README](../README.md#install).
+Follow the [install steps](../README.md#install) in the Claude desktop app. On Linux, the desktop app is a beta for Ubuntu and
+Debian.
 
 ## 2. Start
 
-Make a new, empty folder, open a terminal in it, start Claude Code and type:
+In the **Code** tab, choose a new, empty folder and type:
 
 ```
 /shorts-maker:make-a-short
 ```
 
-Give it your recording, for example: `make a Short from ~/Downloads/take1.mp4`.
-Claude Code asks your permission before it runs things on your computer.
+The plugin needs two free programs, **Node.js 22 or newer** and **FFmpeg**. If you are not sure you have them, ask:
+`Check that Node.js and FFmpeg are installed, and help me install what is missing.`
+Node.js also has an ordinary installer at [nodejs.org](https://nodejs.org).
+
+Then give it your recording, for example: `make a Short from ~/Downloads/take1.mp4`.
+Claude asks your permission before it runs things on your computer.
 
 ## 3. What happens, and where you say yes
 
@@ -47,7 +47,7 @@ A question gets an answer and changes nothing.
 
 ## 5. Common problems
 
-**It says Node.js or FFmpeg is missing.** Install it with the command above, open a new terminal and try again.
+**It says Node.js or FFmpeg is missing.** Ask Claude to help you install it, then close the app, open it again and retry.
 
 **The speech model download stops.** It tries again by itself and keeps the finished files. If it still cannot be installed,
 the plugin uses Whisper. Whisper leaves out "um" and "uh", so check the transcript for them.

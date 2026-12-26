@@ -1,6 +1,6 @@
 # Shorts Maker
 
-A Claude Code plugin that turns a recording of you talking into a vertical Short with animated graphics and captions.
+A plugin for the Claude desktop app that turns a recording of you talking into a vertical Short with animated graphics and captions.
 
 ## What it does
 
@@ -16,7 +16,7 @@ You can give it your brand colors. It uses them only when you give them or say y
 
 ## What you need
 
-- [Claude Code](https://claude.com/claude-code)
+- The [Claude desktop app](https://claude.com/download), with its **Code** tab
 - Node.js 22 or newer
 - FFmpeg
 
@@ -35,40 +35,26 @@ If Parakeet cannot be installed, the plugin uses the Whisper speech model instea
 
 ## Install
 
-Inside Claude Code:
+**From the zip file** (`shorts-maker.zip`, from [Releases](../../releases/latest) or from whoever gave it to you). Keep it zipped.
 
-```
-/plugin marketplace add https://github.com/rocket-angel/shorts-video-maker.git
-/plugin install shorts-maker@shorts-video-maker
-```
+1. In the Claude desktop app, open **Plugins**.
+2. Press **New**, then **Upload plugin**.
+3. Drag in `shorts-maker.zip`, then press **Upload**.
 
-Or try it once without installing: download `shorts-maker.zip` from [Releases](../../releases/latest) and start Claude Code with
+**Or from this page:** in **Plugins**, choose **Add marketplace**, then **Add from a repository**, paste
+`https://github.com/rocket-angel/shorts-video-maker`, press **Sync**, then **Add to this computer**.
 
-```
-claude --plugin-dir ~/Downloads/shorts-maker.zip
-```
+Use one of the two ways, not both.
 
-## Without installing
+## Use it
 
-Download the files and open that folder:
-
-```
-git clone https://github.com/rocket-angel/shorts-video-maker.git
-cd shorts-video-maker
-```
-
-- **Claude Code:** start `claude` there and type `/make-a-short`. The lock is set up here too. This way has not yet been tried in a real session.
-- **Codex:** start `codex` there and type `$make-a-short`. **This has not been tested**, and the lock does not work in Codex.
-
-## Use in Claude Code
-
-Make a new folder, start Claude Code in it and type:
+Open the **Code** tab, choose a new, empty folder, and type:
 
 ```
 /shorts-maker:make-a-short
 ```
 
-Then give it the path of your recording.
+Then give it your recording.
 
 ## Your files and privacy
 
@@ -86,18 +72,15 @@ did not start the skill.
 
 ## What has not been tested
 
-- It has been tried on macOS only, not on Windows or Linux.
+- Whole Shorts have been made on macOS only, not on Windows or Linux.
+- Installing by upload in the desktop app, and the lock there, have not yet been confirmed.
 - It has been tried with English speech.
 - A full-size 1080 x 1920 video has not yet been made with it.
 - A recording filmed upright has not been tried.
 
 ## Remove it
 
-```
-/plugin uninstall shorts-maker@shorts-video-maker
-```
-
-Then delete the `.shorts-maker` folder in your home folder.
+Remove Shorts maker on the **Plugins** screen, then delete the `.shorts-maker` folder in your home folder.
 
 ## License
 
