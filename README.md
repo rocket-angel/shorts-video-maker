@@ -35,16 +35,11 @@ If Parakeet cannot be installed, the plugin uses the Whisper speech model instea
 
 ## Install
 
-**From the zip file** (`shorts-maker.zip`, from [Releases](../../releases/latest) or from whoever gave it to you). Keep it zipped.
+You add it by uploading the zip file (`shorts-maker.zip`, from [Releases](../../releases/latest) or from whoever gave it to you). Keep it zipped.
 
 1. In the Claude desktop app, open **Plugins**.
 2. Press **New**, then **Upload plugin**.
 3. Drag in `shorts-maker.zip`, then press **Upload**.
-
-**Or from this page:** in **Plugins**, choose **Add marketplace**, then **Add from a repository**, paste
-`https://github.com/rocket-angel/shorts-video-maker`, press **Sync**, then **Add to this computer**.
-
-Use one of the two ways, not both.
 
 ## Use it
 
