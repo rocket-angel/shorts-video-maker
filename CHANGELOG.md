@@ -1,10 +1,16 @@
 # Changes
 
+## 0.2.0 (2026-12-26)
+
+- Install by uploading the zip in the Claude desktop app.
+- Setup downloads FFmpeg when the computer has none.
+- The lock also watches PowerShell and background commands.
+- Fixed on Windows: folder paths, first-time setup and the lock.
+- Files for Codex and Cursor, with the lock written for each (not tried in either app).
+
 ## 0.1.0 (2026-12-26)
 
 The first public version.
-
-- Files for Codex and Cursor, with the lock written for each (not tried in either app).
 
 - Cuts, storyboard, half-size preview, captions and full size from one talking recording.
 - A library of 50 graphics.

@@ -41,6 +41,14 @@ You add it by uploading the zip file (`shorts-maker.zip`, from [Releases](../../
 2. Press **New**, then **Upload plugin**.
 3. Drag in `shorts-maker.zip`, then press **Upload**.
 
+To see which version you have, look at [the changes](CHANGELOG.md). To move to a new one, remove the old one first.
+
+**Using another AI agent?** Paste this to it (not tried yet):
+
+```
+Set up https://github.com/rocket-angel/shorts-video-maker for me and tell me what it will change before you do it.
+```
+
 ## Use it
 
 Open the **Code** tab, choose a new, empty folder, and type:
