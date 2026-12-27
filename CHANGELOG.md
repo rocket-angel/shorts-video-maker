@@ -1,5 +1,17 @@
 # Changes
 
+## 0.4.2 (2026-12-27)
+
+- The storyboard page says which colors the Short was drawn in and where they came from (your saved brand kit, a `brand.json` beside the
+  Short, or the library's own), so a wrong choice shows at once. The renderer prints the same line.
+- The lock lets an ffmpeg command that only reads name its input by a variable (a silence check was refused). A variable in what ffmpeg
+  writes is still refused.
+- A brand kit's background can be any color. Give only `--ground "#color"` and the card and the text color are worked out from it
+  (tested on every hue and every grey). The skill now asks for a background when only colors are given, and asks the brand question
+  in a message of its own.
+- The scale graphic no longer shows white edges on a full screen or a split screen: a library page drawn on a canvas keeps its own
+  ground around it.
+
 ## 0.4.1 (2026-12-27)
 
 - The storyboard page (`stills/index.html`) carries its own clips, and a picture of how each graphic ends, so it shows in the Claude app's

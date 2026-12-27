@@ -12,8 +12,9 @@ S is this skill's folder. P is one new folder for each Short.
 
 0. Setup, once: node S/scripts/setup.mjs
    The user installs Node.js. Setup downloads FFmpeg if the computer has none. If something is missing, walk them through the fix it prints.
-   Use brand colors only when the user gives them or says yes. If you find a brand kit or brand skill, ask first.
+   Use brand colors only when the user gives them or says yes. If you find a brand kit or brand skill, ask first, in a message of its own, never together with another question, and wait for the answer.
    If the user gave brand colors: node S/brand.mjs save "#main" "#second" (the first is the main one).
+   If they gave colors but no background, ask what background they want, in a message of its own: any color at all, or the library's own. Add --ground "#background"; the card and the text color are worked out from it.
 1. node S/scripts/prepare.mjs <recording> --project P
    node S/scripts/transcribe.mjs P
 2. node S/scripts/repeats.mjs P, then write P/cut.json with what to drop: retakes, stumbles and fillers.

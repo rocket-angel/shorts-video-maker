@@ -19,3 +19,5 @@ jobs:
         run: node tests/test_guard.mjs
       - if: success() || failure()
         run: node tests/test_still.mjs
+      - if: success() || failure()
+        run: node tests/test_brand.mjs

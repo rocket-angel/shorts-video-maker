@@ -56,8 +56,11 @@ function command(cmd, cwd, ps) {
     // one of the plugin's own scripts named in this part (node .../scripts/clips.mjs) is trusted
     if (program(a[0]) === "node" && a[1] && inside(full(a[1]))) continue;
     if (program(a[0]) !== "ffmpeg") refuse("Video is being made outside the renderer.");
-    if (/[$`]/.test(line)) refuse("An ffmpeg output that is a variable cannot be checked.");
-    const writes = a.filter((w, i) => i && VIDEO.test(w) && a[i - 1] !== "-i"), last = a.at(-1);
+    // the redirects of the command (2>&1, > log) are not ffmpeg's arguments; what ffmpeg writes is its last argument
+    const args = []; for (let i = 0; i < a.length; i++) { if (/^\d*>>?$/.test(a[i])) { i++; continue; } if (/^\d*>>?\S/.test(a[i])) continue; args.push(a[i]); }
+    const last = args.at(-1);
+    if (/[$`]/.test(last)) refuse("An ffmpeg output that is a variable cannot be checked.");   // a variable in what it reads or in an option is fine
+    const writes = args.filter((w, i) => i && VIDEO.test(w) && args[i - 1] !== "-i");
     if (writes.length || !((last === "-" && a.includes("null")) || PICTURE_OR_SOUND.test(last))) refuse("This ffmpeg command writes a video.");
   }
 }

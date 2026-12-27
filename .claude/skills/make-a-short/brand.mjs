@@ -15,17 +15,32 @@ const saysYesOrNo = (h) => { const x = hue(h); return x !== null && (x < 15 || x
 /** a color as it is when it reads on the card, else its closest shade that does */
 const reads = (h, on) => { for (let k = 0; k <= 1; k += 0.05) for (const to of ["#000000", "#FFFFFF"]) { const x = mix(h, to, k); if (contrast(x, on) >= 1.8) return x; } return h; };
 
+/** where the colors of this Short come from: "beside" (a brand.json next to the plan), "saved" (the user's saved kit) or null */
+export function kitSource(planDir) { const own = planDir && path.join(planDir, "brand.json"); return own && fs.existsSync(own) ? "beside" : fs.existsSync(saved) ? "saved" : null; }
 export function kitFor(planDir) {
   const own = planDir && path.join(planDir, "brand.json");
   const file = own && fs.existsSync(own) ? own : saved;
   return fs.existsSync(file) ? check(JSON.parse(fs.readFileSync(file, "utf8"))) : null;
 }
-function check(kit) {
+// How far the card stands from the ground, as a contrast ratio. The two looks we have are both about this: the library's own card on its
+// own ground is 1.13, and the user's saved kit (#111111 on #000000) is 1.11. A card that blends into its ground is refused.
+const APART = 1.1;
+/** the card and the text color that go with a background of ANY color: the ones given are kept, the ones missing are worked out */
+export function surfacesFor(kit) {
+  const g = kit.ground, toward = (to) => { for (let k = 0.01; k <= 1.0001; k += 0.01) { const c = mix(g, to, k); if (contrast(c, g) >= APART) return c; } return null; };
+  const cards = kit.card ? [kit.card] : [toward("#FFFFFF"), toward("#000000")].filter(Boolean), inks = kit.ink ? [kit.ink] : ["#FFFFFF", "#000000"];
+  const best = (c) => inks.map((i) => [i, Math.min(contrast(i, c), contrast(i, g))]).sort((a, b) => b[1] - a[1])[0];   // the text color that reads best on the card and on the ground
+  for (const c of cards) { const [ink, r] = best(c); if (r >= 4.5) return { ...kit, card: c, ink }; }       // the lighter card first, as both our looks have it
+  const c = cards[0] ?? g; return { ...kit, card: c, ink: best(c)[0] };
+}
+function check(input) {
   const hex = (h) => /^#[0-9a-f]{6}$/i.test(h);
-  if (!kit.colors?.length || !kit.colors.every(hex)) throw new Error('brand kit: "colors" is a list of colors like "#1877D2"');
-  const surfaces = ["ground", "card", "ink"].filter((k) => kit[k]);
-  if (surfaces.length && (surfaces.length < 3 || !surfaces.every((k) => hex(kit[k])))) throw new Error("brand kit: give ground, card and ink together, or none of them");
-  if (surfaces.length && contrast(kit.ink, kit.card) < 4.5) throw new Error(`brand kit: the text ${kit.ink} cannot be read on the card ${kit.card}`);
+  if (!input.colors?.length || !input.colors.every(hex)) throw new Error('brand kit: "colors" is a list of colors like "#1877D2"');
+  if ((input.card || input.ink) && !input.ground) throw new Error("brand kit: a card or text color needs the ground it sits on. Give the ground and the others follow from it");
+  if (!input.ground) return input;
+  if (![input.ground, input.card, input.ink].filter(Boolean).every(hex)) throw new Error('brand kit: ground, card and text are colors like "#0B1B3A"');
+  const kit = surfacesFor(input);
+  if (contrast(kit.ink, kit.card) < 4.5) throw new Error(`brand kit: the text ${kit.ink} cannot be read on the card ${kit.card}`);
   return kit;
 }
 /** run in the page: how many pieces of text can hardly be told from what they lie on (contrast under 1.8, two colors of one look) */
@@ -69,7 +84,8 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(file
   else if (cmd === "save") {
     const kit = { colors: [] };
     for (let i = 0; i < rest.length; i++) rest[i].startsWith("--") ? (kit[rest[i].slice(2)] = rest[++i]) : kit.colors.push(rest[i]);
-    try { check(kit); } catch (e) { console.error(e.message); process.exit(1); }
+    let full; try { full = check(kit); } catch (e) { console.error(e.message); process.exit(1); }
     fs.mkdirSync(path.dirname(saved), { recursive: true }); fs.writeFileSync(saved, JSON.stringify(kit)); console.log("Saved: " + JSON.stringify(kit));
-  } else { console.error("usage: node brand.mjs [save <colors> [--ground --card --ink] | forget]"); process.exit(2); }
+    if (full.ground && !(kit.card && kit.ink)) console.log(`On the ground ${full.ground}: card ${full.card}, text ${full.ink}`);
+  } else { console.error("usage: node brand.mjs [save <colors> [--ground \"#background\" [--card --ink]] | forget]"); process.exit(2); }
 }
