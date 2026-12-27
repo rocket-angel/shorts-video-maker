@@ -25,7 +25,7 @@ Claude asks your permission before it runs things on your computer.
 |---|---|---|
 | Setup, the first time | It checks Node.js and downloads the rest | Wait |
 | Words | Your whole transcript, with what will be cut | Say yes, or what to keep |
-| Storyboard | A page with a still picture for every phrase: `stills/index.html` | Say yes, or what to change |
+| Storyboard | A page with a clip for every graphic: `stills/index.html`. It opens in your browser | Say yes, or what to change |
 | Preview | A half-size video with captions: `preview-captions.mp4` | Watch it, ask for changes |
 | Full size | `final.mp4`, only when you ask | Ask for it |
 

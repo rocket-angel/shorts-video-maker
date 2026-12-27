@@ -15,6 +15,8 @@ if (!fs.existsSync(setupFile)) { console.error("run scripts/setup.mjs first"); p
 const setup = JSON.parse(fs.readFileSync(setupFile, "utf8"));
 const here = path.dirname(fileURLToPath(import.meta.url)), dir = path.dirname(path.resolve(planFile)), plan = JSON.parse(fs.readFileSync(planFile, "utf8"));
 const stop = (m) => { console.error(m); process.exit(1); };
+// the storyboard opens in the user's own browser: an app's preview pane may not play the clips
+const openInBrowser = (file) => { const [cmd, ...args] = process.platform === "darwin" ? ["open", file] : process.platform === "win32" ? ["cmd", "/c", "start", "", file] : ["xdg-open", file]; try { spawnSync(cmd, args, { stdio: "ignore", timeout: 5000 }); } catch {} };
 // a wide recording is never shown alone: filling a tall screen with it would blow the face up
 const shape = spawnSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", path.resolve(dir, plan.video)], { encoding: "utf8" }).stdout.trim().split(",").map(Number);
 if (!(shape[0] > 0 && shape[1] > 0)) stop("the video in the plan could not be read");
@@ -205,8 +207,13 @@ if (STILLS) {
     const picture = sc.layout === "speaker" ? ["-ss", t0.toFixed(3), "-t", (f1 - f0).toFixed(3), "-i", video] : ["-framerate", "5", "-start_number", String(first), "-i", path.join(tmp, "m%05d.png")];
     const look = sc.layout === "speaker" ? "scale=540:960:force_original_aspect_ratio=increase,crop=540:960,fps=5" : sc.layout === "split" ? "crop=540:528:0:0" : "null";
     ff([...picture, "-ss", t0.toFixed(3), "-t", (f1 - f0).toFixed(3), "-i", video, "-map", "0:v", "-map", "1:a", "-vf", look, ...(sc.layout === "speaker" ? [] : ["-frames:v", String(count)]), "-s", sc.layout === "split" ? "540x528" : "540x960", "-r", "5", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", path.join(stills, file)]);
+    // the page carries its own clips and a still of how each graphic ends, so a viewer that cannot read files beside the page (an app's
+    // preview pane) still shows the storyboard; the still stands in where a viewer cannot play the clip
+    const clip = path.join(stills, file), end = clip.replace(/\.mp4$/, ".jpg");
+    ff(["-sseof", "-0.3", "-i", clip, "-frames:v", "1", "-update", "1", "-q:v", "4", end]);
+    const inside = `src="data:video/mp4;base64,${fs.readFileSync(clip).toString("base64")}" poster="data:image/jpeg;base64,${fs.readFileSync(end).toString("base64")}"`;
     const said = sc.beats.map((b) => b[1]).join(" ").replace(/</g, "&lt;");
-    return `<figure style="margin:0;width:300px"><video src="${file}" controls loop autoplay muted playsinline style="width:300px;display:block"></video><figcaption style="padding:8px 0"><b>${n + 1}.</b> “${said}”<br><small style="color:#aaa">${sc.layout === "split" ? "split screen" : sc.layout === "full" ? "full screen" : "you alone"}${sc.layout === "speaker" ? "" : sc.library ? " · from the library" : " · drawn new"}</small></figcaption></figure>`;
+    return `<figure style="margin:0;width:300px"><video ${inside} controls loop autoplay muted playsinline style="width:300px;display:block"></video><figcaption style="padding:8px 0"><b>${n + 1}.</b> “${said}”<br><small style="color:#aaa">${sc.layout === "split" ? "split screen" : sc.layout === "full" ? "full screen" : "you alone"}${sc.layout === "speaker" ? "" : sc.library ? " · from the library" : " · drawn new"}</small></figcaption></figure>`;
   });
   const top = (title) => `<!doctype html><meta charset="utf-8"><title>${title}</title><body style="background:#222;color:#fff;font:16px sans-serif;display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px;padding:20px"><h2 style="width:100%;margin:0">${title}</h2>`;
   fs.writeFileSync(path.join(stills, "index.html"), top(`Your Short, graphic by graphic (${cards.length}). Click the speaker to hear it.`) + cards.join(""));
@@ -214,7 +221,7 @@ if (STILLS) {
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(`Drawn ${drew}, kept from before ${reused}; movement read again for ${read.length - readKept} of ${read.length}. Time: drawing ${tDrawing} s, reading the movement ${tMove} s, the page of graphics ${(Number(secs(tTail)) - Number(tMove)).toFixed(1)} s.`);
   if (found.length) stop(found.join("\n") + `\n${found.length} fault(s). Stills are in ${stills}; no video until these are fixed.`);
-  fs.writeFileSync(made, JSON.stringify({ stamp })); console.log(`To show the user: ${path.join(stills, "index.html")}\nA picture for every word, for your own check: ${path.join(stills, "words.html")}`); process.exit(0);
+  fs.writeFileSync(made, JSON.stringify({ stamp })); console.log(`To show the user: ${path.join(stills, "index.html")} (opened in their browser)\nA picture for every word, for your own check: ${path.join(stills, "words.html")}`); openInBrowser(path.join(stills, "index.html")); process.exit(0);
 }
 const list = path.join(tmp, "list.txt"); fs.writeFileSync(list, parts.map((p) => `file '${p}'`).join("\n"));
 ff(["-f", "concat", "-safe", "0", "-i", list, "-ss", String(start), "-i", video, "-map", "0:v", "-map", "1:a", "-af", "loudnorm=I=-14:TP=-1:LRA=11", "-c:v", "copy", "-c:a", "aac", "-ar", "48000", "-s", `${W}x${H}`, "-shortest", what]);

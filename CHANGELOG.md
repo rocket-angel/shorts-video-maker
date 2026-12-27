@@ -1,5 +1,11 @@
 # Changes
 
+## 0.4.1 (2026-12-27)
+
+- The storyboard page (`stills/index.html`) carries its own clips, and a picture of how each graphic ends, so it shows in the Claude app's
+  preview pane too. Before, it pointed to the clips beside it, and the pane showed empty players.
+- The storyboard opens in your own browser as soon as it is ready.
+
 ## 0.4.0 (2026-12-27)
 
 - A drawn graphic can have its own page: a segment names it with "film". Changing one page redraws only that graphic. Before, all the
